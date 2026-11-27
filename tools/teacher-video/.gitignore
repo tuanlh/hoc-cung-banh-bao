@@ -1,0 +1,16 @@
+# San pham trung gian / sinh ra
+out/
+*.ckpt
+*.safetensors
+*.gguf
+*.npy
+checkpoints/
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+pipeline/_cache/
+pipeline/_azure_cache/
+modal/venv/
+modal/*.bak_*

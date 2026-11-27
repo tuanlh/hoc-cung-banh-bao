@@ -1,0 +1,10 @@
+{
+  "provider": "azure",
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "-10%",
+  "outputFormat": "riff-24khz-16bit-mono-pcm",
+  "keySource": ".env.tools (AZURE_SPEECH_KEY, AZURE_SPEECH_REGION; chi doc, khong commit, khong in)",
+  "letterA": "<phoneme alphabet=\"ipa\" ph=\"eɪ\">",
+  "fallback": ["Kokoro af_heart", "Chatterbox", "Orpheus"],
+  "rejected": ["F5-TTS", "XTTS-v2", "Higgs (giay phep)"]
+}

@@ -1,0 +1,6 @@
+# Subflow: chụp ảnh tên chuẩn <scenarioId>__<step>.
+# Env: scenarioId (bắt buộc), step (bắt buộc). Ảnh ra <test-output-dir>/.../takeScreenshot/<scenarioId>__<step>.png
+appId: com.banhbao.hoccung
+# Không khai báo env mặc định (default của subflow ghi đè env cha truyền, Maestro 2.12.1).
+---
+- takeScreenshot: "${typeof scenarioId === 'undefined' ? 'unknown' : scenarioId}__${typeof step === 'undefined' ? 's1' : step}"

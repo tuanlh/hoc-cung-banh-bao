@@ -1,0 +1,91 @@
+# Cấu hình gom báo cáo QA-FINAL (tools/qa/final-collect.mjs, npm run qa:collect).
+# CHỈ các id liệt kê ở validOld mới được coi là "PASS ở bản app cũ vẫn hợp lệ"; id PASS bản cũ mà KHÔNG nằm đây bị cảnh báo to
+# và đánh dấu "CẦN CHẠY LẠI" trong report. Mỗi nhóm phải có căn cứ (reason). Thêm id vào đây = quyết định có chủ đích của con người.
+# Bản hiện tại: bundleMd5 của dòng build e2e (code 0) CUỐI trong .qa-out/build-log.jsonl, hoặc đặt cứng bằng currentBundleMd5.
+currentBundleMd5: null
+
+# Thứ tự ưu tiên khi hai lượt cùng id không so được theo thời điểm (timing.startedAt): đứng trước = ưu tiên cao hơn.
+priorityWaves:
+  - final-rest
+  - verify-baseline-tth
+  - s2-affected
+  - s1-video-sfx
+
+# Thư mục .qa-out/ KHÔNG đưa vào quét tự động (regex): lượt thử nghiệm hạ tầng / cố ý lỗi / chạy từng máy đã được gộp ở thư mục cha.
+excludeWaves:
+  - '-emulator-\d+(-serial)?$'
+  - '^VERIFY-QA-TIMEOUT-EXP'
+
+validOld:
+  - name: "Bài học lesson-* và bài đầy đủ lesson-full-* của các chủ đề không đổi G1"
+    reason: "Từ build 2026-11-18T06:48Z đến build 4acb5f25 (2026-11-19T07:10Z), thay đổi app chỉ gồm: schema cho phép G1 là video, game video, AudioManager tạm dừng/tiếp tục nhạc nền khi phát video, sfx cho item chủ đề animals, G1 của 3 bài (animals, numbers, alphabet) đổi sang video. Không đụng game/giao diện của các kịch bản trong nhóm này."
+    ids:
+      - lesson-alphabet-2
+      - lesson-alphabet-3
+      - lesson-alphabet-4
+      - lesson-alphabet-5
+      - lesson-alphabet-6
+      - lesson-alphabet-7
+      - lesson-alphabet-8
+      - lesson-alphabet-9
+      - lesson-animals-match
+      - lesson-food-1
+      - lesson-fruits-1
+      - lesson-fruits-find
+      - lesson-hello-morning
+      - lesson-hello-please
+      - lesson-hello-talk
+      - lesson-hello-thanks
+      - lesson-hello-yesno
+      - lesson-numbers-count-2
+      - lesson-numbers-count-3
+      - lesson-numbers-find
+      - lesson-numbers-hear
+      - lesson-toys-1
+      - lesson-toys-find
+      - lesson-toys-match
+      - lesson-full-hello
+      - lesson-full-fruits-food
+      - lesson-full-things-toys
+  - name: "Bài ôn review-* của chủ đề hello / fruits-food / things-toys"
+    reason: "Từ build 2026-11-18T06:48Z đến build 4acb5f25 (2026-11-19T07:10Z), thay đổi app chỉ gồm: schema cho phép G1 là video, game video, AudioManager tạm dừng/tiếp tục nhạc nền khi phát video, sfx cho item chủ đề animals, G1 của 3 bài (animals, numbers, alphabet) đổi sang video. Không đụng game/giao diện của các kịch bản trong nhóm này."
+    ids:
+      - review-hello
+      - review-fruits-food
+      - review-things-toys
+  - name: "Sảnh lobby-*"
+    reason: "Từ build 2026-11-18T06:48Z đến build 4acb5f25 (2026-11-19T07:10Z), thay đổi app chỉ gồm: schema cho phép G1 là video, game video, AudioManager tạm dừng/tiếp tục nhạc nền khi phát video, sfx cho item chủ đề animals, G1 của 3 bài (animals, numbers, alphabet) đổi sang video. Không đụng game/giao diện của các kịch bản trong nhóm này."
+    ids:
+      - lobby-mid
+      - lobby-all-done
+      - lobby-trophy-3
+      - lobby-hint-arrow
+  - name: "Hệ thống system-* (cổng phụ huynh, khoá giờ chơi, nghỉ, nút Back)"
+    reason: "Từ build 2026-11-18T06:48Z đến build 4acb5f25 (2026-11-19T07:10Z), thay đổi app chỉ gồm: schema cho phép G1 là video, game video, AudioManager tạm dừng/tiếp tục nhạc nền khi phát video, sfx cho item chủ đề animals, G1 của 3 bài (animals, numbers, alphabet) đổi sang video. Không đụng game/giao diện của các kịch bản trong nhóm này."
+    ids:
+      - system-back-blocked
+      - system-parent-gate
+      - system-parent-gate-timeout
+      - system-parent-gate-pass
+      - system-play-lesson
+      - system-session-lock
+      - system-rest
+  - name: "Game thuần correct/idle/tutorial không liên quan video / sfx animals"
+    reason: "Từ build 2026-11-18T06:48Z đến build 4acb5f25 (2026-11-19T07:10Z), thay đổi app chỉ gồm: schema cho phép G1 là video, game video, AudioManager tạm dừng/tiếp tục nhạc nền khi phát video, sfx cho item chủ đề animals, G1 của 3 bài (animals, numbers, alphabet) đổi sang video. Không đụng game/giao diện của các kịch bản trong nhóm này."
+    ids:
+      - feed-mascot-correct
+      - feed-mascot-idle
+      - feed-mascot-tutorial
+      - drag-match-correct
+      - drag-match-idle
+      - drag-match-tutorial
+      - find-it-correct
+      - find-it-idle
+      - jigsaw-correct
+      - jigsaw-idle
+      - jigsaw-tutorial
+      - trace-letter-idle
+      - trace-letter-tutorial
+      - talk-scene-correct
+      - talk-scene-idle
+      - talk-scene-tutorial

@@ -1,0 +1,36 @@
+{
+  "id": "alphabet-2",
+  "topicId": "alphabet",
+  "order": 2,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-d",
+    "letter-e",
+    "letter-f"
+  ],
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "scene",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 2,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "phonics-pair",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-2",
+  "estimatedMinutes": 3
+}

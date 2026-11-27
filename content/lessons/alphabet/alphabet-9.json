@@ -1,0 +1,34 @@
+{
+  "id": "alphabet-9",
+  "topicId": "alphabet",
+  "order": 9,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-y",
+    "letter-z",
+    "letter-x"
+  ],
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "mole-peek",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "connect-dots",
+      "params": {
+        "minDots": 5
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-9",
+  "estimatedMinutes": 3
+}

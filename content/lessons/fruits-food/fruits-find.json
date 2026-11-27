@@ -1,0 +1,37 @@
+{
+  "id": "fruits-find",
+  "topicId": "fruits-food",
+  "order": 2,
+  "kind": "lesson",
+  "itemIds": [
+    "apple",
+    "banana",
+    "orange",
+    "grapes"
+  ],
+  "thumbnail": "grapes",
+  "games": [
+    {
+      "gameType": "explore-scene",
+      "params": {
+        "scene": "kitchen"
+      }
+    },
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "jigsaw",
+      "params": {
+        "pieces": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-fruits-find",
+  "estimatedMinutes": 3
+}

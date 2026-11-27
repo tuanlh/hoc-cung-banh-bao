@@ -1,0 +1,70 @@
+# Subflow: chơi trọn bài 3 game có kiểm tra RESUME.
+# 1) xoá dữ liệu, mở bài (persist=1 để tiến độ ghi xuống MMKV thật); 2) chơi xong game 1, dừng ở màn chuyển;
+# 3) mở lại app (launchApp dừng + chạy lại, không clearState) cùng deep link -> bài tiếp tục ở game 2
+#    (ThreeGamePlayer bắt đầu ở nextGameIndex; game dở dang thì làm lại từ đầu, chỉ game đã xong mới được nhớ);
+# 4) chơi nốt tới celebration.
+# Env (cha truyền đủ): scenarioId, lesson, seed, anim, tutorial, g1Id (testID container game 1, '__khong-ton-tai__' nếu không rõ),
+# g2Id (testID container game 2, 'game-ready' nếu không rõ). g1Id = 'video-game' => G1 là video: chờ phát hết (wait-video-end.yaml) thay vì chạm.
+appId: com.banhbao.hoccung
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: open-qa.yaml
+    env:
+      screen: game
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      tutorial: "${tutorial}"
+      persist: "1"
+- runFlow:
+    file: shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+# G1 là video (g1Id = video-game): không có target để chạm -> chờ clip phát hết (tự api.complete() + completeGame + lưu),
+# rồi chờ game 2 hiện. Resume xảy ra ở G2 (video không được nhớ giữa chừng: dừng app khi đang phát thì phát lại từ đầu).
+- runFlow:
+    when:
+      true: "${g1Id === 'video-game'}"
+    commands:
+      - runFlow:
+          file: wait-video-end.yaml
+          env: { scenarioId: "${scenarioId}", step: video-mid }
+      # KHÔNG dùng extendedWaitUntil visible g2Id ở đây: đã đo thật (2026-11-19) nó FAIL sau ~0,5s dù timeout 15000 (màn chuyển ~2s chưa hết).
+      # Dùng cùng cơ chế đã chạy ổn của nhánh không-video: finish-lesson dừng khi game 2 hiện (có trần repeat).
+      - runFlow:
+          file: finish-lesson.yaml
+          env: { stopAt: "${g2Id}" }
+- runFlow:
+    when:
+      true: "${g1Id !== 'video-game'}"
+    commands:
+      - runFlow:
+          file: finish-lesson.yaml
+          # Màn chuyển chỉ ~2s, vòng lặp Maestro bỏ lỡ; dừng khi game 2 đã hiện (game 1 đã completeGame + lưu).
+          env: { stopAt: "${g2Id}" }
+- runFlow:
+    file: shot.yaml
+    env: { scenarioId: "${scenarioId}", step: transition }
+# Resume: mở lại không xoá dữ liệu, không chỉ định game.
+- runFlow:
+    file: open-qa.yaml
+    env:
+      screen: game
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      tutorial: "${tutorial}"
+      persist: "1"
+- assertNotVisible:
+    id: "${g1Id}"
+- assertVisible:
+    id: "${g2Id}"
+- runFlow:
+    file: shot.yaml
+    env: { scenarioId: "${scenarioId}", step: resumed }
+- runFlow:
+    file: finish-lesson.yaml
+- runFlow:
+    file: shot.yaml
+    env: { scenarioId: "${scenarioId}", step: celebration }

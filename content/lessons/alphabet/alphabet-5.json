@@ -1,0 +1,35 @@
+{
+  "id": "alphabet-5",
+  "topicId": "alphabet",
+  "order": 5,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-m",
+    "letter-n",
+    "letter-o"
+  ],
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "catch-gift",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-5",
+  "estimatedMinutes": 3
+}

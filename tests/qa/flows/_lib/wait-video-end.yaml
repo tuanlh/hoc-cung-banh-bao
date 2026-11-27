@@ -1,0 +1,33 @@
+# Subflow: G1 là game `video` (testID container `video-game`, không có target/tap/nút bỏ qua): chờ video phát HẾT.
+# Video tự api.complete() khi phát xong -> LessonPlayer -> màn chuyển (~2s) -> game kế; KHÔNG cần chạm gì.
+# Maestro không chờ được QA_EVT, chỉ chờ testID: (1) chờ `video-game` hiện, (2) chụp 1 ảnh giữa clip (R13/R16), (3) chờ `video-game` biến mất.
+# Trần chờ bước (3) = 75000ms, MỘT lần `extendedWaitUntil` có timeout cứng (KHÔNG phải vòng chờ vô hạn): clip dài nhất ~47s
+# (animals-song ~45s, numbers-song ~47s, alphabet-song ~42s) + khởi động player/intro + dư ~25s. Quá 75s mà chưa hết = lỗi thật (video kẹt) => flow FAIL.
+# Thêm ~45-50s mỗi lần dùng (tính vào ETA/timeout động của kịch bản; stall watchdog 180s vẫn không bị chạm).
+# Env (tuỳ chọn, dùng typeof): scenarioId (có thì chụp ảnh), step (tên ảnh giữa clip, mặc định video-mid).
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- extendedWaitUntil:
+    visible:
+      id: "video-game"
+    timeout: 30000
+# Đợi ~5s cho player có khung hình (khung đầu có thể đen) rồi chụp giữa clip. Chờ id không tồn tại = ngủ có trần (cách của snap-mid.yaml).
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: 5000
+    optional: true
+- runFlow:
+    when:
+      true: "${typeof scenarioId !== 'undefined'}"
+    commands:
+      - runFlow:
+          file: shot.yaml
+          env:
+            scenarioId: "${scenarioId}"
+            step: "${typeof step === 'undefined' ? 'video-mid' : step}"
+- extendedWaitUntil:
+    notVisible:
+      id: "video-game"
+    timeout: 75000

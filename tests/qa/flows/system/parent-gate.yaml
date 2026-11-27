@@ -1,0 +1,35 @@
+# (Dời từ tests/e2e/maestro/parent-gate.yaml ở T158.) Dùng build dev/e2e, launchApp clearState.
+# Giữ nút phụ huynh 3 giây -> cổng; trả lời sai (00) -> quay lại sảnh, không vào vùng phụ huynh.
+# Cổng tự đóng sau GATE_TIMEOUT_MS=15s kể từ lúc mount (không reset khi bấm) nên hai cú chạm phải nhanh:
+# waitToSettleTimeoutMs nhỏ để Maestro không chờ hierarchy ổn định ~8s trước mỗi cú chạm.
+appId: com.banhbao.hoccung
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: lobby
+    timeout: 15000
+# longPressOn của Maestro giữ đúng ~3s nên sát ngưỡng PARENT_HOLD_SECONDS=3 -> giữ 3,5s bằng swipe tại chỗ lên nút phụ huynh (góc trên phải).
+- swipe:
+    start: 94%, 10%
+    end: 94%, 10%
+    duration: 3500
+    waitToSettleTimeoutMs: 100
+# ĐỀ XUẤT (CẦN KIỂM TRÊN EMULATOR Ở PHA SAU, chưa bật): khôi phục xác nhận cổng đã mở ngay sau swipe bằng
+#   - extendedWaitUntil: {visible: {id: parent-gate}, timeout: 2000}
+# Phải đo 3 lần: cú chạm cuối vẫn xong <=9s sau khi cổng mount (dư >=6s so với mốc 15s). Nếu tốn thêm >3s thì không dùng.
+# Chạm theo toạ độ (phím 0 ở 91%,66% trên màn 800x360dp; cổng bố cục 2 cột: phép tính bên trái, lưới phím 5x2 bên phải) để khỏi tốn ~3s/lần lấy hierarchy; tapOn id mất 3,4s mỗi cú.
+- tapOn:
+    point: 91%, 66%
+    waitToSettleTimeoutMs: 100
+- tapOn:
+    point: 91%, 66%
+    waitToSettleTimeoutMs: 100
+# Hai chữ số sai -> onFail đóng cổng. 'lobby' luôn hiện (cổng là overlay) nên kiểm cổng đã đóng.
+- assertNotVisible:
+    id: parent-gate
+- assertVisible:
+    id: lobby
+- assertNotVisible:
+    id: parent-zone

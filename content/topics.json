@@ -1,0 +1,115 @@
+[
+  {
+    "id": "hello",
+    "order": 1,
+    "icon": "icons/hello",
+    "color": "#9BF6FF",
+    "introVoice": {
+      "vi": "Mình cùng chào hỏi nhé!"
+    },
+    "nameVoiceEn": "en/hello",
+    "lessons": [
+      "hello-talk",
+      "hello-morning",
+      "hello-thanks",
+      "hello-please",
+      "hello-yesno",
+      "hello-review"
+    ],
+    "teacherCall": "hello"
+  },
+  {
+    "id": "animals",
+    "order": 2,
+    "icon": "icons/animals",
+    "color": "#CAFFBF",
+    "introVoice": {
+      "vi": "Mình cùng gặp các bạn động vật nhé!"
+    },
+    "nameVoiceEn": "en/animals",
+    "lessons": [
+      "animals-pets",
+      "animals-farm",
+      "animals-balloons",
+      "animals-match",
+      "animals-review"
+    ],
+    "teacherCall": "animals"
+  },
+  {
+    "id": "fruits-food",
+    "order": 3,
+    "icon": "icons/fruits-food",
+    "color": "#FFD6A5",
+    "introVoice": {
+      "vi": "Mình cùng làm quen với các loại trái cây nhé!"
+    },
+    "nameVoiceEn": "en/fruits",
+    "lessons": [
+      "fruits-1",
+      "fruits-find",
+      "food-1",
+      "fruits-food-review"
+    ],
+    "teacherCall": "fruits-food"
+  },
+  {
+    "id": "things-toys",
+    "order": 4,
+    "icon": "icons/things-toys",
+    "color": "#FFC6FF",
+    "introVoice": {
+      "vi": "Mình cùng chơi với đồ chơi nhé!"
+    },
+    "nameVoiceEn": "en/toys",
+    "lessons": [
+      "toys-1",
+      "toys-find",
+      "toys-match",
+      "things-toys-review"
+    ],
+    "teacherCall": "things-toys"
+  },
+  {
+    "id": "numbers",
+    "order": 5,
+    "icon": "icons/numbers",
+    "color": "#BDB2FF",
+    "introVoice": {
+      "vi": "Mình cùng đếm số nhé!"
+    },
+    "nameVoiceEn": "en/numbers",
+    "lessons": [
+      "numbers-count",
+      "numbers-hear",
+      "numbers-count-2",
+      "numbers-find",
+      "numbers-count-3",
+      "numbers-review"
+    ],
+    "teacherCall": "numbers"
+  },
+  {
+    "id": "alphabet",
+    "order": 6,
+    "icon": "icons/alphabet",
+    "color": "#FDFFB6",
+    "introVoice": {
+      "vi": "Mình cùng học các chữ cái nhé!"
+    },
+    "nameVoiceEn": "en/alphabet",
+    "lessons": [
+      "alphabet-1",
+      "alphabet-2",
+      "alphabet-3",
+      "alphabet-4",
+      "alphabet-5",
+      "alphabet-6",
+      "alphabet-7",
+      "alphabet-8",
+      "alphabet-9",
+      "alphabet-review"
+    ],
+    "teacherCall": "alphabet"
+  }
+]

@@ -1,0 +1,22 @@
+pre-commit:
+  parallel: false
+  commands:
+    content-validate:
+      run: npm run content:validate
+    content-matrix:
+      run: npm run content:matrix -- --check
+    eslint:
+      run: npx eslint {staged_files} --ext .ts,.tsx
+      glob: "*.{ts,tsx}"
+    jest:
+      run: npx jest --onlyChanged
+
+pre-push:
+  parallel: false
+  commands:
+    typecheck:
+      run: npm run typecheck
+    lint:
+      run: npm run lint
+    qa-unit:
+      run: npm run qa:unit

@@ -1,0 +1,40 @@
+# Game pop-balloons: chọn ĐÚNG tới hết bài -> màn chúc mừng. 
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'game'
+  lesson: 'animals-match'
+  game: 'pop-balloons'
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+- runFlow:
+    file: ../_lib/snap-mid.yaml
+    env: { scenarioId: "${scenarioId}", step: mid-ready }
+# Bài animals-balloons = tap-to-hear -> pop-balloons -> drag-match. Chạm tới khi vào game kéo thả (testID drag-match);
+# phần kéo do hook `after: [drag-correct-all]` của snap.mjs (Maestro không kéo theo id) -> mới tới chúc mừng.
+- runFlow:
+    file: ../_lib/finish-lesson.yaml
+    env: { stopAt: "train-load" }
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: before-drag }

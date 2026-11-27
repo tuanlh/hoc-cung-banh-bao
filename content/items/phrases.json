@@ -1,0 +1,92 @@
+[
+  {
+    "id": "phrase-hello",
+    "en": "Hello!",
+    "vi": "Xin chào!",
+    "kind": "phrase",
+    "image": "hello/hello",
+    "audioEn": "en/hello",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-goodbye",
+    "en": "Goodbye!",
+    "vi": "Tạm biệt!",
+    "kind": "phrase",
+    "image": "hello/goodbye",
+    "audioEn": "en/goodbye",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-good-morning",
+    "en": "Good morning!",
+    "vi": "Chào buổi sáng!",
+    "kind": "phrase",
+    "image": "hello/good-morning",
+    "audioEn": "en/good-morning",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-good-night",
+    "en": "Good night!",
+    "vi": "Chúc ngủ ngon!",
+    "kind": "phrase",
+    "image": "hello/good-night",
+    "audioEn": "en/good-night",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-thank-you",
+    "en": "Thank you!",
+    "vi": "Cảm ơn!",
+    "kind": "phrase",
+    "image": "hello/thank-you",
+    "audioEn": "en/thank-you",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-youre-welcome",
+    "en": "You're welcome!",
+    "vi": "Không có gì!",
+    "kind": "phrase",
+    "image": "hello/youre-welcome",
+    "audioEn": "en/youre-welcome",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-please",
+    "en": "Please!",
+    "vi": "Làm ơn nhé!",
+    "kind": "phrase",
+    "image": "hello/please",
+    "audioEn": "en/please",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-sorry",
+    "en": "Sorry!",
+    "vi": "Xin lỗi!",
+    "kind": "phrase",
+    "image": "hello/sorry",
+    "audioEn": "en/sorry",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-yes",
+    "en": "Yes!",
+    "vi": "Vâng ạ!",
+    "kind": "phrase",
+    "image": "hello/yes",
+    "audioEn": "en/yes",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "phrase-no",
+    "en": "No!",
+    "vi": "Không ạ!",
+    "kind": "phrase",
+    "image": "hello/no",
+    "audioEn": "en/no",
+    "style": "cute-cartoon"
+  }
+]

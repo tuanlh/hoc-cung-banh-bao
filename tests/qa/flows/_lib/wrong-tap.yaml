@@ -1,0 +1,10 @@
+# Subflow: chạm SAI 2 lần vào lựa chọn sai ngữ nghĩa. CHỈ dùng cho game có target-wrong-N: find-it, pop-balloons
+# (drag-match: target-zone-wrong-N, đổi env wrong1/wrong2; số N có thể nhảy cách, vd -2, -3).
+# Game không có lựa chọn sai (count, tap-to-hear, talk-scene): dùng _lib/empty-tap.yaml (chạm vùng trống).
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- tapOn:
+    id: "${typeof wrong1 === 'undefined' ? 'target-wrong-1' : wrong1}"
+- tapOn:
+    id: "${typeof wrong2 === 'undefined' ? 'target-wrong-2' : wrong2}"

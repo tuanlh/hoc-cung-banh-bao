@@ -1,0 +1,46 @@
+# Game talk-scene: chạm SAI 2 lần (game không có lựa chọn sai -> chạm vùng trống); bé không mất lượt, sau đó vẫn chọn đúng được.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'game'
+  lesson: 'hello-talk'
+  game: 'talk-scene'
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+- runFlow:
+    file: ../_lib/snap-mid.yaml
+    env: { scenarioId: "${scenarioId}", step: mid-ready }
+- runFlow:
+    file: ../_lib/empty-tap.yaml
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: after-wrong }
+- runFlow:
+    file: ../_lib/snap-mid.yaml
+    env: { scenarioId: "${scenarioId}", step: mid-wrong }
+- runFlow:
+    file: ../_lib/tap-target.yaml
+    env: { target: target-correct }
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: after-correct }

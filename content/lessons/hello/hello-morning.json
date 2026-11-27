@@ -1,0 +1,45 @@
+{
+  "id": "hello-morning",
+  "topicId": "hello",
+  "order": 2,
+  "kind": "lesson",
+  "itemIds": [
+    "phrase-good-morning",
+    "phrase-good-night"
+  ],
+  "thumbnail": "phrase-good-morning",
+  "games": [
+    {
+      "gameType": "talk-scene",
+      "params": {
+        "characters": [
+          "teacher"
+        ],
+        "turns": [
+          {
+            "item": "phrase-good-morning"
+          },
+          {
+            "item": "phrase-good-night"
+          }
+        ]
+      }
+    },
+    {
+      "gameType": "mole-peek",
+      "params": {
+        "choices": 2,
+        "rounds": 2
+      }
+    },
+    {
+      "gameType": "jigsaw",
+      "params": {
+        "pieces": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-hello-morning",
+  "estimatedMinutes": 3
+}

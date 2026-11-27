@@ -1,0 +1,45 @@
+{
+  "id": "hello-please",
+  "topicId": "hello",
+  "order": 4,
+  "kind": "lesson",
+  "itemIds": [
+    "phrase-please",
+    "phrase-sorry"
+  ],
+  "thumbnail": "phrase-please",
+  "games": [
+    {
+      "gameType": "talk-scene",
+      "params": {
+        "characters": [
+          "teacher"
+        ],
+        "turns": [
+          {
+            "item": "phrase-please"
+          },
+          {
+            "item": "phrase-sorry"
+          }
+        ]
+      }
+    },
+    {
+      "gameType": "fishing",
+      "params": {
+        "choices": 2,
+        "rounds": 2
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 1
+      }
+    }
+  ],
+  "reward": "sticker-hello-please",
+  "estimatedMinutes": 3
+}

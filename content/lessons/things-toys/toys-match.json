@@ -1,0 +1,37 @@
+{
+  "id": "toys-match",
+  "topicId": "things-toys",
+  "order": 3,
+  "kind": "lesson",
+  "itemIds": [
+    "ball",
+    "car",
+    "doll"
+  ],
+  "thumbnail": "doll",
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "scene",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "fishing",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-toys-match",
+  "estimatedMinutes": 3
+}

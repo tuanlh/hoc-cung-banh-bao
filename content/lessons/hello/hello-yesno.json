@@ -1,0 +1,38 @@
+{
+  "id": "hello-yesno",
+  "topicId": "hello",
+  "order": 5,
+  "kind": "lesson",
+  "itemIds": [
+    "phrase-yes",
+    "phrase-no"
+  ],
+  "thumbnail": "phrase-yes",
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "pop-balloons",
+      "params": {
+        "balloons": 3,
+        "maxOnScreen": 3,
+        "rounds": 2,
+        "speed": "slow",
+        "skin": "balloon"
+      }
+    },
+    {
+      "gameType": "jigsaw",
+      "params": {
+        "pieces": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-hello-yesno",
+  "estimatedMinutes": 3
+}

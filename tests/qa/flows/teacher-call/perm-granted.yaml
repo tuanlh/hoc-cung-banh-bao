@@ -1,0 +1,45 @@
+# Quyền CAMERA đã cấp + camera=on: cuộc gọi tự bật PiP (call-pip), video vẫn phát.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  topic: ''
+  camera: ''
+  assets: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: 'teacher-call'
+      progress: 'review-done'
+      seed: '1'
+      anim: 'off'
+      tutorial: 'skip'
+      topic: "${topic}"
+      camera: "on"
+      assets: "${assets}"
+      camPerm: 'allow'
+- extendedWaitUntil:
+    visible:
+      id: "incoming-call"
+    timeout: 15000
+- tapOn:
+    id: "call-accept"
+- extendedWaitUntil:
+    visible:
+      id: "call-screen"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "call-pip"
+    timeout: 8000
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: playing-pip }
+- tapOn:
+    id: "call-end"
+    waitToSettleTimeoutMs: 100
+# call-ended (1 s, END_SCREEN_TAP_MS) có thể lọt khi tap call-end mất ~2-4 s lúc camera chạy: không assert, chỉ kiểm screen-topic.
+- extendedWaitUntil:
+    visible:
+      id: "screen-topic"
+    timeout: 15000

@@ -1,0 +1,9 @@
+# Subflow: chạm "sai" ở game không có lựa chọn sai (count, tap-to-hear, talk-scene): chạm 2 lần vào vùng trống (point:).
+# Env: point (toạ độ %, mặc định góc dưới giữa: vùng nền, không có vật chơi). Bé luôn thắng: không được mất lượt (R12).
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- tapOn:
+    point: "${typeof point === 'undefined' ? '50%,95%' : point}"
+- tapOn:
+    point: "${typeof point === 'undefined' ? '50%,95%' : point}"

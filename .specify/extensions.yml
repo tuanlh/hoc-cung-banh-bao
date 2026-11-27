@@ -1,0 +1,14 @@
+hooks:
+  after_implement:
+    - extension: git
+      command: speckit.git.commit
+      enabled: true
+      optional: true
+      description: Commit thay đổi sau khi implement
+      prompt: Commit các thay đổi vừa implement?
+    - extension: local
+      command: speckit.local.check
+      enabled: true
+      optional: true
+      description: Chạy `npm run check` (content:validate, lint, typecheck, test)
+      prompt: Chạy `npm run check` và báo kết quả?

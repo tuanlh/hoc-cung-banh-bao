@@ -1,0 +1,39 @@
+# Mở cổng phụ huynh, giải đúng phép cộng (đọc từ gate-question) trong 15s -> vào vùng phụ huynh, rồi đóng bằng "Quay lại cho bé".
+# Tổng luôn 10..18 => chữ số hàng chục = 1 (phím 1 ở 38%,37%), hàng đơn vị d = tổng-10 (0..8). Chạm theo toạ độ cho nhanh (cổng 2 cột trên màn 800x360dp).
+appId: com.banhbao.hoccung
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: lobby
+    timeout: 15000
+- swipe:
+    start: 94%, 10%
+    end: 94%, 10%
+    duration: 3500
+    waitToSettleTimeoutMs: 100
+- copyTextFrom:
+    id: gate-question
+- runScript: parent-gate-pass-calc.js
+- tapOn:
+    point: 38%, 37%
+    waitToSettleTimeoutMs: 100
+- tapOn:
+    point: ${output.x}%, ${output.y}%
+    waitToSettleTimeoutMs: 100
+- assertVisible:
+    id: parent-zone
+# Nút đóng nằm cuối ScrollView.
+- scrollUntilVisible:
+    element:
+      id: close-parent
+    speed: 80
+    visibilityPercentage: 50
+    timeout: 40000
+- tapOn:
+    id: close-parent
+- assertNotVisible:
+    id: parent-zone
+- assertVisible:
+    id: lobby

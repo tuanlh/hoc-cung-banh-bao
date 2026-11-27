@@ -1,0 +1,38 @@
+{
+  "id": "things-toys-review",
+  "topicId": "things-toys",
+  "order": 4,
+  "kind": "review",
+  "itemIds": [
+    "ball",
+    "car",
+    "doll",
+    "teddy-bear",
+    "book"
+  ],
+  "games": [
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "drive-path",
+      "params": {
+        "choices": 2,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "catch-gift",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    }
+  ],
+  "reward": "trophy-things-toys",
+  "estimatedMinutes": 4
+}

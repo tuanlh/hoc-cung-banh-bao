@@ -1,0 +1,21 @@
+# T161: bài fruits-find chơi trọn 3 game + màn chuyển + resume + celebration.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  lesson: 'fruits-find'
+  seed: '1'
+  anim: 'off'
+  tutorial: 'skip'
+  g1Id: 'explore-scene'
+  g2Id: 'find-it'
+---
+- runFlow:
+    file: ../_lib/play-three-resume.yaml
+    env:
+      scenarioId: "${scenarioId}"
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      tutorial: "${tutorial}"
+      g1Id: "${g1Id}"
+      g2Id: "${g2Id}"

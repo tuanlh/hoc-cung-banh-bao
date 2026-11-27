@@ -1,0 +1,32 @@
+# Cuộc gọi đến không nhận 10s -> bỏ qua, về Topic, KHÔNG có màn kết thúc.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  topic: ''
+  camera: ''
+  assets: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: 'teacher-call'
+      progress: 'review-done'
+      seed: '1'
+      anim: 'off'
+      tutorial: 'skip'
+      topic: "${topic}"
+      camera: "${camera}"
+      assets: "${assets}"
+- extendedWaitUntil:
+    visible:
+      id: "incoming-call"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "screen-topic"
+    timeout: 25000
+- assertNotVisible:
+    id: "call-ended"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: topic }

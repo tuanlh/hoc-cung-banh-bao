@@ -1,0 +1,36 @@
+{
+  "id": "alphabet-8",
+  "topicId": "alphabet",
+  "order": 8,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-v",
+    "letter-w",
+    "letter-x"
+  ],
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "scene",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "fishing",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "trace-letter",
+      "params": {
+        "rounds": 3,
+        "fallbackAfterWrong": 2
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-8",
+  "estimatedMinutes": 3
+}

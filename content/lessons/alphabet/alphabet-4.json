@@ -1,0 +1,36 @@
+{
+  "id": "alphabet-4",
+  "topicId": "alphabet",
+  "order": 4,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-j",
+    "letter-k",
+    "letter-l"
+  ],
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "scene",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "mole-peek",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "trace-letter",
+      "params": {
+        "rounds": 3,
+        "fallbackAfterWrong": 2
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-4",
+  "estimatedMinutes": 3
+}

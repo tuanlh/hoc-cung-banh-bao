@@ -1,0 +1,31 @@
+# (Dời từ tests/e2e/maestro/back-blocked.yaml ở T158.) Dùng build dev/e2e, launchApp clearState.
+# Nút Back hệ thống không thoát app, ở sảnh và trong bài.
+appId: com.banhbao.hoccung
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: lobby
+    timeout: 15000
+- pressKey: back
+- assertVisible:
+    id: lobby
+- tapOn:
+    id: topic-fruits-food
+- extendedWaitUntil:
+    visible:
+      id: topic-map
+    timeout: 20000
+- pressKey: back
+- assertVisible:
+    id: topic-map
+- tapOn:
+    id: lesson-fruits-1
+- extendedWaitUntil:
+    visible:
+      id: game-host
+    timeout: 20000
+- pressKey: back
+- assertVisible:
+    id: game-host

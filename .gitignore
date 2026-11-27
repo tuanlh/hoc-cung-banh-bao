@@ -1,0 +1,33 @@
+node_modules/
+.expo/
+dist/
+# Chỉ dự án native sinh bởi `expo prebuild` ở gốc; KHÔNG bỏ mã native của modules/*/android
+/android/
+/ios/
+modules/*/android/build/
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+
+# Bí mật và cấu hình riêng của máy
+.env*
+*.keystore
+*.jks
+.claude/settings.local.json
+
+# Sản phẩm build
+*.apk
+*.aab
+
+# Nguồn ảnh gốc (không đưa lên git)
+assets-src/
+
+# QA output
+.qa-out/
+
+# Nhật ký chạy GPU cục bộ
+tools/teacher-video/modal/cost_ledger.jsonl
+
+# Flow tạm do tools/qa/snap.mjs sinh
+tests/qa/flows/**/.run-*.yaml

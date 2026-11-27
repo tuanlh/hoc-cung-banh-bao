@@ -1,0 +1,37 @@
+{
+  "id": "toys-1",
+  "topicId": "things-toys",
+  "order": 1,
+  "kind": "lesson",
+  "itemIds": [
+    "ball",
+    "car",
+    "doll",
+    "teddy-bear"
+  ],
+  "thumbnail": "ball",
+  "games": [
+    {
+      "gameType": "explore-scene",
+      "params": {
+        "scene": "playroom"
+      }
+    },
+    {
+      "gameType": "shadow-match",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "drag-match",
+      "params": {
+        "target": "basket",
+        "snapRadiusDp": 100
+      }
+    }
+  ],
+  "reward": "sticker-toys-1",
+  "estimatedMinutes": 3
+}

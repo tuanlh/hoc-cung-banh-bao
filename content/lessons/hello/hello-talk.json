@@ -1,0 +1,47 @@
+{
+  "id": "hello-talk",
+  "topicId": "hello",
+  "order": 1,
+  "kind": "lesson",
+  "itemIds": [
+    "phrase-hello",
+    "phrase-goodbye"
+  ],
+  "thumbnail": "phrase-hello",
+  "games": [
+    {
+      "gameType": "talk-scene",
+      "params": {
+        "characters": [
+          "teacher"
+        ],
+        "turns": [
+          {
+            "item": "phrase-hello",
+            "reply": "en/hello"
+          },
+          {
+            "item": "phrase-goodbye",
+            "reply": "en/goodbye"
+          }
+        ]
+      }
+    },
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 2,
+        "rounds": 2
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 1
+      }
+    }
+  ],
+  "reward": "sticker-hello-talk",
+  "estimatedMinutes": 2
+}

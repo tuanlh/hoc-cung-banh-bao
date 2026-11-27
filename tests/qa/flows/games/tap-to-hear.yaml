@@ -1,0 +1,37 @@
+# Game tap-to-hear: chọn ĐÚNG tới hết bài -> màn chúc mừng. 
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'game'
+  lesson: 'animals-match'
+  game: 'tap-to-hear'
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+- runFlow:
+    file: ../_lib/snap-mid.yaml
+    env: { scenarioId: "${scenarioId}", step: mid-ready }
+- runFlow:
+    file: ../_lib/finish-game.yaml
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: celebration }

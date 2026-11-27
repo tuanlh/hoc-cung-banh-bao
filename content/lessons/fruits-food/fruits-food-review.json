@@ -1,0 +1,61 @@
+{
+  "id": "fruits-food-review",
+  "topicId": "fruits-food",
+  "order": 4,
+  "kind": "review",
+  "itemIds": [
+    "apple",
+    "banana",
+    "orange",
+    "grapes",
+    "bread",
+    "milk"
+  ],
+  "games": [
+    {
+      "gameType": "fishing",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "sort-baskets",
+      "params": {
+        "baskets": [
+          {
+            "icon": "ui/fruit-crate",
+            "itemIds": [
+              "apple",
+              "banana",
+              "orange",
+              "grapes"
+            ]
+          },
+          {
+            "icon": "ui/plate",
+            "itemIds": [
+              "bread",
+              "milk"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "gameType": "drag-match",
+      "params": {
+        "target": "basket",
+        "snapRadiusDp": 100
+      },
+      "itemIds": [
+        "apple",
+        "banana",
+        "bread",
+        "milk"
+      ]
+    }
+  ],
+  "reward": "trophy-fruits-food",
+  "estimatedMinutes": 4
+}

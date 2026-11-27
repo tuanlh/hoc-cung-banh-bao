@@ -1,0 +1,31 @@
+# Hệ thống: màn Rest (linh vật ngủ) mở được qua deep link; không có nút gây nhầm.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'rest'
+  lesson: ''
+  game: ''
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- assertVisible:
+    id: "rest-screen"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: rest }

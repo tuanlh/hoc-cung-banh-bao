@@ -1,0 +1,17 @@
+# T161: bài ôn alphabet-review (G1 find-it, G2 memory-match, G3 pop-balloons): chơi trọn 3 game + màn chuyển -> celebration.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  lesson: 'alphabet-review'
+  seed: '1'
+  anim: 'off'
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/play-three.yaml
+    env:
+      scenarioId: "${scenarioId}"
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      tutorial: "${tutorial}"

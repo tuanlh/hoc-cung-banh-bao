@@ -1,0 +1,36 @@
+{
+  "id": "hello-thanks",
+  "topicId": "hello",
+  "order": 3,
+  "kind": "lesson",
+  "itemIds": [
+    "phrase-thank-you",
+    "phrase-youre-welcome"
+  ],
+  "thumbnail": "phrase-thank-you",
+  "games": [
+    {
+      "gameType": "explore-scene",
+      "params": {
+        "scene": "park"
+      }
+    },
+    {
+      "gameType": "feed-mascot",
+      "params": {
+        "choices": 2,
+        "rounds": 2,
+        "mode": "give"
+      }
+    },
+    {
+      "gameType": "drive-path",
+      "params": {
+        "choices": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-hello-thanks",
+  "estimatedMinutes": 3
+}

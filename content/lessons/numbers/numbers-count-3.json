@@ -1,0 +1,36 @@
+{
+  "id": "numbers-count-3",
+  "topicId": "numbers",
+  "order": 5,
+  "kind": "lesson",
+  "itemIds": [
+    "number-7",
+    "number-8",
+    "number-9",
+    "number-10"
+  ],
+  "thumbnail": "number-7",
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "mole-peek",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "stack-tower",
+      "params": {
+        "blocks": 4
+      }
+    }
+  ],
+  "reward": "sticker-numbers-count-3",
+  "estimatedMinutes": 3
+}

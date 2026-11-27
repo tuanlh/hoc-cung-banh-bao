@@ -1,0 +1,65 @@
+[
+  {
+    "id": "apple",
+    "en": "apple",
+    "vi": "quả táo",
+    "kind": "word",
+    "image": "fruits-food/apple",
+    "audioEn": "en/apple",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "banana",
+    "en": "banana",
+    "vi": "quả chuối",
+    "kind": "word",
+    "image": "fruits-food/banana",
+    "audioEn": "en/banana",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "orange",
+    "en": "orange",
+    "vi": "quả cam",
+    "kind": "word",
+    "image": "fruits-food/orange",
+    "audioEn": "en/orange",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "grapes",
+    "en": "grapes",
+    "vi": "chùm nho",
+    "kind": "word",
+    "image": "fruits-food/grapes",
+    "audioEn": "en/grapes",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "bread",
+    "en": "bread",
+    "vi": "bánh mì",
+    "kind": "word",
+    "image": "fruits-food/bread",
+    "audioEn": "en/bread",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "milk",
+    "en": "milk",
+    "vi": "ly sữa",
+    "kind": "word",
+    "image": "fruits-food/milk",
+    "audioEn": "en/milk",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "egg",
+    "en": "egg",
+    "vi": "quả trứng",
+    "kind": "word",
+    "image": "fruits-food/egg",
+    "audioEn": "en/egg",
+    "style": "realistic-soft"
+  }
+]

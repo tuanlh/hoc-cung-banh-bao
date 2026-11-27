@@ -1,0 +1,30 @@
+# (Dời từ tests/e2e/maestro/ ở T158; đường dẫn cũ nhắc ở T036/T046/T052 không còn đúng.)
+# Bé tự chơi trọn bài Fruits 1: sảnh -> chủ đề -> bài -> chạm 3 vật -> ăn mừng.
+# Chạy: maestro test tests/qa/flows/system/play-lesson.yaml   (cần thiết bị/emulator với dev build)
+appId: com.banhbao.hoccung
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: lobby
+    timeout: 15000
+- tapOn:
+    id: topic-fruits-food
+- extendedWaitUntil:
+    visible:
+      id: topic-map
+    timeout: 20000
+- tapOn:
+    id: lesson-fruits-find
+# Bài có 3 game + màn chuyển: tái dùng vòng chạm target-correct (tới screen-celebration).
+- runFlow:
+    file: ../_lib/finish-lesson.yaml
+- extendedWaitUntil:
+    visible:
+      id: celebration-next
+    timeout: 20000
+- tapOn:
+    id: celebration-next
+- assertVisible:
+    id: topic-map

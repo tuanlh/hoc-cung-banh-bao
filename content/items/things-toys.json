@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ball",
+    "en": "ball",
+    "vi": "quả bóng",
+    "kind": "word",
+    "image": "things-toys/ball",
+    "audioEn": "en/ball",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "car",
+    "en": "car",
+    "vi": "xe ô tô",
+    "kind": "word",
+    "image": "things-toys/car",
+    "audioEn": "en/car",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "doll",
+    "en": "doll",
+    "vi": "búp bê",
+    "kind": "word",
+    "image": "things-toys/doll",
+    "audioEn": "en/doll",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "teddy-bear",
+    "en": "teddy bear",
+    "vi": "gấu bông",
+    "kind": "word",
+    "image": "things-toys/teddy-bear",
+    "audioEn": "en/teddy-bear",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "book",
+    "en": "book",
+    "vi": "quyển sách",
+    "kind": "word",
+    "image": "things-toys/book",
+    "audioEn": "en/book",
+    "style": "cute-cartoon"
+  }
+]

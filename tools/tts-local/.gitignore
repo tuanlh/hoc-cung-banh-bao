@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+samples/
+mascot-candidates/
+mascot-preview.png
+images-sheet.png
+redo-sheet.png
+stickers-sheet.png

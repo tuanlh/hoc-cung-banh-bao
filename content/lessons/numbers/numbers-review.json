@@ -1,0 +1,38 @@
+{
+  "id": "numbers-review",
+  "topicId": "numbers",
+  "order": 6,
+  "kind": "review",
+  "itemIds": [
+    "number-1",
+    "number-2",
+    "number-3",
+    "number-4",
+    "number-5",
+    "number-6"
+  ],
+  "games": [
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 2,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "rhythm-drum",
+      "params": {
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "trophy-numbers",
+  "estimatedMinutes": 4
+}

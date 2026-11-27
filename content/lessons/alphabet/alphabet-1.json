@@ -1,0 +1,42 @@
+{
+  "id": "alphabet-1",
+  "topicId": "alphabet",
+  "order": 1,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-a",
+    "letter-b",
+    "letter-c"
+  ],
+  "games": [
+    {
+      "gameType": "video",
+      "itemIds": [
+        "letter-a"
+      ],
+      "params": {
+        "src": "alphabet-song",
+        "loop": false
+      }
+    },
+    {
+      "gameType": "pop-balloons",
+      "params": {
+        "balloons": 3,
+        "maxOnScreen": 3,
+        "rounds": 3,
+        "speed": "slow",
+        "skin": "balloon"
+      }
+    },
+    {
+      "gameType": "trace-letter",
+      "params": {
+        "rounds": 3,
+        "fallbackAfterWrong": 2
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-1",
+  "estimatedMinutes": 3
+}

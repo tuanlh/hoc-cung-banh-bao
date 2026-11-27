@@ -1,0 +1,63 @@
+# Bản đồ chủ đề: chụp trang đầu và TRANG CUỐI (chứa ô review xếp chung với bài 4) (T130).
+# Deep link QA chưa có screen=topic nên mở sảnh (progress=all-done -> trang 0 có thẻ topic-animals) rồi chạm thẻ.
+# animals: 4 bài thường + review => 5 ô = 2 trang (PAGE_SIZE 3), review xếp chung (không đệm, không trang riêng) ở ô 2 trang 2
+# (trang 1: 3 thẻ, trang 2: bài 4 + review) => vuốt 1 lần. Quyết định người dùng 2026-11-20 (thay D10 cũ). Flow này cố định cho animals.
+# Bản đồ mở sẵn trang chứa bài gợi ý; all-done gợi ý hello-talk (không thuộc animals) nên trang đầu = trang 0.
+# Chạm id tốn ~3,4s (hierarchy). KHÔNG assert thẻ ngoài trang (bị ẩn accessibility); trang cuối chụp ảnh là chính.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'lobby'
+  lesson: ''
+  game: ''
+  seed: '1'
+  progress: 'all-done'
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- extendedWaitUntil:
+    visible:
+      id: lobby
+    timeout: 15000
+- tapOn:
+    id: topic-animals
+- extendedWaitUntil:
+    visible:
+      id: topic-map
+    timeout: 20000
+# Chờ trang xếp xong (ngủ có trần) rồi chụp trang đầu.
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: 800
+    optional: true
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: first-page }
+# Vuốt trái 1 lần: trang 1 -> trang 2 (cuối: bài 4 + review). Chờ lật trang 300ms + dư.
+- swipe:
+    start: 80%, 55%
+    end: 20%, 55%
+    duration: 350
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: 800
+    optional: true
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: last-page }

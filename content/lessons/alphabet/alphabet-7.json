@@ -1,0 +1,34 @@
+{
+  "id": "alphabet-7",
+  "topicId": "alphabet",
+  "order": 7,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-s",
+    "letter-t",
+    "letter-u"
+  ],
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "stack-tower",
+      "params": {
+        "blocks": 4
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-7",
+  "estimatedMinutes": 3
+}

@@ -1,0 +1,856 @@
+{
+  "animals/dog": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "dog, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "animals/cat": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "cat, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "animals/fish": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "fish, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "animals/bird": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "a small cute songbird perched, simple clean illustration, no text, no letters, no watermark, no logo, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "fruits-food/apple": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "apple, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "fruits-food/banana": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "banana, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "fruits-food/orange": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "one whole ripe orange fruit with a small green leaf, round citrus fruit with textured orange peel, no face, no text, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "fruits-food/grapes": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "grapes, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/1": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a big red numeral 1 standing upright as a chunky cute toy figure, the digit one clearly visible, one small smiling star above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/2": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the single digit 2 shown on one big cute round toy block, red and yellow, exactly 2 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/3": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the single digit 3 shown on one big cute round toy block, red and yellow, exactly 3 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/hello": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "cute flat cartoon illustration for a 4 year old, a little boy has just stepped out through an open front door of his house and walks toward the viewer, facing the viewer, smiling brightly and waving hello with one hand, the door is open behind him, bright morning sunshine, butterflies flying around, feeling of meeting someone happily, thick soft outlines, bright pastel colors, no text, no letters, no signs, no wall writing",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/goodbye": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "cute flat cartoon illustration for a 4 year old, a little boy with a backpack seen from behind walking away into the distance along a path while waving back over his shoulder, a little girl stands inside an open house window, leaning out, waving to him, small footprints on the path leading away into the distance, feeling of saying goodbye and see you again, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "icons/fruits-food": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "fruits food topic icon, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "icons/animals": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "animals topic icon, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "icons/numbers": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "topic icon for counting: exactly three fluffy round toy blocks in a neat row from left to right, red block with the digit 1, yellow block with the digit 2, blue block with the digit 3, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, no other text, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "icons/hello": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "hello topic icon, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/fruits-1": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a shiny red apple with a green leaf, smiling happily, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/fruits-find": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a green apple peeking out from behind a small wicker basket, playful hide and seek, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/animals-pets": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute puppy wagging its tail happily, sitting, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/animals-balloons": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute puppy holding three colorful balloons by strings, joyful, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/animals-match": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute puppy and a cute kitten sitting side by side, friends, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/numbers-count": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the number three shown as a cute toy block with three small stars around it, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/hello-talk": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "sticker of Hello!, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "fruits-food/egg": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "egg, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "animals/horse": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "horse, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/ice-cream": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "ice cream, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/juice": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "juice, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/kite": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "kite, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/lion": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "lion, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "fruits-food/milk": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "a tall glass of fresh white milk, large and centered, filling the frame, no text, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/nest": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "nest, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "animals/pig": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "pig, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/queen": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "queen, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/rabbit": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "rabbit, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/sun": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "sun, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "things-toys/teddy-bear": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute brown teddy bear sitting, smiling, no text, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/umbrella": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "umbrella, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/violin": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "violin, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/watermelon": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "watermelon, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/xylophone": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "xylophone, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/yo-yo": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "yo-yo, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "alphabet/zebra": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "zebra, simple clear cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "animals/cow": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "cow, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "animals/duck": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "duck, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "fruits-food/bread": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "realistic-soft",
+    "prompt": "bread, soft realistic photo-like illustration, gentle lighting, pastel plain background, single centered subject, clean edges, child-friendly, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/4": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the single digit 4 shown on one big cute round toy block, red and yellow, exactly 4 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/5": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the digit 5 shown on one big cute round toy block, red and yellow, 5 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/6": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the digit 6 shown on one big cute round toy block, red and yellow, 6 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/7": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the digit 7 shown on one big cute round toy block, red and yellow, 7 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/8": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the single digit 8 shown on one big cute round toy block, red and yellow, exactly 8 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/9": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the single digit 9 shown on one big cute round toy block, red and yellow, exactly 9 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "numbers/10": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the digit 10 shown on one big cute round toy block, red and yellow, 10 small smiling stars above it, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, centered, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/good-morning": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a little girl stretching and smiling in her bed next to a bright window, the morning sun rising outside, a rooster on the windowsill, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/good-night": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a little boy asleep in bed hugging a teddy bear, crescent moon and stars outside the window, a small night lamp glowing, peaceful, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/thank-you": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a little boy happily receiving a red apple from a little girl, both smiling, a small red heart floating between them, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/youre-welcome": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a little girl smiling kindly and holding open her hands after giving a gift, a small heart above, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/please": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a little girl with her hands pressed together asking politely for a cookie from her mother, gentle smile, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/sorry": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a little boy with a sad face looking down gently after dropping his friend's toy, he holds the toy out to a friend who smiles forgivingly, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/yes": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a smiling little girl nodding her head yes with a big thumbs up, a green round check mark glowing next to her, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, no text, no letters, no signs",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "hello/no": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute little boy shaking his head no, arms crossed in front of his chest, big round open eyes, eyebrows slightly furrowed, small determined mouth, head tilted, cute flat cartoon illustration for a 4 year old, thick soft outlines, bright pastel colors, plain cream background, no text, no letters, no symbols, no signs",
+    "placeholder": false,
+    "date": "2026-11-15"
+  },
+  "things-toys/ball": {
+    "source": "vẽ bằng code (PIL)",
+    "style": "cute-flat-cartoon-code",
+    "prompt": "",
+    "placeholder": false,
+    "date": "2026-11-16"
+  },
+  "things-toys/car": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "car, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "things-toys/doll": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "doll, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "things-toys/book": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "book, cute flat cartoon illustration, thick soft outlines, rounded shapes, bright pastel colors, plain background, single centered subject, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "icons/things-toys": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "topic icon for toys: a teddy bear, a red ball and a toy car together, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, no text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "icons/alphabet": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "topic icon for the alphabet: three colorful toy letter blocks A B C stacked, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/hello-morning": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a smiling sun rising over a little bed with a sleeping teddy bear, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/hello-thanks": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "two cute small hands gently holding one red heart, pure white background, nothing else above or below, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, absolutely no text, no letters, no words",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/hello-please": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a smiling child with hands together asking politely, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/hello-yesno": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a green round thumbs up hand and a red round stop hand side by side, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/animals-farm": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute smiling cow standing by a small red barn, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/food-1": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a smiling slice of bread with a glass of milk, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/toys-1": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute teddy bear holding a colorful ball, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/toys-find": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute little red toy car with big smiling eyes, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/toys-match": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a cute toy box full of colorful toys with a smiling face, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no text, no letters",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/numbers-count-2": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the number six shown as a cute toy block with six small stars around it, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/numbers-count-3": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the number ten shown as a cute toy block with ten small stars around it, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/numbers-hear": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the number five shown as a cute toy block with five small stars around it, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/numbers-find": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the number four shown as a cute toy block with four small stars around it, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-1": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter A next to a apple, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-2": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter D next to a dog, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-3": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter G next to a grapes, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-4": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter J next to a juice, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-5": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "a big letter M next to a plain glass of white milk without any label, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text, no words",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-6": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter P next to a pig, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-7": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter S next to a sun, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-8": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter V next to a violin, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "stickers/alphabet-9": {
+    "source": "FLUX.1-schnell (local, Apache-2.0)",
+    "style": "cute-cartoon",
+    "prompt": "the big letter Y next to a yo-yo, cute alphabet sticker, die-cut sticker with thick white border, cute flat cartoon illustration, thick soft outlines, bright pastel colors, plain background, single centered subject, no other text",
+    "placeholder": false,
+    "date": "2026-11-14"
+  },
+  "ui/trophy": {
+    "source": "AI-generated (do người dùng cung cấp)",
+    "style": "cute-cartoon-ai",
+    "prompt": "",
+    "placeholder": false,
+    "date": "2026-11-16"
+  },
+  "ui/review-chest": {
+    "source": "AI-generated (do người dùng cung cấp)",
+    "style": "cute-cartoon-ai",
+    "prompt": "",
+    "placeholder": false,
+    "date": "2026-11-16"
+  },
+  "ui/card-back": {
+    "source": "AI-generated (do người dùng cung cấp)",
+    "style": "cute-cartoon-ai",
+    "prompt": "",
+    "placeholder": false,
+    "date": "2026-11-16"
+  },
+  "sfx/swipe": {
+    "source": "Tổng hợp bằng Python (nhiễu lọc thông thấp, bao sin², 0,24 s; tools/gen-sfx/swipe.py) rồi ffmpeg AAC, không dùng mẫu bên thứ ba; giấy phép: sở hữu dự án",
+    "style": "synth-swish",
+    "prompt": "",
+    "placeholder": false,
+    "date": "2026-11-22"
+  },
+  "sfx/ring": {
+    "source": "Tổng hợp bằng Python (sóng sin + hoạ âm, 2 cặp chuông G5-C6), không dùng mẫu bên thứ ba; giấy phép: sở hữu dự án",
+    "style": "synth-chime",
+    "prompt": "",
+    "placeholder": false,
+    "date": "2026-11-20"
+  },
+  "sfx/call-end": {
+    "source": "Tổng hợp bằng Python (hai nốt chuông ngắn đi xuống), không dùng mẫu bên thứ ba; giấy phép: sở hữu dự án",
+    "style": "synth-chime",
+    "prompt": "",
+    "placeholder": false,
+    "date": "2026-11-20"
+  },
+  "vi/teacher-call-incoming": {
+    "source": "Azure TTS vi-VN-HoaiMyNeural (giọng cô duy nhất của app)",
+    "style": "tts",
+    "prompt": "Có cô giáo gọi con này!",
+    "placeholder": false,
+    "date": "2026-11-20"
+  },
+  "ui/basket": {
+    "source": "AI-generated (OpenAI Codex CLI built-in image generation)",
+    "style": "cute-cartoon-ai",
+    "prompt": "Empty woven picnic basket with red gingham cloth, isolated on white; source assets-src/images/ui/basket.png",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/meadow": {
+    "source": "AI-generated (OpenAI Codex CLI built-in image generation)",
+    "style": "cute-cartoon-ai",
+    "prompt": "Sunny pastel meadow, empty center; source assets-src/backgrounds/meadow.png",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/play": {
+    "source": "AI-generated (OpenAI Codex CLI built-in image generation)",
+    "style": "cute-cartoon-ai",
+    "prompt": "Very pale cream game background with faint mint hill; source assets-src/backgrounds/play.png",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/night": {
+    "source": "AI-generated (OpenAI Codex CLI built-in image generation)",
+    "style": "cute-cartoon-ai",
+    "prompt": "Calm night sky with crescent moon; source assets-src/backgrounds/night.png",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "app-icon": {
+    "source": "AI-generated (OpenAI Codex CLI built-in image generation)",
+    "style": "cute-cartoon-ai",
+    "prompt": "Glossy 3D toy blocks A-1-B wrapped by an open blue glowing orbit ring, transparent background; composed from assets/logo layers (launcher background white)",
+    "placeholder": false,
+    "date": "2026-11-27"
+  },
+  "logo-loading-layers": {
+    "source": "AI-generated (OpenAI Codex CLI built-in image generation) blocks; glow ring drawn by script",
+    "style": "cute-cartoon-ai",
+    "prompt": "assets/logo/block-{a,1,b}.png: three separate glossy 3D toy blocks A, 1, B on transparent background; ring-back.png, ring-front.png: open glowing orbit ring split in two layers",
+    "placeholder": false,
+    "date": "2026-11-27"
+  },
+  "ui/fish": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "fish, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/mole": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "mole, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/bush": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "bush, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/parachute-gift": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "parachute-gift, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/bus": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "bus, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/train-engine": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "train-engine, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/wagon": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "wagon, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/drum": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "drum, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/barn": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "barn, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/house": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "house, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/fruit-crate": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "fruit-crate, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/plate": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "plate, cute soft children picture-book illustration, plain white background, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/scene-farm": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "scene-farm, calm low-detail children picture-book background, no characters, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/scene-kitchen": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "scene-kitchen, calm low-detail children picture-book background, no characters, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/scene-playroom": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "scene-playroom, calm low-detail children picture-book background, no characters, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/scene-park": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "scene-park, calm low-detail children picture-book background, no characters, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "backgrounds/scene-lake": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "scene-lake, calm lakeside with grass bank and wooden pier on the left, open water on the right, children picture-book background, no characters, no text",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/fishing-rod": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "wooden children fishing rod with cork handle and red reel, diagonal, single object, plain background",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/bobber": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "red and white fishing bobber with small hook and smiling worm bait, single object, plain background",
+    "placeholder": false,
+    "date": "2026-11-26"
+  },
+  "ui/bucket": {
+    "source": "OpenAI image generation via Codex CLI",
+    "style": "cute-cartoon",
+    "prompt": "blue fishing bucket filled with water, single object, plain background",
+    "placeholder": false,
+    "date": "2026-11-26"
+  }
+}

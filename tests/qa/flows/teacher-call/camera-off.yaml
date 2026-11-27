@@ -1,0 +1,45 @@
+# Quyền đã cấp nhưng camera=off (phụ huynh tắt): không PiP.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  topic: ''
+  camera: ''
+  assets: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: 'teacher-call'
+      progress: 'review-done'
+      seed: '1'
+      anim: 'off'
+      tutorial: 'skip'
+      topic: "${topic}"
+      camera: "off"
+      assets: "${assets}"
+      camPerm: 'allow'
+- extendedWaitUntil:
+    visible:
+      id: "incoming-call"
+    timeout: 15000
+- tapOn:
+    id: "call-accept"
+- extendedWaitUntil:
+    visible:
+      id: "call-screen"
+    timeout: 15000
+- assertNotVisible:
+    id: "call-pip"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: playing-camera-off }
+- tapOn:
+    id: "call-end"
+- extendedWaitUntil:
+    visible:
+      id: "call-ended"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "screen-topic"
+    timeout: 15000

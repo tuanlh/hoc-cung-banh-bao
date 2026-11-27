@@ -1,0 +1,34 @@
+{
+  "id": "alphabet-3",
+  "topicId": "alphabet",
+  "order": 3,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-g",
+    "letter-h",
+    "letter-i"
+  ],
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "fishing",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "connect-dots",
+      "params": {
+        "minDots": 5
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-3",
+  "estimatedMinutes": 3
+}

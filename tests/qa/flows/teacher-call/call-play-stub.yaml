@@ -1,0 +1,46 @@
+# Nhận -> xoay dọc -> phát stub (~10s) -> màn kết thúc -> xoay ngang về Topic. Hướng kiểm qua QA_EVT (call_rotate_portrait/landscape).
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  topic: ''
+  camera: ''
+  assets: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: 'teacher-call'
+      progress: 'review-done'
+      seed: '1'
+      anim: 'off'
+      tutorial: 'skip'
+      topic: "${topic}"
+      camera: "${camera}"
+      assets: "${assets}"
+- extendedWaitUntil:
+    visible:
+      id: "incoming-call"
+    timeout: 15000
+- tapOn:
+    id: "call-accept"
+- extendedWaitUntil:
+    visible:
+      id: "call-screen"
+    timeout: 15000
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: playing }
+- extendedWaitUntil:
+    visible:
+      id: "call-ended"
+    timeout: 30000
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: ended }
+- extendedWaitUntil:
+    visible:
+      id: "screen-topic"
+    timeout: 15000
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: topic }

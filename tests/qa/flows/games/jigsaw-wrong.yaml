@@ -1,0 +1,42 @@
+# Game jigsaw: thả mảnh SAI 2 lần (chạm piece-0 không kéo = thả ngoài ô) -> viền sáng chỗ đúng, app KHÔNG tự ghép; sau đó hook drag-correct-all kéo đúng.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'game'
+  lesson: 'fruits-find'
+  game: 'jigsaw'
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+- runFlow:
+    file: ../_lib/snap-mid.yaml
+    env: { scenarioId: "${scenarioId}", step: mid-ready }
+- tapOn:
+    id: piece-0
+- tapOn:
+    id: piece-0
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: after-wrong }
+- runFlow:
+    file: ../_lib/snap-mid.yaml
+    env: { scenarioId: "${scenarioId}", step: mid-wrong }

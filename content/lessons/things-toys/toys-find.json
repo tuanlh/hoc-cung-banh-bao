@@ -1,0 +1,38 @@
+{
+  "id": "toys-find",
+  "topicId": "things-toys",
+  "order": 2,
+  "kind": "lesson",
+  "itemIds": [
+    "ball",
+    "car",
+    "doll",
+    "teddy-bear",
+    "book"
+  ],
+  "thumbnail": "book",
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "mole-peek",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "jigsaw",
+      "params": {
+        "pieces": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-toys-find",
+  "estimatedMinutes": 3
+}

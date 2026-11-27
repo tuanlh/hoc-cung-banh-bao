@@ -1,0 +1,29 @@
+# Game tap-to-hear: bỏ trống không chạm, time=10 (gợi ý ở 0.5/0.8/2.0s); chụp trước/sau 4s.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'game'
+  lesson: 'animals-match'
+  game: 'tap-to-hear'
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: '10'
+  hints: ''
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/idle-hints.yaml
+    env: { scenarioId: "${scenarioId}", idleMs: "4000" }

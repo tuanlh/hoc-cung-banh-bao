@@ -1,0 +1,29 @@
+# Smoke: mở một màn qua deep link, chờ marker screen-<screen>, chụp ảnh `screen`.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'lobby'
+  lesson: ''
+  game: ''
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: screen }

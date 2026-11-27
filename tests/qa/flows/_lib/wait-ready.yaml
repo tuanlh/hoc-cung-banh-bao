@@ -1,0 +1,8 @@
+# Subflow: chờ app sẵn sàng (màn hiện tại đã render). Env: screen (mặc định lobby; marker screen-<screen>), timeout (ms).
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- extendedWaitUntil:
+    visible:
+      id: "screen-${typeof screen === 'undefined' ? 'lobby' : screen}"
+    timeout: "${typeof timeout === 'undefined' ? '15000' : timeout}"

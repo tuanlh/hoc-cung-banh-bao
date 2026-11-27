@@ -1,0 +1,53 @@
+# Subflow: mở app ở chế độ QA qua deep link banhbao://qa?... (src/core/qa/params.ts), rồi chờ marker `screen-<screen>`.
+# Env (rỗng = app bỏ qua, dùng mặc định):
+#   screen   lobby|lesson|game|review|transition|celebration|rest|gallery|teacher-call   (marker chờ = screen-${screen})
+#   lesson   id bài thật (hello-talk, fruits-1, animals-pets...)     game  gameType thật (tap-to-hear, find-it...)
+#   round    CHƯA có tác dụng                                         seed  SỐ nguyên (vd 1) để thứ tự ngẫu nhiên lặp lại
+#   progress empty|mid|all-done|trophy-3|review-done                              anim  off|fast|real (mặc định off)
+#   time     hệ số tăng tốc đồng hồ gợi ý (vd 10; tối đa 100)         hints on|off
+#   tutorial skip (bỏ hướng dẫn lần đầu)                              scenario  nhãn tự do   persist 1 = ghi tiến độ thật
+#   limit    off|on (mặc định off: không đếm giờ chơi 30 phút, mở khoá phiên cũ; on = giới hạn thật)
+# Lưu ý: marker `screen-<name>` chỉ có ở chế độ QA; lesson/game đi vào màn game nên dùng screen=game (marker screen-game).
+# Chạy `adb shell pm clear com.banhbao.hoccung` trước mỗi lượt (runner làm), vì hết giờ chơi -> màn Rest.
+appId: com.banhbao.hoccung
+# Không khai báo env mặc định ở đây: default của subflow ghi đè env do flow cha truyền (Maestro 2.12.1). Dùng typeof để có giá trị mặc định.
+---
+# camPerm (tuỳ chọn, cho kịch bản cuộc gọi cô giáo): allow|deny = cấp/từ chối quyền CAMERA khi mở app. Rỗng = mặc định của Maestro (cấp mọi quyền).
+- runFlow:
+    when:
+      true: "${typeof camPerm !== 'undefined' && camPerm === 'deny'}"
+    commands:
+      - launchApp:
+          permissions:
+            android.permission.CAMERA: deny
+- runFlow:
+    when:
+      true: "${typeof camPerm !== 'undefined' && camPerm === 'allow'}"
+    commands:
+      - launchApp:
+          permissions:
+            android.permission.CAMERA: allow
+- runFlow:
+    when:
+      true: "${typeof camPerm === 'undefined' || (camPerm !== 'deny' && camPerm !== 'allow')}"
+    commands:
+      - launchApp
+# Chờ app vào lobby (QaRoot đã gắn listener 'url') rồi mới gửi deep link; gửi sớm hơn thì link bị mất.
+- extendedWaitUntil:
+    visible:
+      id: "screen-lobby"
+    timeout: 20000
+- openLink: "banhbao://qa?screen=${typeof screen === 'undefined' ? 'lobby' : screen}&lesson=${typeof lesson === 'undefined' ? '' : lesson}&game=${typeof game === 'undefined' ? '' : game}&round=${typeof round === 'undefined' ? '' : round}&seed=${typeof seed === 'undefined' ? '1' : seed}&progress=${typeof progress === 'undefined' ? '' : progress}&anim=${typeof anim === 'undefined' ? 'off' : anim}&time=${typeof time === 'undefined' ? '' : time}&hints=${typeof hints === 'undefined' ? '' : hints}&tutorial=${typeof tutorial === 'undefined' ? '' : tutorial}&scenario=${typeof scenario === 'undefined' ? '' : scenario}&persist=${typeof persist === 'undefined' ? '' : persist}&limit=${typeof limit === 'undefined' ? 'off' : limit}&topic=${typeof topic === 'undefined' ? '' : topic}&camera=${typeof camera === 'undefined' ? '' : camera}&assets=${typeof assets === 'undefined' ? '' : assets}"
+- extendedWaitUntil:
+    visible:
+      id: "screen-${typeof screen === 'undefined' ? 'lobby' : screen}"
+    timeout: 15000
+# Game: chờ thêm marker game-ready (vòng đầu đã render, hết thoại intro; QaMarker trong GameHost) trước khi chụp ảnh `start`.
+- runFlow:
+    when:
+      true: "${typeof screen !== 'undefined' && screen === 'game'}"
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: "game-ready"
+          timeout: 30000

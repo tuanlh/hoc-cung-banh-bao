@@ -1,0 +1,25 @@
+// Đăng ký các game vào registry (side-effect imports).
+import './tap-to-hear';
+import './find-it';
+import './count';
+import './drag-match';
+import './pop-balloons';
+import './talk-scene';
+import './video';
+import './memory-match';
+import './shadow-match';
+import './feed-mascot';
+import './jigsaw';
+import './trace-letter';
+import './peekaboo';
+import './explore-scene';
+import './fishing';
+import './mole-peek';
+import './catch-gift';
+import './drive-path';
+import './train-load';
+import './connect-dots';
+import './sort-baskets';
+import './phonics-pair';
+import './stack-tower';
+import './rhythm-drum';

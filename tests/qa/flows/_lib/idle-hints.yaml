@@ -1,0 +1,20 @@
+# Subflow: bỏ trống không chạm để quan sát gợi ý (nhấp nháy/mũi tên). Env: idleMs (mặc định 8000), scenarioId. Nên mở game với time=10 (gợi ý nhanh x10: 0.5/0.8/2.0s).
+# Chụp 2 ảnh: trước và sau khoảng chờ (tên theo shot.yaml; cần env scenarioId).
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- runFlow:
+    file: shot.yaml
+    env:
+      scenarioId: "${typeof scenarioId === 'undefined' ? 'unknown' : scenarioId}"
+      step: idle-before
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: "${typeof idleMs === 'undefined' ? '8000' : idleMs}"
+    optional: true
+- runFlow:
+    file: shot.yaml
+    env:
+      scenarioId: "${typeof scenarioId === 'undefined' ? 'unknown' : scenarioId}"
+      step: idle-after

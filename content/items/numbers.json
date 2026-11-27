@@ -1,0 +1,102 @@
+[
+  {
+    "id": "number-1",
+    "en": "one",
+    "vi": "một",
+    "kind": "number",
+    "value": 1,
+    "image": "numbers/1",
+    "audioEn": "en/one",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-2",
+    "en": "two",
+    "vi": "hai",
+    "kind": "number",
+    "value": 2,
+    "image": "numbers/2",
+    "audioEn": "en/two",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-3",
+    "en": "three",
+    "vi": "ba",
+    "kind": "number",
+    "value": 3,
+    "image": "numbers/3",
+    "audioEn": "en/three",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-4",
+    "en": "four",
+    "vi": "bốn",
+    "kind": "number",
+    "value": 4,
+    "image": "numbers/4",
+    "audioEn": "en/four",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-5",
+    "en": "five",
+    "vi": "năm",
+    "kind": "number",
+    "value": 5,
+    "image": "numbers/5",
+    "audioEn": "en/five",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-6",
+    "en": "six",
+    "vi": "sáu",
+    "kind": "number",
+    "value": 6,
+    "image": "numbers/6",
+    "audioEn": "en/six",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-7",
+    "en": "seven",
+    "vi": "bảy",
+    "kind": "number",
+    "value": 7,
+    "image": "numbers/7",
+    "audioEn": "en/seven",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-8",
+    "en": "eight",
+    "vi": "tám",
+    "kind": "number",
+    "value": 8,
+    "image": "numbers/8",
+    "audioEn": "en/eight",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-9",
+    "en": "nine",
+    "vi": "chín",
+    "kind": "number",
+    "value": 9,
+    "image": "numbers/9",
+    "audioEn": "en/nine",
+    "style": "cute-cartoon"
+  },
+  {
+    "id": "number-10",
+    "en": "ten",
+    "vi": "mười",
+    "kind": "number",
+    "value": 10,
+    "image": "numbers/10",
+    "audioEn": "en/ten",
+    "style": "cute-cartoon"
+  }
+]

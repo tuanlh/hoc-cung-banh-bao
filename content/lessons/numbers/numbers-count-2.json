@@ -1,0 +1,38 @@
+{
+  "id": "numbers-count-2",
+  "topicId": "numbers",
+  "order": 3,
+  "kind": "lesson",
+  "itemIds": [
+    "number-1",
+    "number-2",
+    "number-3",
+    "number-4",
+    "number-5",
+    "number-6"
+  ],
+  "thumbnail": "number-2",
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "catch-gift",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "train-load",
+      "params": {
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-numbers-count-2",
+  "estimatedMinutes": 3
+}

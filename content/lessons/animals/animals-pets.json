@@ -1,0 +1,40 @@
+{
+  "id": "animals-pets",
+  "topicId": "animals",
+  "order": 1,
+  "kind": "lesson",
+  "itemIds": [
+    "dog",
+    "cat",
+    "fish"
+  ],
+  "thumbnail": "cat",
+  "games": [
+    {
+      "gameType": "video",
+      "itemIds": [
+        "dog"
+      ],
+      "params": {
+        "src": "animals-song",
+        "loop": false
+      }
+    },
+    {
+      "gameType": "mole-peek",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-animals-pets",
+  "estimatedMinutes": 3
+}

@@ -1,0 +1,39 @@
+{
+  "id": "alphabet-review",
+  "topicId": "alphabet",
+  "order": 10,
+  "kind": "review",
+  "itemIds": [
+    "letter-a",
+    "letter-d",
+    "letter-i",
+    "letter-m",
+    "letter-s",
+    "letter-z"
+  ],
+  "games": [
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 2,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "phonics-pair",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "trophy-alphabet",
+  "estimatedMinutes": 4
+}

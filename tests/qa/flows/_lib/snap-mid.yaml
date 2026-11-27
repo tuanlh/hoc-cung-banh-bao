@@ -1,0 +1,17 @@
+# Subflow: đánh dấu điểm đo GIỮA lúc chơi. snap.mjs tìm `snap-mid.yaml` + `step: mid-*` trong flow, rồi chạy tuần tự: flow cắt tới điểm này
+# (subflow đổi thành shot.yaml), đo hierarchy/screencap khi không có maestro nào chạy, rồi chạy flow đầy đủ (cũng dùng shot.yaml, không giữ).
+# Chạy trực tiếp (không qua snap.mjs) thì chụp ảnh rồi đứng yên holdMs (mặc định 6000ms).
+# Env: scenarioId, step (bắt buộc), holdMs.
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- runFlow:
+    file: shot.yaml
+    env:
+      scenarioId: "${typeof scenarioId === 'undefined' ? 'unknown' : scenarioId}"
+      step: "${typeof step === 'undefined' ? 'mid-ready' : step}"
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: "${typeof holdMs === 'undefined' ? '6000' : holdMs}"
+    optional: true

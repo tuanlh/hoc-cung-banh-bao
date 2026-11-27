@@ -1,0 +1,38 @@
+# Hết giờ chơi giữa cuộc gọi (SessionTimer ending -> GOODBYE, tự kết thúc <= 15s). Cần bản e2e/dev (sessionLimitMin chỉ ở E2E).
+# CHƯA kiểm chứng trên máy: nếu applyLaunch đặt lại SessionTimer khi mở teacher-call thì đổi sang time=100&limit=on (xem README T254).
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  topic: ''
+  camera: ''
+  assets: ''
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "screen-lobby"
+    timeout: 20000
+- openLink: "banhbao://?sessionLimitMin=0"
+- openLink: "banhbao://qa?screen=game&lesson=hello-talk&seed=1&anim=off&tutorial=skip&limit=on"
+- extendedWaitUntil:
+    visible:
+      id: "game-ready"
+    timeout: 30000
+- openLink: "banhbao://qa?screen=teacher-call&progress=review-done&topic=${topic}&camera=${camera}&assets=${assets}&limit=on&seed=1&anim=off&tutorial=skip"
+- extendedWaitUntil:
+    visible:
+      id: "incoming-call"
+    timeout: 15000
+- tapOn:
+    id: "call-accept"
+- extendedWaitUntil:
+    visible:
+      id: "call-screen"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "call-ended"
+    timeout: 30000
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: ended }

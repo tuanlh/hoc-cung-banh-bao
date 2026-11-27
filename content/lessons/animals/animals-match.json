@@ -1,0 +1,40 @@
+{
+  "id": "animals-match",
+  "topicId": "animals",
+  "order": 4,
+  "kind": "lesson",
+  "itemIds": [
+    "dog",
+    "cat",
+    "fish"
+  ],
+  "thumbnail": "fish",
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "scene",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "pop-balloons",
+      "params": {
+        "balloons": 3,
+        "maxOnScreen": 3,
+        "rounds": 3,
+        "speed": "slow",
+        "skin": "lantern"
+      }
+    },
+    {
+      "gameType": "train-load",
+      "params": {
+        "rounds": 3,
+        "choices": 3
+      }
+    }
+  ],
+  "reward": "sticker-animals-match",
+  "estimatedMinutes": 3
+}

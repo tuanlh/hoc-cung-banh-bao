@@ -1,0 +1,39 @@
+{
+  "id": "hello-review",
+  "topicId": "hello",
+  "order": 6,
+  "kind": "review",
+  "itemIds": [
+    "phrase-hello",
+    "phrase-goodbye",
+    "phrase-thank-you",
+    "phrase-please",
+    "phrase-yes",
+    "phrase-no"
+  ],
+  "games": [
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "drive-path",
+      "params": {
+        "choices": 2,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "catch-gift",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    }
+  ],
+  "reward": "trophy-hello",
+  "estimatedMinutes": 4
+}

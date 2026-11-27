@@ -1,0 +1,1 @@
+export { StickerAlbum } from './StickerAlbum';

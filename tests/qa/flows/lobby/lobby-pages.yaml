@@ -1,0 +1,78 @@
+# Sảnh: chụp đủ 3 trang bằng cách vuốt ngang (T130 - 6 cúp chủ đề mờ/sáng + thẻ album).
+# 3 trang KHÔNG lặp vòng (trang đầu chỉ vuốt tới, trang cuối chỉ vuốt lui; quyết định 2026-11-20): flow vuốt
+# PHẢI 2 lần về trang đầu (đứng yên nếu đã ở trang đầu) rồi vuốt trái 2 lần: ảnh page-a/b/c = trang 1/2/3
+# bất kể trang mở sẵn là trang nào (theo progress).
+# KHÔNG assert thẻ ngoài trang: thẻ trang khác bị ẩn accessibility (peek) - chỉ dựa vào ảnh.
+# Chờ sau vuốt: lật trang 300ms + dư; "chờ id không tồn tại có trần" = ngủ có trần (cách của snap-mid.yaml).
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'lobby'
+  lesson: ''
+  game: ''
+  seed: '1'
+  progress: 'empty'
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+# Về trang đầu: vuốt phải 2 lần (không lặp vòng; ở trang đầu thì đứng yên).
+- swipe:
+    start: 20%, 55%
+    end: 80%, 55%
+    duration: 350
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: 800
+    optional: true
+- swipe:
+    start: 20%, 55%
+    end: 80%, 55%
+    duration: 350
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: 800
+    optional: true
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: page-a }
+# Vuốt trái (trang kế). Bắt đầu trong vùng danh sách, không sát mép.
+- swipe:
+    start: 80%, 55%
+    end: 20%, 55%
+    duration: 350
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: 800
+    optional: true
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: page-b }
+- swipe:
+    start: 80%, 55%
+    end: 20%, 55%
+    duration: 350
+- extendedWaitUntil:
+    visible:
+      id: "__khong-ton-tai__"
+    timeout: 800
+    optional: true
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: page-c }

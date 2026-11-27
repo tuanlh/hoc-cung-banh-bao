@@ -1,0 +1,55 @@
+{
+  "id": "animals-review",
+  "topicId": "animals",
+  "order": 5,
+  "kind": "review",
+  "itemIds": [
+    "dog",
+    "cat",
+    "bird",
+    "cow",
+    "duck",
+    "pig"
+  ],
+  "games": [
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "catch-gift",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "sort-baskets",
+      "params": {
+        "baskets": [
+          {
+            "icon": "ui/barn",
+            "itemIds": [
+              "cow",
+              "duck",
+              "pig"
+            ]
+          },
+          {
+            "icon": "ui/house",
+            "itemIds": [
+              "dog",
+              "cat",
+              "bird"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reward": "trophy-animals",
+  "estimatedMinutes": 4
+}

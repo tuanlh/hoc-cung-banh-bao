@@ -1,0 +1,38 @@
+# Bài học có G1 là `video` (animals-pets, alphabet-1...): mở từ G1, chờ clip phát HẾT (_lib/wait-video-end.yaml, ~45s),
+# rồi chọn đúng liên tiếp qua các game còn lại + màn chuyển tới chúc mừng (_lib/finish-lesson.yaml, tối đa 90 lượt).
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'game'
+  lesson: 'animals-pets'
+  game: 'video'
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+- runFlow:
+    file: ../_lib/wait-video-end.yaml
+    env: { scenarioId: "${scenarioId}", step: video-mid }
+- runFlow:
+    file: ../_lib/finish-lesson.yaml
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: celebration }

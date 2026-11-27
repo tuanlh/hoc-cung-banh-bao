@@ -1,0 +1,39 @@
+{
+  "id": "alphabet-6",
+  "topicId": "alphabet",
+  "order": 6,
+  "kind": "lesson",
+  "itemIds": [
+    "letter-p",
+    "letter-q",
+    "letter-r"
+  ],
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "scene",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "pop-balloons",
+      "params": {
+        "balloons": 3,
+        "maxOnScreen": 3,
+        "rounds": 3,
+        "speed": "slow",
+        "skin": "bubble"
+      }
+    },
+    {
+      "gameType": "phonics-pair",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    }
+  ],
+  "reward": "sticker-alphabet-6",
+  "estimatedMinutes": 3
+}

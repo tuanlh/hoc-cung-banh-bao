@@ -1,0 +1,21 @@
+# T161: bài animals-pets chơi trọn 3 game (G1 = video: chờ clip hết, không chạm) + màn chuyển + resume + celebration.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  lesson: 'animals-pets'
+  seed: '1'
+  anim: 'off'
+  tutorial: 'skip'
+  g1Id: 'video-game'
+  g2Id: 'mole-peek'
+---
+- runFlow:
+    file: ../_lib/play-three-resume.yaml
+    env:
+      scenarioId: "${scenarioId}"
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      tutorial: "${tutorial}"
+      g1Id: "${g1Id}"
+      g2Id: "${g2Id}"

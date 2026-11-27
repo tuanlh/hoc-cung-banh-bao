@@ -1,0 +1,23 @@
+# Subflow: hoàn tất game bằng cách chọn đúng liên tiếp cho tới khi thấy màn chúc mừng (marker screen-celebration).
+# Mỗi lượt (tối đa 60; numbers-hear trace-letter cần ~39): nếu chưa tới celebration thì chờ `target-correct` (tối đa 8s, optional) rồi chạm.
+# Dùng cho tap-to-hear, find-it, count, pop-balloons, talk-scene. KHÔNG dùng cho drag-match (cần kéo thả: xem hook `drag-correct` của snap.mjs).
+appId: com.banhbao.hoccung
+---
+- repeat:
+    while:
+      notVisible:
+        id: "screen-celebration"
+    times: 60
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: "target-correct"
+          timeout: 8000
+          optional: true
+      - tapOn:
+          id: "target-correct"
+          optional: true
+- extendedWaitUntil:
+    visible:
+      id: "screen-celebration"
+    timeout: 15000

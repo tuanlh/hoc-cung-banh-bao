@@ -1,0 +1,81 @@
+[
+  {
+    "id": "dog",
+    "en": "dog",
+    "vi": "con chó",
+    "kind": "word",
+    "image": "animals/dog",
+    "audioEn": "en/dog",
+    "sfx": "sfx/dog-bark",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "cat",
+    "en": "cat",
+    "vi": "con mèo",
+    "kind": "word",
+    "image": "animals/cat",
+    "audioEn": "en/cat",
+    "sfx": "sfx/cat-meow",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "fish",
+    "en": "fish",
+    "vi": "con cá",
+    "kind": "word",
+    "image": "animals/fish",
+    "audioEn": "en/fish",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "bird",
+    "en": "bird",
+    "vi": "con chim",
+    "kind": "word",
+    "image": "animals/bird",
+    "audioEn": "en/bird",
+    "sfx": "sfx/bird-tweet",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "cow",
+    "en": "cow",
+    "vi": "con bò",
+    "kind": "word",
+    "image": "animals/cow",
+    "audioEn": "en/cow",
+    "sfx": "sfx/cow-moo",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "duck",
+    "en": "duck",
+    "vi": "con vịt",
+    "kind": "word",
+    "image": "animals/duck",
+    "audioEn": "en/duck",
+    "sfx": "sfx/duck-quack",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "pig",
+    "en": "pig",
+    "vi": "con heo",
+    "kind": "word",
+    "image": "animals/pig",
+    "audioEn": "en/pig",
+    "sfx": "sfx/pig-oink",
+    "style": "realistic-soft"
+  },
+  {
+    "id": "horse",
+    "en": "horse",
+    "vi": "con ngựa",
+    "kind": "word",
+    "image": "animals/horse",
+    "audioEn": "en/horse",
+    "sfx": "sfx/horse-neigh",
+    "style": "realistic-soft"
+  }
+]

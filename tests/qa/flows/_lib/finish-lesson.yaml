@@ -1,0 +1,55 @@
+# Subflow: chạm `target-correct` liên tục qua NHIỀU game (game -> màn chuyển -> game kế ...) cho tới khi thấy `stopAt`.
+# Khác finish-game.yaml (≤24 lần, tới screen-celebration): vòng lặp này đủ cho 3 game và đi xuyên màn chuyển
+# (`screen-transition-lesson`, tự chuyển sau ~2 giây; lúc đó không có target-correct nên bước chờ optional trôi qua).
+# Env: stopAt (mặc định screen-celebration; vd screen-transition-lesson = dừng ngay khi xong game đầu; drag-match = dừng
+# khi vào game kéo thả để hook `drag-correct-all` của snap.mjs kéo tiếp, vì Maestro không kéo theo id).
+# Tuỳ chọn "bé chậm": think (ms), wrong (0|1) — xem khối trong vòng lặp. Cha PHẢI truyền env think/wrong tường minh.
+# KHÔNG dùng cho drag-match (chạm không kéo được).
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- repeat:
+    times: 90
+    commands:
+      - runFlow:
+          when:
+            notVisible:
+              id: "${typeof stopAt === 'undefined' ? 'screen-celebration' : stopAt}"
+          commands:
+            - extendedWaitUntil:
+                visible:
+                  id: "target-correct"
+                timeout: 8000
+                optional: true
+            # Chế độ "bé chậm" (T131/SC-013): env think (ms, mặc định 0 = hành vi cũ, không chạy khối này) = nghỉ `think` ms
+            # trước MỖI lần chạm đúng (chỉ khi target-correct đang hiện, nên màn chuyển/chờ không bị cộng thêm). wrong=1 = chạm thử
+            # 1 lựa chọn sai `target-wrong-1` (nếu game có; optional) trước khi nghỉ rồi chạm đúng. Nghỉ = chờ id không tồn tại
+            # (optional, timeout = think) như snap-mid.yaml: có trần cứng, KHÔNG phải vòng chờ vô hạn.
+            - runFlow:
+                when:
+                  true: "${typeof think !== 'undefined' && Number(think) > 0}"
+                commands:
+                  - runFlow:
+                      when:
+                        visible:
+                          id: "target-correct"
+                      commands:
+                        - runFlow:
+                            when:
+                              true: "${typeof wrong !== 'undefined' && Number(wrong) > 0}"
+                            commands:
+                              - tapOn:
+                                  id: "target-wrong-1"
+                                  optional: true
+                        - extendedWaitUntil:
+                            visible:
+                              id: "__khong-ton-tai__"
+                            timeout: "${think}"
+                            optional: true
+            - tapOn:
+                id: "target-correct"
+                optional: true
+- extendedWaitUntil:
+    visible:
+      id: "${typeof stopAt === 'undefined' ? 'screen-celebration' : stopAt}"
+    timeout: 15000

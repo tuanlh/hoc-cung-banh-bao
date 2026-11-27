@@ -1,0 +1,48 @@
+# Bài học "bé chậm" (T131/SC-013): mở bài, chơi trọn 3 game + 2 màn chuyển tới chúc mừng, nghỉ `think` ms trước MỖI lần chạm đúng.
+# KHÔNG resume, KHÔNG chụp ảnh giữa bài (mỗi lần chụp tốn vài giây, làm sai số đo): chỉ chụp 1 ảnh ở celebration, SAU khi bài xong.
+# Số đo thời lượng lấy từ log QA_EVT (tools/qa/durations.mjs), không phải từ flow. Đây là chỉ số thay thế, KHÔNG phải thời gian bé thật (H3).
+# Env: scenarioId, lesson, seed, anim, time, tutorial, think (ms, mặc định 3000), wrong (0|1, mặc định 0: chạm sai 1 lần mỗi màn, nếu game có
+# `target-wrong-1`), g1Id (`video-game` nếu game 1 là video: chờ clip phát hết rồi mới chơi tiếp; còn lại để trống).
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  lesson: 'hello-talk'
+  seed: '1'
+  anim: 'off'
+  time: ''
+  tutorial: 'skip'
+  think: '3000'
+  wrong: '0'
+  g1Id: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: game
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      time: "${time}"
+      tutorial: "${tutorial}"
+# Game 1 là video: không có target để chạm, chờ clip phát hết (cùng cơ chế wait-video-end.yaml, KHÔNG chụp ảnh): chờ hiện (trần 30s),
+# rồi chờ biến mất (trần 75s, một lần có timeout cứng). Video tự hoàn thành -> màn chuyển -> game 2.
+- runFlow:
+    when:
+      true: "${g1Id === 'video-game'}"
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: "video-game"
+          timeout: 30000
+      - extendedWaitUntil:
+          notVisible:
+            id: "video-game"
+          timeout: 75000
+- runFlow:
+    file: ../_lib/finish-lesson.yaml
+    env:
+      think: "${think}"
+      wrong: "${wrong}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: celebration }

@@ -1,0 +1,38 @@
+{
+  "id": "numbers-hear",
+  "topicId": "numbers",
+  "order": 2,
+  "kind": "lesson",
+  "itemIds": [
+    "number-4",
+    "number-5",
+    "number-6",
+    "number-7",
+    "number-8"
+  ],
+  "thumbnail": "number-4",
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "grid",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "find-it",
+      "params": {
+        "choices": 2,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "connect-dots",
+      "params": {
+        "minDots": 5
+      }
+    }
+  ],
+  "reward": "sticker-numbers-hear",
+  "estimatedMinutes": 3
+}

@@ -1,0 +1,11 @@
+# Subflow: chạm đáp án. Env: target (mặc định target-correct; hoặc target-wrong-N, target-zone-correct, hoặc testID gốc theo item: item-<id>, choice-<id>, balloon-<id>, drag-<id>, obj-<i>).
+# testID ngữ nghĩa chỉ có ở chế độ QA (build e2e); đáp án KHÔNG truyền từ node qua env.
+appId: com.banhbao.hoccung
+# Không có env mặc định ở header: default của subflow ghi đè env cha truyền (Maestro 2.12.1); dùng typeof.
+---
+- extendedWaitUntil:
+    visible:
+      id: "${typeof target === 'undefined' ? 'target-correct' : target}"
+    timeout: 10000
+- tapOn:
+    id: "${typeof target === 'undefined' ? 'target-correct' : target}"

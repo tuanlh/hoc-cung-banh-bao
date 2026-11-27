@@ -1,0 +1,32 @@
+# Cuộc gọi đến: màn incoming-call + nút call-accept (landscape); chưa nhận.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  topic: ''
+  camera: ''
+  assets: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: 'teacher-call'
+      progress: 'review-done'
+      seed: '1'
+      anim: 'off'
+      tutorial: 'skip'
+      topic: "${topic}"
+      camera: "${camera}"
+      assets: "${assets}"
+- extendedWaitUntil:
+    visible:
+      id: "incoming-call"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "call-accept"
+    timeout: 15000
+- assertNotVisible:
+    id: "call-screen"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: incoming }

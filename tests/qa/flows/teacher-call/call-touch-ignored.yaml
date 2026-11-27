@@ -1,0 +1,52 @@
+# Màn dọc không có cue/chọn đáp án: chạm ngoài call-end không phản ứng; cuộc gọi vẫn chạy.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  topic: ''
+  camera: ''
+  assets: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: 'teacher-call'
+      progress: 'review-done'
+      seed: '1'
+      anim: 'off'
+      tutorial: 'skip'
+      topic: "${topic}"
+      camera: "${camera}"
+      assets: "${assets}"
+- extendedWaitUntil:
+    visible:
+      id: "incoming-call"
+    timeout: 15000
+- tapOn:
+    id: "call-accept"
+- extendedWaitUntil:
+    visible:
+      id: "call-screen"
+    timeout: 15000
+- tapOn:
+    point: "50%,40%"
+- tapOn:
+    point: "20%,20%"
+- extendedWaitUntil:
+    visible:
+      id: "call-screen"
+    timeout: 3000
+- assertNotVisible:
+    id: "call-ended"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: after-stray-taps }
+- tapOn:
+    id: "call-end"
+- extendedWaitUntil:
+    visible:
+      id: "call-ended"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "screen-topic"
+    timeout: 15000

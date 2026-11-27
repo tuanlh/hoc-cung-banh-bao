@@ -1,0 +1,37 @@
+{
+  "id": "animals-farm",
+  "topicId": "animals",
+  "order": 2,
+  "kind": "lesson",
+  "itemIds": [
+    "cow",
+    "duck",
+    "pig",
+    "horse"
+  ],
+  "thumbnail": "cow",
+  "games": [
+    {
+      "gameType": "explore-scene",
+      "params": {
+        "scene": "farm"
+      }
+    },
+    {
+      "gameType": "shadow-match",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "jigsaw",
+      "params": {
+        "pieces": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-animals-farm",
+  "estimatedMinutes": 3
+}

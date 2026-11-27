@@ -1,0 +1,37 @@
+{
+  "id": "animals-balloons",
+  "topicId": "animals",
+  "order": 3,
+  "kind": "lesson",
+  "itemIds": [
+    "dog",
+    "cat",
+    "fish",
+    "bird"
+  ],
+  "thumbnail": "bird",
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "fishing",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "drive-path",
+      "params": {
+        "choices": 2,
+        "rounds": 3
+      }
+    }
+  ],
+  "reward": "sticker-animals-balloons",
+  "estimatedMinutes": 3
+}

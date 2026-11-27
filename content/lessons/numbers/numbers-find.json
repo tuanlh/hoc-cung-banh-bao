@@ -1,0 +1,44 @@
+{
+  "id": "numbers-find",
+  "topicId": "numbers",
+  "order": 4,
+  "kind": "lesson",
+  "itemIds": [
+    "number-6",
+    "number-7",
+    "number-8",
+    "number-9",
+    "number-10"
+  ],
+  "thumbnail": "number-6",
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "grid",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "fishing",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "trace-letter",
+      "params": {
+        "rounds": 3,
+        "fallbackAfterWrong": 2
+      },
+      "itemIds": [
+        "number-7",
+        "number-8",
+        "number-9"
+      ]
+    }
+  ],
+  "reward": "sticker-numbers-find",
+  "estimatedMinutes": 3
+}

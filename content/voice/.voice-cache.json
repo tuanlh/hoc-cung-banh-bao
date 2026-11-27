@@ -1,0 +1,500 @@
+{
+  "vi/greeting-morning": {
+    "hash": "90d2cbaf195e0d2c"
+  },
+  "vi/greeting-afternoon": {
+    "hash": "6ec0ee6248cc2679"
+  },
+  "vi/greeting-evening": {
+    "hash": "aeb9807daa139523"
+  },
+  "vi/app-title": {
+    "hash": "2158058d805e37dc"
+  },
+  "vi/gentle-wrong-01": {
+    "hash": "9e831caeb742dfbf"
+  },
+  "vi/gentle-wrong-02": {
+    "hash": "ee4bc31761c03b49"
+  },
+  "vi/gentle-wrong-03": {
+    "hash": "2929b66757141dd5"
+  },
+  "vi/hint-tap-object": {
+    "hash": "f68138c38ddbd6b2"
+  },
+  "vi/hint-find-it": {
+    "hash": "4de951d511e249d3"
+  },
+  "vi/hint-count": {
+    "hash": "d23a1dce139cc17a"
+  },
+  "vi/hint-drag": {
+    "hash": "1e1f3947bcb1364c"
+  },
+  "vi/hint-balloon": {
+    "hash": "27f291a7a174939f"
+  },
+  "vi/hint-talk": {
+    "hash": "4ebaef4197d5f78a"
+  },
+  "vi/timer-warning": {
+    "hash": "dcb0db5a109fcfbe"
+  },
+  "vi/rest": {
+    "hash": "08e56ca6a5d45bf4"
+  },
+  "vi/topic-fruits-food-intro": {
+    "hash": "8ff2f2930c4fc09b"
+  },
+  "en/fruits": {
+    "hash": "20d9faab363148d1"
+  },
+  "vi/topic-animals-intro": {
+    "hash": "03fcc2cdaf1bd845"
+  },
+  "en/animals": {
+    "hash": "0c105d74cd1a5b69"
+  },
+  "vi/topic-numbers-intro": {
+    "hash": "ba7a4cc58088c700"
+  },
+  "en/numbers": {
+    "hash": "f642d2f51f9612d0"
+  },
+  "vi/topic-hello-intro": {
+    "hash": "3e6ee6cde57c0923"
+  },
+  "en/hello": {
+    "hash": "f49765485de05754"
+  },
+  "en/dog": {
+    "hash": "27f1e574ce7bd481"
+  },
+  "en/cat": {
+    "hash": "e823bac6febce78e"
+  },
+  "en/fish": {
+    "hash": "7a018db349d3a50d"
+  },
+  "en/bird": {
+    "hash": "edbd34cdcd09f92e"
+  },
+  "en/apple": {
+    "hash": "ea4f326b0d52ed77"
+  },
+  "en/banana": {
+    "hash": "835c310d7c384545"
+  },
+  "en/orange": {
+    "hash": "7a3459d8bf0f0144"
+  },
+  "en/grapes": {
+    "hash": "daf63d9a98bdf466"
+  },
+  "en/one": {
+    "hash": "86f53ad42cb6cfb2"
+  },
+  "en/two": {
+    "hash": "14bb570d04bf2001"
+  },
+  "en/three": {
+    "hash": "dc5aa535bb5eae36"
+  },
+  "en/goodbye": {
+    "hash": "38f9c250e473c070"
+  },
+  "vi/topic-things-toys-intro": {
+    "hash": "747b77d19a500303"
+  },
+  "en/toys": {
+    "hash": "0cc3610b8da89253"
+  },
+  "vi/topic-alphabet-intro": {
+    "hash": "25a78e7ae240edea"
+  },
+  "en/alphabet": {
+    "hash": "208363ffbe0aea61"
+  },
+  "en/cow": {
+    "hash": "57e493feec31a37e"
+  },
+  "en/duck": {
+    "hash": "c4960ee7f520cfcb"
+  },
+  "en/pig": {
+    "hash": "8eb20a63e026d8b4"
+  },
+  "en/horse": {
+    "hash": "2f84e0afa325ae5d"
+  },
+  "en/bread": {
+    "hash": "2cdd22d2779b9292"
+  },
+  "en/milk": {
+    "hash": "b7a9e6cff2cc0e77"
+  },
+  "en/egg": {
+    "hash": "a1c670e074c2b3c6"
+  },
+  "en/four": {
+    "hash": "0baac0f758a5dc0f"
+  },
+  "en/five": {
+    "hash": "34cdb740c23f098e"
+  },
+  "en/six": {
+    "hash": "8255a2df6f8eb7ef"
+  },
+  "en/seven": {
+    "hash": "ce4892d0437502e5"
+  },
+  "en/eight": {
+    "hash": "6dffc22ce94c88c5"
+  },
+  "en/nine": {
+    "hash": "69cc1604dee2d92d"
+  },
+  "en/ten": {
+    "hash": "3a7876405a46cbe8"
+  },
+  "en/good-morning": {
+    "hash": "d59c771a03f2ade9"
+  },
+  "en/good-night": {
+    "hash": "74044bedd2920199"
+  },
+  "en/thank-you": {
+    "hash": "119a716967bb7f73"
+  },
+  "en/youre-welcome": {
+    "hash": "78bbfe1ff8367de7"
+  },
+  "en/please": {
+    "hash": "a28b4f1d139bd72c"
+  },
+  "en/sorry": {
+    "hash": "6c2dad4f043acfc8"
+  },
+  "en/yes": {
+    "hash": "cdaffd363b5f24c0"
+  },
+  "en/no": {
+    "hash": "91b2833eccae3a72"
+  },
+  "en/ball": {
+    "hash": "d304fe18a06bc54f"
+  },
+  "en/car": {
+    "hash": "2dabb04ed626a8a9"
+  },
+  "en/doll": {
+    "hash": "6dafa5e44dd80b65"
+  },
+  "en/teddy-bear": {
+    "hash": "bfe6c77e51c94d4e"
+  },
+  "en/book": {
+    "hash": "481918c0f9bb19b5"
+  },
+  "en/letter-a": {
+    "hash": "bcda0a205c9bc920"
+  },
+  "en/letter-a-as": {
+    "hash": "63f26b367a457a49"
+  },
+  "en/letter-b": {
+    "hash": "374eea49dafb99a6"
+  },
+  "en/letter-b-as": {
+    "hash": "7c45d1640df984e7"
+  },
+  "en/letter-c": {
+    "hash": "393108ea22d9eb9f"
+  },
+  "en/letter-c-as": {
+    "hash": "ee8c4810835003f7"
+  },
+  "en/letter-d": {
+    "hash": "f0057c0c1a1b04ed"
+  },
+  "en/letter-d-as": {
+    "hash": "ec1cd225c65d0820"
+  },
+  "en/letter-e": {
+    "hash": "41891e7ad993598e"
+  },
+  "en/letter-e-as": {
+    "hash": "935c23351b4736f4"
+  },
+  "en/letter-f": {
+    "hash": "d04eee0a10b55299"
+  },
+  "en/letter-f-as": {
+    "hash": "196b5e2a11f32b17"
+  },
+  "en/letter-g": {
+    "hash": "33848eb88afd6802"
+  },
+  "en/letter-g-as": {
+    "hash": "1a167ae7e033a31d"
+  },
+  "en/letter-h": {
+    "hash": "749c361adb59c10d"
+  },
+  "en/letter-h-as": {
+    "hash": "093928292622f7c0"
+  },
+  "en/letter-i": {
+    "hash": "f40707a6110f3d89"
+  },
+  "en/letter-i-as": {
+    "hash": "17b09a2c06805ce4"
+  },
+  "en/letter-j": {
+    "hash": "ea275deec6935580"
+  },
+  "en/letter-j-as": {
+    "hash": "d440658fb99d0842"
+  },
+  "en/letter-k": {
+    "hash": "985a7417602ad256"
+  },
+  "en/letter-k-as": {
+    "hash": "4f275db71a5e6224"
+  },
+  "en/letter-l": {
+    "hash": "12960d65bdad84e2"
+  },
+  "en/letter-l-as": {
+    "hash": "646655282f27343f"
+  },
+  "en/letter-m": {
+    "hash": "5f6659398a494c06"
+  },
+  "en/letter-m-as": {
+    "hash": "143c29783a857666"
+  },
+  "en/letter-n": {
+    "hash": "296d652145cd5b10"
+  },
+  "en/letter-n-as": {
+    "hash": "12ec2ebfc953c7e8"
+  },
+  "en/letter-o": {
+    "hash": "26843a5eda4c5726"
+  },
+  "en/letter-o-as": {
+    "hash": "1b234e821a4e2e00"
+  },
+  "en/letter-p": {
+    "hash": "e6173223c625206b"
+  },
+  "en/letter-p-as": {
+    "hash": "dd1b166394c88709"
+  },
+  "en/letter-q": {
+    "hash": "c7f2eb4c04f5b1ae"
+  },
+  "en/letter-q-as": {
+    "hash": "dacb955038271823"
+  },
+  "en/letter-r": {
+    "hash": "3d2db0c01080f3e2"
+  },
+  "en/letter-r-as": {
+    "hash": "c9307846fa6dcd86"
+  },
+  "en/letter-s": {
+    "hash": "9ad1c15f146d6031"
+  },
+  "en/letter-s-as": {
+    "hash": "9a690084513f5b3f"
+  },
+  "en/letter-t": {
+    "hash": "f2a431cacdf2e1cc"
+  },
+  "en/letter-t-as": {
+    "hash": "1f6b846f17fd534e"
+  },
+  "en/letter-u": {
+    "hash": "740399353080b097"
+  },
+  "en/letter-u-as": {
+    "hash": "e4206ff31110d023"
+  },
+  "en/letter-v": {
+    "hash": "b8ff3fce57fa9d4a"
+  },
+  "en/letter-v-as": {
+    "hash": "7474d7e81128b0a3"
+  },
+  "en/letter-w": {
+    "hash": "07d415096de81f34"
+  },
+  "en/letter-w-as": {
+    "hash": "ff8cd30c9be270b5"
+  },
+  "en/letter-x": {
+    "hash": "a8df0301f35d3399"
+  },
+  "en/letter-x-as": {
+    "hash": "94fede8b67476e5d"
+  },
+  "en/letter-y": {
+    "hash": "48eac61fa73ba262"
+  },
+  "en/letter-y-as": {
+    "hash": "fcbda476373f75e9"
+  },
+  "en/letter-z": {
+    "hash": "dc8be13f8f8026f8"
+  },
+  "en/letter-z-as": {
+    "hash": "e361b637e60d3729"
+  },
+  "vi/prompt-memory-match": {
+    "hash": "73458cb8c32c6eb7"
+  },
+  "vi/hint-memory-match": {
+    "hash": "a6d5db77479fa40f"
+  },
+  "vi/prompt-shadow-match-a": {
+    "hash": "dbb08a0836e4b12b"
+  },
+  "vi/prompt-shadow-match-b": {
+    "hash": "1136faf429af456e"
+  },
+  "vi/hint-shadow-match": {
+    "hash": "b3ec298e62944d35"
+  },
+  "vi/prompt-feed-mascot-a": {
+    "hash": "07962fda42aa4010"
+  },
+  "vi/prompt-feed-mascot-b": {
+    "hash": "f620b17337185b0c"
+  },
+  "vi/prompt-feed-mascot-give-a": {
+    "hash": "d458cccfe71d7e2e"
+  },
+  "vi/prompt-feed-mascot-give-b": {
+    "hash": "f23b3fe3cf12f8c6"
+  },
+  "vi/hint-feed-mascot": {
+    "hash": "870d08101d186484"
+  },
+  "vi/prompt-jigsaw-a": {
+    "hash": "941b652dffff4215"
+  },
+  "vi/prompt-jigsaw-b": {
+    "hash": "eae894b96bf87564"
+  },
+  "vi/hint-jigsaw": {
+    "hash": "14f65e919f67e84a"
+  },
+  "vi/prompt-trace-letter": {
+    "hash": "6042266f803b8e6a"
+  },
+  "vi/prompt-trace-letter-tap": {
+    "hash": "5528a48ce5262385"
+  },
+  "vi/hint-trace-letter": {
+    "hash": "6042266f803b8e6a"
+  },
+  "vi/teacher-call-incoming": {
+    "hash": "be71a395f616b732"
+  },
+  "vi/prompt-fishing-a": {
+    "hash": "5fa83ee58ffa5717"
+  },
+  "vi/prompt-fishing-b": {
+    "hash": "8ece8862a6ca01ac"
+  },
+  "vi/prompt-mole-peek-a": {
+    "hash": "d4341e384e6da3ea"
+  },
+  "vi/prompt-mole-peek-b": {
+    "hash": "1136faf429af456e"
+  },
+  "vi/prompt-catch-gift-a": {
+    "hash": "4391c4bb3696b0e7"
+  },
+  "vi/prompt-catch-gift-b": {
+    "hash": "eae894b96bf87564"
+  },
+  "vi/prompt-drive-path-a": {
+    "hash": "c62c934498a6d37e"
+  },
+  "vi/prompt-drive-path-b": {
+    "hash": "8ece8862a6ca01ac"
+  },
+  "vi/prompt-train-load-a": {
+    "hash": "64442cfe382039e8"
+  },
+  "vi/prompt-train-load-b": {
+    "hash": "73d000cdd78c71b1"
+  },
+  "vi/prompt-train-count-a": {
+    "hash": "2210242092b81a6a"
+  },
+  "vi/prompt-train-count-b": {
+    "hash": "15c5c3cf89d79b78"
+  },
+  "vi/prompt-connect-dots": {
+    "hash": "3e29bacae81d4fdc"
+  },
+  "vi/prompt-sort-baskets": {
+    "hash": "51c44f7edfdc76a8"
+  },
+  "vi/prompt-phonics-pair-a": {
+    "hash": "fba3a07c5bbc72cf"
+  },
+  "vi/prompt-phonics-pair-b": {
+    "hash": "1136faf429af456e"
+  },
+  "vi/prompt-stack-tower": {
+    "hash": "8000dbef4b2d192a"
+  },
+  "vi/prompt-rhythm-drum-a": {
+    "hash": "0313b486076f476c"
+  },
+  "vi/prompt-rhythm-drum-b": {
+    "hash": "4af276ccb769b9f1"
+  },
+  "vi/hint-peekaboo": {
+    "hash": "462276457265bddc"
+  },
+  "vi/hint-explore-scene": {
+    "hash": "91dde4c91035bddf"
+  },
+  "vi/hint-fishing": {
+    "hash": "8213f0a6507b3c2d"
+  },
+  "vi/hint-mole-peek": {
+    "hash": "65928285b6aee381"
+  },
+  "vi/hint-catch-gift": {
+    "hash": "c671f63f23ea264d"
+  },
+  "vi/hint-drive-path": {
+    "hash": "8a42d8b9a658db2c"
+  },
+  "vi/hint-train-load": {
+    "hash": "1ed2eb1801909c99"
+  },
+  "vi/hint-connect-dots": {
+    "hash": "6468a10a1c683efe"
+  },
+  "vi/hint-sort-baskets": {
+    "hash": "2b44b60ffb495c75"
+  },
+  "vi/hint-phonics-pair": {
+    "hash": "92c70063a0a3f407"
+  },
+  "vi/hint-stack-tower": {
+    "hash": "d080d76eea64c598"
+  },
+  "vi/hint-rhythm-drum": {
+    "hash": "e0a14238b2084d8e"
+  }
+}

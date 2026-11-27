@@ -1,0 +1,1620 @@
+# Catalog kịch bản QA (T157). Độc lập công cụ: chỉ mô tả "chạy gì, kiểm gì", không gắn với Maestro cụ thể.
+# Schema + validator: tests/qa/validate-scenarios.mjs (chạy: node tests/qa/validate-scenarios.mjs)
+#
+# Trường:
+#   id        (bắt buộc) duy nhất, [a-z0-9-]+ ; dùng đặt tên ảnh <id>__<step>
+#   title     (bắt buộc) tiêu đề tiếng Việt
+#   flow      (bắt buộc) đường dẫn flow tương đối tests/qa/ (flows/...)
+#   params    env truyền vào flow (screen, lesson, game, seed, progress, anim, time ...)
+#   profile   a22 | native
+#   type      snap | video | bot
+#   links     danh sách FR-xxx / SC-xxx / Txxx
+#   rubric    tiêu chí R áp dụng (R1..R16), xem specs/001-learning-games-mvp/qa/rubric.md
+#   baseline  danh sách <step> có ảnh baseline (tests/qa/baselines/<id>__<step>.png) hoặc []
+#   tags      smoke | per-wave | final
+#   owner     task sở hữu (Txxx)
+#   after     (tuỳ chọn) hook node chạy SAU flow, trước đo (tools/qa/snap.mjs): drag-correct-all | drag-wrong
+#   expect    (tuỳ chọn) kỳ vọng mục tiêu cho R2/R3/R5/R7: { targets: some|none, R2|R3|R5|R7: some|none }. Mặc định theo params.screen
+#             (game/lesson/lobby/review = some; celebration/rest/gallery/transition = none; có game/lesson mà thiếu screen = game).
+#             some: phải đo được >0 ở ít nhất một phép đo (cuối hoặc mid-*), không thì FAIL; none: đo 0 => N/A. Xem tools/qa/checks/expect.mjs
+#             Thêm `lessonEnd: some|none` (mặc định some): R12 có đòi sự kiện lesson_end không. none cho kịch bản *-wrong (dừng sau
+#             1 lần đúng, không hoàn thành bài); vẫn FAIL nếu có sự kiện thua (round_lost/life_lost/game_over).
+#   params    seed là SỐ nguyên; progress ∈ empty|mid|all-done|trophy-3; lesson/game là id thật (xem README)
+scenarios:
+  # Bài animals-pets/alphabet-1/numbers-count có G1 là video (không có tap-to-hear): các kịch bản tap-to-hear dùng bài animals-farm
+  # (G1 tap-to-hear scene perScene 4 > shadow-match > jigsaw). Đổi bài => baseline pixel (qa:baseline) tap-to-hear-tutorial__tutorial-hold đổi, cần cập nhật lại.
+  # Ghi chú 2026-11-20: nhãn chữ tap-to-hear đổi lineHeight/ô nhãn (TTH_LABEL_LINE_RATIO) => baseline tap-to-hear-tutorial/correct có thể lệch pixel ở vùng nhãn; chưa tạo baseline mới.
+  - id: tap-to-hear-correct
+    title: 'tap-to-hear: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/tap-to-hear.yaml'
+    params: { screen: game, lesson: animals-match, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R9]
+    baseline: []
+    tags: [smoke, per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+
+  - id: tap-to-hear-wrong
+    title: 'tap-to-hear: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/tap-to-hear-wrong.yaml'
+    params: { screen: game, lesson: animals-match, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: tap-to-hear-idle
+    title: 'tap-to-hear: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/tap-to-hear-idle.yaml'
+    params: { screen: game, lesson: animals-match, game: tap-to-hear, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: find-it-correct
+    title: 'find-it: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/find-it.yaml'
+    params: { screen: game, lesson: fruits-find, game: find-it, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+
+  - id: find-it-wrong
+    title: 'find-it: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/find-it-wrong.yaml'
+    params: { screen: game, lesson: fruits-find, game: find-it, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: find-it-idle
+    title: 'find-it: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/find-it-idle.yaml'
+    params: { screen: game, lesson: fruits-find, game: find-it, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: memory-match-correct
+    title: 'memory-match: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/memory-match.yaml'
+    params: { screen: game, lesson: animals-pets, game: memory-match, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R9, R14, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+
+  - id: memory-match-wrong
+    title: 'memory-match: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/memory-match-wrong.yaml'
+    params: { screen: game, lesson: animals-pets, game: memory-match, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: memory-match-idle
+    title: 'memory-match: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/memory-match-idle.yaml'
+    params: { screen: game, lesson: animals-pets, game: memory-match, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: memory-match-video
+    title: 'memory-match: quay video chơi đúng hết bài (độ mượt R13 + contact sheet R16)'
+    flow: 'flows/games/memory-match.yaml'
+    params: { screen: game, lesson: animals-pets, game: memory-match, seed: 1, anim: real, tutorial: skip }
+    profile: a22
+    type: video
+    links: [T154, T160]
+    rubric: [R13, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T160
+
+  - id: shadow-match-correct
+    title: 'shadow-match: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/shadow-match.yaml'
+    params: { screen: game, lesson: animals-farm, game: shadow-match, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R9, R14, R8, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+
+  - id: shadow-match-wrong
+    title: 'shadow-match: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/shadow-match-wrong.yaml'
+    params: { screen: game, lesson: animals-farm, game: shadow-match, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: shadow-match-idle
+    title: 'shadow-match: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/shadow-match-idle.yaml'
+    params: { screen: game, lesson: animals-farm, game: shadow-match, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: shadow-match-video
+    title: 'shadow-match: quay video chơi đúng hết bài (độ mượt R13 + contact sheet R16)'
+    flow: 'flows/games/shadow-match.yaml'
+    params: { screen: game, lesson: animals-farm, game: shadow-match, seed: 1, anim: real, tutorial: skip }
+    profile: a22
+    type: video
+    links: [T154, T160]
+    rubric: [R13, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T160
+
+  - id: feed-mascot-correct
+    title: 'feed-mascot: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/feed-mascot.yaml'
+    params: { screen: game, lesson: fruits-1, game: feed-mascot, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R9, R14, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+
+  - id: feed-mascot-wrong
+    title: 'feed-mascot: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/feed-mascot-wrong.yaml'
+    params: { screen: game, lesson: fruits-1, game: feed-mascot, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: feed-mascot-idle
+    title: 'feed-mascot: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/feed-mascot-idle.yaml'
+    params: { screen: game, lesson: fruits-1, game: feed-mascot, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: feed-mascot-video
+    title: 'feed-mascot: quay video chơi đúng hết bài (độ mượt R13 + contact sheet R16)'
+    flow: 'flows/games/feed-mascot.yaml'
+    params: { screen: game, lesson: fruits-1, game: feed-mascot, seed: 1, anim: real, tutorial: skip }
+    profile: a22
+    type: video
+    links: [T154, T160]
+    rubric: [R13, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T160
+
+  - id: jigsaw-correct
+    title: 'jigsaw: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/jigsaw.yaml'
+    params: { screen: game, lesson: fruits-find, game: jigsaw, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R9, R14, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Jigsaw không có node chữ/nhãn (chỉ ghép hình): R5/R7 chỉ đếm nhãn nên đo 0 là đúng.
+    expect: { R5: none, R7: none }
+    after: [drag-correct-all]
+
+  - id: jigsaw-wrong
+    title: 'jigsaw: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/jigsaw-wrong.yaml'
+    params: { screen: game, lesson: fruits-find, game: jigsaw, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+    after: [drag-correct-all]
+
+  - id: jigsaw-idle
+    title: 'jigsaw: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/jigsaw-idle.yaml'
+    params: { screen: game, lesson: fruits-find, game: jigsaw, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: trace-letter-correct
+    title: 'trace-letter: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/trace-letter.yaml'
+    params: { screen: game, lesson: numbers-find, game: trace-letter, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R9, R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: trace-letter-wrong
+    title: 'trace-letter: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/trace-letter-wrong.yaml'
+    params: { screen: game, lesson: numbers-find, game: trace-letter, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: trace-letter-idle
+    title: 'trace-letter: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/trace-letter-idle.yaml'
+    params: { screen: game, lesson: numbers-find, game: trace-letter, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: trace-letter-video
+    title: 'trace-letter: quay video chơi đúng hết bài (độ mượt R13 + contact sheet R16)'
+    flow: 'flows/games/trace-letter.yaml'
+    params: { screen: game, lesson: numbers-find, game: trace-letter, seed: 1, anim: real, tutorial: skip }
+    profile: a22
+    type: video
+    links: [T154, T160]
+    rubric: [R13, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T160
+
+  - id: count-correct
+    title: 'count: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/count.yaml'
+    params: { screen: game, lesson: numbers-count, game: count, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+
+  - id: count-wrong
+    title: 'count: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/count-wrong.yaml'
+    params: { screen: game, lesson: numbers-count, game: count, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: count-idle
+    title: 'count: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/count-idle.yaml'
+    params: { screen: game, lesson: numbers-count, game: count, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: drag-match-correct
+    title: 'drag-match: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/drag-match.yaml'
+    params: { screen: game, lesson: toys-1, game: drag-match, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+    after: [drag-correct-all]
+
+  - id: drag-match-wrong
+    title: 'drag-match: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/drag-match-wrong.yaml'
+    params: { screen: game, lesson: toys-1, game: drag-match, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12, R4, R5]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none, R5: none }
+    after: [drag-wrong]
+
+  - id: drag-match-idle
+    title: 'drag-match: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/drag-match-idle.yaml'
+    params: { screen: game, lesson: toys-1, game: drag-match, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: pop-balloons-correct
+    title: 'pop-balloons: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/pop-balloons.yaml'
+    params: { screen: game, lesson: animals-match, game: pop-balloons, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+    # Nhãn/chữ chỉ hiện sau khi bé tương tác (không có ở mid-ready, màn cuối là chúc mừng): R5/R7 đo 0 là đúng.
+    expect: { R5: none, R7: none }
+    after: [drag-correct-all]  # bài có drag-match ở cuối: hook kéo nốt rồi mới tới chúc mừng
+
+  - id: pop-balloons-wrong
+    title: 'pop-balloons: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/pop-balloons-wrong.yaml'
+    params: { screen: game, lesson: animals-match, game: pop-balloons, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: pop-balloons-idle
+    title: 'pop-balloons: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/pop-balloons-idle.yaml'
+    params: { screen: game, lesson: animals-match, game: pop-balloons, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: talk-scene-correct
+    title: 'talk-scene: chọn đúng hết bài -> chúc mừng'
+    flow: 'flows/games/talk-scene.yaml'
+    params: { screen: game, lesson: hello-talk, game: talk-scene, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R2, R3, R4, R5, R7, R12, R9, R15]
+    baseline: [start]
+    tags: [per-wave]
+    owner: T158
+
+  - id: talk-scene-wrong
+    title: 'talk-scene: sai 2 lần (bé không bị phạt) rồi đúng'
+    flow: 'flows/games/talk-scene-wrong.yaml'
+    params: { screen: game, lesson: hello-talk, game: talk-scene, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R1, R3, R12]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+    # Kịch bản sai-2-lần-rồi-đúng dừng sau 1 lần đúng, không chơi hết bài: không đòi lesson_end (vẫn cấm sự kiện thua).
+    expect: { lessonEnd: none }
+
+  - id: talk-scene-idle
+    title: 'talk-scene: bỏ trống -> gợi ý (time=10)'
+    flow: 'flows/games/talk-scene-idle.yaml'
+    params: { screen: game, lesson: hello-talk, game: talk-scene, seed: 1, anim: off, time: 10, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T158, T059]
+    rubric: [R10]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: lobby-empty
+    title: 'Lobby progress=empty (0 cúp)'
+    flow: 'flows/lobby/lobby.yaml'
+    params: { screen: lobby, seed: 1, progress: empty, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R1, R2, R4, R15]
+    expect: { targets: none }
+    baseline: [lobby]
+    tags: [smoke, per-wave]
+    owner: T158
+
+  - id: lobby-mid
+    title: 'Lobby progress=mid (giữa chừng)'
+    flow: 'flows/lobby/lobby.yaml'
+    params: { screen: lobby, seed: 1, progress: mid, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R1, R2, R4, R15]
+    expect: { targets: none }
+    baseline: [lobby]
+    tags: [per-wave]
+    owner: T158
+
+  - id: lobby-all-done
+    title: 'Lobby progress=all-done (xong hết)'
+    flow: 'flows/lobby/lobby.yaml'
+    params: { screen: lobby, seed: 1, progress: all-done, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R1, R2, R4, R15]
+    expect: { targets: none }
+    baseline: [lobby]
+    tags: [per-wave]
+    owner: T158
+
+  - id: lobby-trophy-3
+    title: 'Lobby progress=trophy-3 (3 cúp)'
+    flow: 'flows/lobby/lobby.yaml'
+    params: { screen: lobby, seed: 1, progress: trophy-3, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R1, R2, R4, R15]
+    expect: { targets: none }
+    baseline: [lobby]
+    tags: [per-wave]
+    owner: T158
+
+  # T130: vuốt sảnh chụp đủ 3 trang (6 cúp chủ đề mờ/sáng + thẻ album). Ảnh page-a/b/c; chưa có baseline.
+  - id: lobby-pages-empty
+    title: 'Lobby vuốt 3 trang, progress=empty (6 cúp mờ)'
+    flow: 'flows/lobby/lobby-pages.yaml'
+    params: { screen: lobby, seed: 1, progress: empty, anim: off }
+    profile: a22
+    type: snap
+    links: [T130]
+    rubric: [R1, R2, R4]
+    expect: { targets: none }
+    baseline: []
+    tags: [per-wave]
+    owner: T130
+
+  - id: lobby-pages-trophy-3
+    title: 'Lobby vuốt 3 trang, progress=trophy-3 (3 cúp sáng, 3 mờ)'
+    flow: 'flows/lobby/lobby-pages.yaml'
+    params: { screen: lobby, seed: 1, progress: trophy-3, anim: off }
+    profile: a22
+    type: snap
+    links: [T130]
+    rubric: [R1, R2, R4]
+    expect: { targets: none }
+    baseline: []
+    tags: [per-wave]
+    owner: T130
+
+  - id: lobby-pages-all-done
+    title: 'Lobby vuốt 3 trang, progress=all-done (6 cúp sáng)'
+    flow: 'flows/lobby/lobby-pages.yaml'
+    params: { screen: lobby, seed: 1, progress: all-done, anim: off }
+    profile: a22
+    type: snap
+    links: [T130]
+    rubric: [R1, R2, R4]
+    expect: { targets: none }
+    baseline: []
+    tags: [per-wave]
+    owner: T130
+
+  # T130: bản đồ chủ đề animals, trang đầu + trang cuối (ô review). Mở qua sảnh (chưa có screen=topic).
+  - id: topic-map-review-last
+    title: 'Bản đồ animals: trang đầu và trang cuối (ô review)'
+    flow: 'flows/lobby/topic-map-review-last.yaml'
+    params: { screen: lobby, seed: 1, progress: all-done, anim: off }
+    profile: a22
+    type: snap
+    links: [T130]
+    rubric: [R1, R2, R4]
+    expect: { targets: none }
+    baseline: []
+    tags: [per-wave]
+    owner: T130
+
+  - id: lobby-hint-arrow
+    title: 'Lobby: bỏ trống -> mũi tên gợi ý (time=10)'
+    flow: 'flows/lobby/lobby-hint.yaml'
+    params: { screen: lobby, seed: 1, progress: empty, anim: off, time: 10 }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R10, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: smoke-lobby
+    title: 'Smoke: màn lobby mở được (marker screen-lobby)'
+    flow: 'flows/smoke/screen.yaml'
+    params: { screen: lobby, seed: 1, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R14, R1, R4, R5]
+    expect: { R5: none }
+    baseline: []
+    tags: [smoke, per-wave]
+    owner: T158
+
+  - id: smoke-celebration
+    title: 'Smoke: màn celebration mở được (marker screen-celebration)'
+    flow: 'flows/smoke/screen.yaml'
+    params: { screen: celebration, lesson: animals-match, game: tap-to-hear, seed: 1, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R14, R4, R5]
+    expect: { R5: none }
+    baseline: []
+    tags: [smoke, per-wave]
+    owner: T158
+
+  - id: smoke-rest
+    title: 'Smoke: màn rest mở được (marker screen-rest)'
+    flow: 'flows/smoke/screen.yaml'
+    params: { screen: rest, seed: 1, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R14, R4, R5]
+    expect: { R5: none }
+    baseline: []
+    tags: [smoke, per-wave]
+    owner: T158
+
+  - id: smoke-gallery
+    title: 'Smoke: màn gallery mở được (marker screen-gallery)'
+    flow: 'flows/smoke/screen.yaml'
+    params: { screen: gallery, seed: 1, anim: off }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R14]
+    baseline: []
+    tags: [smoke, per-wave]
+    owner: T158
+
+  - id: smoke-play-game
+    title: 'Smoke: chơi trọn tap-to-hear tới chúc mừng'
+    flow: 'flows/smoke/play-game.yaml'
+    params: { screen: game, lesson: animals-match, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T157, T158]
+    rubric: [R12, R14, R4, R5]
+    expect: { R5: none }
+    baseline: []
+    tags: [smoke]
+    owner: T158
+
+  - id: system-back-blocked
+    title: 'System: Nút Back hệ thống không thoát app (sảnh và trong bài)'
+    flow: 'flows/system/back-blocked.yaml'
+    params: {  }
+    profile: native
+    type: snap
+    links: [T158, T036]
+    rubric: [R14, R4, R5]
+    expect: { targets: none }
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: system-parent-gate
+    title: 'System: Giữ nút phụ huynh -> cổng; trả lời sai quay về sảnh'
+    flow: 'flows/system/parent-gate.yaml'
+    params: {  }
+    profile: native
+    type: snap
+    links: [T158, T046]
+    rubric: [R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: system-parent-gate-timeout
+    title: 'System: Mở cổng phụ huynh, không bấm gì -> sau 15s tự đóng về sảnh'
+    flow: 'flows/system/parent-gate-timeout.yaml'
+    params: {  }
+    profile: native
+    type: snap
+    links: [T158, T046]
+    rubric: [R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: system-parent-gate-pass
+    title: 'System: Giải đúng cổng phụ huynh -> vào vùng phụ huynh, đóng về sảnh'
+    flow: 'flows/system/parent-gate-pass.yaml'
+    params: {  }
+    profile: native
+    type: snap
+    links: [T158, T046]
+    rubric: [R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: system-play-lesson
+    title: 'System: Bé chơi trọn bài Fruits 1: sảnh -> chủ đề -> bài -> ăn mừng (cần flow cập nhật theo games[3] ở W4)'
+    flow: 'flows/system/play-lesson.yaml'
+    params: {  }
+    profile: native
+    type: snap
+    links: [T158]
+    rubric: [R12, R14, R4, R5]
+    expect: { targets: none }
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: system-session-lock
+    title: 'System: Hẹn giờ 3 phút -> màn nghỉ, mở lại vẫn khoá (chạy ~5 phút)'
+    flow: 'flows/system/session-lock.yaml'
+    params: {  }
+    profile: native
+    type: snap
+    links: [T158, T052]
+    rubric: [R14, R4, R5]
+    expect: { targets: none }
+    baseline: []
+    tags: [final]
+    owner: T158
+
+  - id: system-rest
+    title: 'System: Màn Rest mở được, linh vật ngủ'
+    flow: 'flows/system/rest.yaml'
+    params: { screen: rest, seed: 1, anim: off }
+    profile: native
+    type: snap
+    links: [T158]
+    rubric: [R16, R4, R5]
+    expect: { R5: none }
+    baseline: []
+    tags: [per-wave]
+    owner: T158
+
+  - id: lesson-alphabet-1
+    title: 'Bài alphabet-1 (video > pop-balloons > trace-letter): chờ clip hết, chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson-video.yaml'
+    params: { screen: game, lesson: alphabet-1, game: video, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-2
+    title: 'Bài alphabet-2 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-2, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-3
+    title: 'Bài alphabet-3 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-3, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-4
+    title: 'Bài alphabet-4 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-4, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-5
+    title: 'Bài alphabet-5 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-5, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-6
+    title: 'Bài alphabet-6 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-6, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-7
+    title: 'Bài alphabet-7 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-7, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-8
+    title: 'Bài alphabet-8 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-8, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-alphabet-9
+    title: 'Bài alphabet-9 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: alphabet-9, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-animals-balloons
+    title: 'Bài animals-balloons (pop-balloons): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    after: [drag-correct-all]
+    params: { screen: game, lesson: animals-balloons, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-animals-farm
+    title: 'Bài animals-farm (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: animals-farm, game: explore-scene, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-animals-match
+    title: 'Bài animals-balloons (drag-match): chơi tới chúc mừng'
+    flow: 'flows/lessons/open-lesson.yaml'
+    params: { screen: game, lesson: toys-1, game: drag-match, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    after: [drag-correct-all]
+    expect: { R2: none, R3: none, R5: none }
+
+  # Game video (T071): không target/chạm/gợi ý; chờ clip hết (~45s) rồi qua màn chuyển vào game kế.
+  - id: video-play
+    title: 'video: chờ clip phát hết -> màn chuyển -> game kế'
+    flow: 'flows/games/video.yaml'
+    params: { screen: game, lesson: animals-pets, game: video, seed: 1, anim: off, tutorial: skip }
+    profile: a22
+    type: snap
+    links: [T071, T158]
+    rubric: [R1, R2, R3, R4, R5, R7]
+    baseline: []
+    tags: [per-wave]
+    owner: T071
+    # Game video không có target-*, nhãn hay chữ: R2/R3/R5/R7 đo 0 là đúng. Thêm ~45-50s/lần chạy (chờ clip).
+    # Không đưa R12 (lesson_end) vào rubric: kịch bản này cố ý dừng ở game 2 (find-it) sau clip; chơi hết bài có video do lesson-animals-pets kiểm (R12).
+    expect: { R2: none, R3: none, R5: none, R7: none }
+
+  - id: lesson-animals-pets
+    title: 'Bài animals-pets (video > find-it > memory-match): chờ clip hết, chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson-video.yaml'
+    params: { screen: game, lesson: animals-pets, game: video, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-food-1
+    title: 'Bài food-1 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: food-1, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-fruits-1
+    title: 'Bài fruits-1 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson-drag.yaml'
+    after: [drag-correct-all]
+    params: { screen: game, lesson: fruits-1, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-fruits-find
+    title: 'Bài fruits-find (find-it): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: fruits-find, game: find-it, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-hello-morning
+    title: 'Bài hello-morning (talk-scene): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: hello-morning, game: talk-scene, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-hello-please
+    title: 'Bài hello-please (talk-scene): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: hello-please, game: talk-scene, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-hello-talk
+    title: 'Bài hello-talk (talk-scene): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: hello-talk, game: talk-scene, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-hello-thanks
+    title: 'Bài hello-thanks (talk-scene): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: hello-thanks, game: explore-scene, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-hello-yesno
+    title: 'Bài hello-yesno (talk-scene): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: hello-yesno, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-numbers-count-2
+    title: 'Bài numbers-count-2 (count): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: numbers-count-2, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-numbers-count-3
+    title: 'Bài numbers-count-3 (count): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: numbers-count-3, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-numbers-count
+    title: 'Bài numbers-count (count): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: numbers-count, game: count, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-numbers-find
+    title: 'Bài numbers-find (find-it): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: numbers-find, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-numbers-hear
+    title: 'Bài numbers-hear (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: numbers-hear, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-toys-1
+    title: 'Bài toys-1 (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson-drag.yaml'
+    after: [drag-correct-all]
+    params: { screen: game, lesson: toys-1, game: explore-scene, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-toys-find
+    title: 'Bài toys-find (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: toys-find, game: peekaboo, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: lesson-toys-match
+    title: 'Bài toys-match (tap-to-hear): chơi tới chúc mừng'
+    flow: 'flows/lessons/play-lesson.yaml'
+    params: { screen: game, lesson: toys-match, game: tap-to-hear, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T059, T158]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T158
+    # Màn cuối là chúc mừng (không có target-*, nhãn): R2/R3/R5 đo 0 là đúng.
+    expect: { R2: none, R3: none, R5: none }
+
+  - id: review-hello
+    title: 'Bài ôn hello-review: 3 game + chuyển + chúc mừng'
+    flow: 'flows/review/hello-review.yaml'
+    params: { screen: game, lesson: hello-review, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    # Flow chơi trọn đo ở màn chúc mừng (không có snap-mid-*): R2/R3/R5 đo 0 là đúng; kiểm mục tiêu đã do stress bot + scenario game riêng.
+    expect: { R2: none, R3: none, R5: none }
+  - id: review-animals
+    title: 'Bài ôn animals-review: 3 game + chuyển + chúc mừng'
+    flow: 'flows/review/animals-review.yaml'
+    params: { screen: game, lesson: animals-review, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    after: [drag-correct-all]
+    # Flow chơi trọn đo ở màn chúc mừng (không có snap-mid-*): R2/R3/R5 đo 0 là đúng; kiểm mục tiêu đã do stress bot + scenario game riêng.
+    expect: { R2: none, R3: none, R5: none }
+  - id: review-fruits-food
+    title: 'Bài ôn fruits-food-review: 3 game + chuyển + chúc mừng'
+    flow: 'flows/review/fruits-food-review.yaml'
+    params: { screen: game, lesson: fruits-food-review, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    after: [drag-correct-all]
+    # Flow chơi trọn đo ở màn chúc mừng (không có snap-mid-*): R2/R3/R5 đo 0 là đúng; kiểm mục tiêu đã do stress bot + scenario game riêng.
+    expect: { R2: none, R3: none, R5: none }
+  - id: review-things-toys
+    title: 'Bài ôn things-toys-review: 3 game + chuyển + chúc mừng'
+    flow: 'flows/review/things-toys-review.yaml'
+    params: { screen: game, lesson: things-toys-review, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    after: [drag-correct-all]
+    # Flow chơi trọn đo ở màn chúc mừng (không có snap-mid-*): R2/R3/R5 đo 0 là đúng; kiểm mục tiêu đã do stress bot + scenario game riêng.
+    expect: { R2: none, R3: none, R5: none }
+  - id: review-numbers
+    title: 'Bài ôn numbers-review: 3 game + chuyển + chúc mừng'
+    flow: 'flows/review/numbers-review.yaml'
+    params: { screen: game, lesson: numbers-review, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    # Flow chơi trọn đo ở màn chúc mừng (không có snap-mid-*): R2/R3/R5 đo 0 là đúng; kiểm mục tiêu đã do stress bot + scenario game riêng.
+    expect: { R2: none, R3: none, R5: none }
+  - id: review-alphabet
+    title: 'Bài ôn alphabet-review: 3 game + chuyển + chúc mừng'
+    flow: 'flows/review/alphabet-review.yaml'
+    params: { screen: game, lesson: alphabet-review, seed: 1, anim: off, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    # Flow chơi trọn đo ở màn chúc mừng (không có snap-mid-*): R2/R3/R5 đo 0 là đúng; kiểm mục tiêu đã do stress bot + scenario game riêng.
+    expect: { R2: none, R3: none, R5: none }
+  - id: resume-lesson
+    title: 'SC-014: thoát giữa chừng (game 1 xong / game 2 dở) vào lại giữ tiến độ, chơi nốt'
+    flow: 'flows/lessons/resume-lesson.yaml'
+    params: { screen: game, lesson: fruits-find, seed: 1, anim: off, time: 0.1, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T130, T059]
+    rubric: [R1, R4, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T130
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-full-hello
+    title: 'Chủ đề hello (bài hello-talk): 3 game + chuyển + resume + chúc mừng'
+    flow: 'flows/lessons/hello.yaml'
+    params: { screen: game, lesson: hello-talk, seed: 1, anim: off, time: 0.1, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-full-animals
+    title: 'Chủ đề animals (bài animals-pets): 3 game + chuyển + resume + chúc mừng'
+    flow: 'flows/lessons/animals.yaml'
+    params: { screen: game, lesson: animals-pets, seed: 1, anim: off, time: 0.1, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-full-fruits-food
+    title: 'Chủ đề fruits-food (bài fruits-find): 3 game + chuyển + resume + chúc mừng'
+    flow: 'flows/lessons/fruits-food.yaml'
+    params: { screen: game, lesson: fruits-find, seed: 1, anim: off, time: 0.1, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-full-things-toys
+    title: 'Chủ đề things-toys (bài toys-find): 3 game + chuyển + resume + chúc mừng'
+    flow: 'flows/lessons/things-toys.yaml'
+    params: { screen: game, lesson: toys-find, seed: 1, anim: off, time: 0.1, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-full-numbers
+    title: 'Chủ đề numbers (bài numbers-count): 3 game + chuyển + resume + chúc mừng'
+    flow: 'flows/lessons/numbers.yaml'
+    params: { screen: game, lesson: numbers-count, seed: 1, anim: off, time: 0.1, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-full-alphabet
+    title: 'Chủ đề alphabet (bài alphabet-1): 3 game + chuyển + resume + chúc mừng'
+    flow: 'flows/lessons/alphabet.yaml'
+    params: { screen: game, lesson: alphabet-1, seed: 1, anim: off, time: 0.1, tutorial: skip }
+    profile: native
+    type: snap
+    links: [T161, T059]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [final]
+    owner: T161
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-slow-hello
+    title: 'Bé chậm (T131/SC-013) chủ đề hello, bài hello-talk (talk-scene > find-it > memory-match): think=3000ms, đo thời lượng từ QA_EVT'
+    flow: 'flows/lessons/play-lesson-slow.yaml'
+    params: { screen: game, lesson: hello-talk, seed: 1, anim: off, time: 1, tutorial: skip, think: 3000, wrong: 0 }
+    profile: native
+    type: snap
+    links: [T131]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [slow-kid]
+    owner: T131
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-slow-animals
+    title: 'Bé chậm (T131/SC-013) chủ đề animals, bài animals-farm (tap-to-hear > shadow-match > jigsaw): think=3000ms, đo thời lượng từ QA_EVT'
+    flow: 'flows/lessons/play-lesson-slow.yaml'
+    params: { screen: game, lesson: animals-farm, seed: 1, anim: off, time: 1, tutorial: skip, think: 3000, wrong: 0 }
+    profile: native
+    type: snap
+    links: [T131]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [slow-kid]
+    owner: T131
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-slow-fruits-food
+    title: 'Bé chậm (T131/SC-013) chủ đề fruits-food, bài fruits-find (tap-to-hear > find-it > jigsaw): think=3000ms, đo thời lượng từ QA_EVT'
+    flow: 'flows/lessons/play-lesson-slow.yaml'
+    params: { screen: game, lesson: fruits-find, seed: 1, anim: off, time: 1, tutorial: skip, think: 3000, wrong: 0 }
+    profile: native
+    type: snap
+    links: [T131]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [slow-kid]
+    owner: T131
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-slow-things-toys
+    title: 'Bé chậm (T131/SC-013) chủ đề things-toys, bài toys-find (tap-to-hear > shadow-match > memory-match): think=3000ms, đo thời lượng từ QA_EVT'
+    flow: 'flows/lessons/play-lesson-slow.yaml'
+    params: { screen: game, lesson: toys-find, seed: 1, anim: off, time: 1, tutorial: skip, think: 3000, wrong: 0 }
+    profile: native
+    type: snap
+    links: [T131]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [slow-kid]
+    owner: T131
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-slow-numbers
+    title: 'Bé chậm (T131/SC-013) chủ đề numbers, bài numbers-count-2 (tap-to-hear > pop-balloons > count): think=3000ms, đo thời lượng từ QA_EVT'
+    flow: 'flows/lessons/play-lesson-slow.yaml'
+    params: { screen: game, lesson: numbers-count-2, seed: 1, anim: off, time: 1, tutorial: skip, think: 3000, wrong: 0 }
+    profile: native
+    type: snap
+    links: [T131]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [slow-kid]
+    owner: T131
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-slow-alphabet
+    title: 'Bé chậm (T131/SC-013) chủ đề alphabet, bài alphabet-2 (tap-to-hear > find-it > memory-match): think=3000ms, đo thời lượng từ QA_EVT'
+    flow: 'flows/lessons/play-lesson-slow.yaml'
+    params: { screen: game, lesson: alphabet-2, seed: 1, anim: off, time: 1, tutorial: skip, think: 3000, wrong: 0 }
+    profile: native
+    type: snap
+    links: [T131]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [slow-kid]
+    owner: T131
+    expect: { R2: none, R3: none, R5: none }
+  - id: lesson-slow-animals-video
+    title: 'Bé chậm (T131/SC-013) chủ đề animals, bài animals-pets (video > find-it > memory-match): chờ video hết rồi think=3000ms'
+    flow: 'flows/lessons/play-lesson-slow.yaml'
+    params: { screen: game, lesson: animals-pets, seed: 1, anim: off, time: 1, tutorial: skip, think: 3000, wrong: 0, g1Id: video-game }
+    profile: native
+    type: snap
+    links: [T131]
+    rubric: [R1, R2, R3, R4, R5, R12, R14]
+    baseline: []
+    tags: [slow-kid]
+    owner: T131
+    expect: { R2: none, R3: none, R5: none }
+
+  # ---- Cuộc gọi cô giáo (002, T254/T257/T258/T295). Màn gọi: marker screen-teacher-call, không target-*/label-* nên R2/R3/R5/R7 = none.
+  # R4/R5 chỉ khai cho màn ngang/kết thúc; màn gọi (thanh trên trang trí: 'Teacher Anna' + đồng hồ) là ngoại lệ chỉ có hiệu lực khi 1.8.0 duyệt.
+  # R1 máy chưa đo call-end/call-accept (chỉ đọc target-*): đo tay 120dp/24dp từ hierarchy (xem rubric.md, bảng cuộc gọi).
+  # CHƯA khai (xem tests/qa/README.md mục Cuộc gọi cô giáo): call-video-missing (manifest lỗi chưa nối app), call-rotate-fallback, call-replay-from-topic, call-parent-toggle, call-rotate-back-on-{background,error}, camera-busy.
+  - id: call-incoming
+    title: 'Cuộc gọi đến (ngang): incoming-call + nút call-accept ≥120dp cách đáy ≥24dp, chưa nhận'
+    flow: 'flows/teacher-call/call-incoming.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub }
+    profile: native
+    type: snap
+    links: [T254, T295]
+    rubric: [R1, R2, R3, R4, R5, R14, R16]
+    baseline: [incoming]
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-incoming-timeout
+    title: 'Không nhận 10s -> bỏ qua, về Topic, không màn kết thúc'
+    flow: 'flows/teacher-call/call-incoming-timeout.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub }
+    profile: native
+    type: snap
+    links: [T254]
+    rubric: [R2, R3, R4, R5, R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-play-stub
+    title: 'Nhận -> xoay dọc -> phát stub -> màn kết thúc -> xoay ngang về Topic (QA_EVT hướng)'
+    flow: 'flows/teacher-call/call-play-stub.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub }
+    profile: native
+    type: snap
+    links: [T254, T295]
+    rubric: [R2, R3, R14, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-end-tap
+    title: 'Chạm call-end (≥120dp, cách đáy ≥24dp, vùng chạm duy nhất) giữa chừng -> kết thúc ~1s -> Topic'
+    flow: 'flows/teacher-call/call-end-tap.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub }
+    profile: native
+    type: snap
+    links: [T254, T295]
+    rubric: [R2, R3, R14, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-touch-ignored
+    title: 'Màn dọc không cue/đáp án: chạm ngoài call-end không phản ứng'
+    flow: 'flows/teacher-call/call-touch-ignored.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub }
+    profile: native
+    type: snap
+    links: [T254, T295]
+    rubric: [R2, R3, R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-ended-screen
+    title: 'Cuộc gọi tự hết: màn call-ended ~2s rồi về Topic'
+    flow: 'flows/teacher-call/call-ended-screen.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub }
+    profile: native
+    type: snap
+    links: [T254, T295]
+    rubric: [R2, R3, R4, R5, R14, R16]
+    baseline: [ended]
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-session-ending
+    title: 'Hết giờ chơi giữa cuộc gọi: GOODBYE, tự kết thúc <=15s (cần e2e; sessionLimitMin=0)'
+    flow: 'flows/teacher-call/call-session-ending.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub, limit: on }
+    profile: native
+    type: snap
+    links: [T254, T295]
+    rubric: [R2, R3, R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-perm-granted
+    title: 'Đã cấp CAMERA + camera=on: tự bật PiP, video vẫn phát (cũng là call-camera-on)'
+    flow: 'flows/teacher-call/perm-granted.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub, camera: on }
+    profile: native
+    type: snap
+    links: [T257, T254]
+    rubric: [R2, R3, R14, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T257
+    expect: { targets: none }
+  - id: call-perm-denied
+    title: 'Chưa cấp/từ chối CAMERA + camera=on: video phát không PiP, không hộp thoại'
+    flow: 'flows/teacher-call/perm-denied.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub, camera: on }
+    profile: native
+    type: snap
+    links: [T257]
+    rubric: [R2, R3, R14, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T257
+    expect: { targets: none }
+  - id: call-perm-revoked
+    title: 'Cấp rồi thu hồi CAMERA giữa các cuộc gọi: gọi 2 không PiP, không crash'
+    flow: 'flows/teacher-call/perm-revoked.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub, camera: on }
+    profile: native
+    type: snap
+    links: [T257]
+    rubric: [R2, R3, R14, R16]
+    baseline: []
+    tags: [per-wave]
+    owner: T257
+    expect: { targets: none }
+  - id: call-camera-off
+    title: 'Quyền đã cấp, camera=off: không PiP'
+    flow: 'flows/teacher-call/camera-off.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub, camera: off }
+    profile: native
+    type: snap
+    links: [T254, T257]
+    rubric: [R2, R3, R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-first-no-consent
+    title: 'Chưa đồng ý camera (quyền OS đã cấp): không PiP, không hộp thoại'
+    flow: 'flows/teacher-call/first-no-consent.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub }
+    profile: native
+    type: snap
+    links: [T254, T257]
+    rubric: [R2, R3, R14]
+    baseline: []
+    tags: [per-wave]
+    owner: T254
+    expect: { targets: none }
+  - id: call-no-front-camera
+    title: 'AVD không camera trước (hw.camera.front=none): video phát, không PiP, không crash. CHỈ chạy trên AVD đó (--tag avd-special)'
+    flow: 'flows/teacher-call/no-front-camera.yaml'
+    params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub, camera: on }
+    profile: native
+    type: snap
+    links: [T258]
+    rubric: [R2, R3, R14]
+    baseline: []
+    tags: [avd-special]
+    owner: T258
+    expect: { targets: none }

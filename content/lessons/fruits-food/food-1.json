@@ -1,0 +1,36 @@
+{
+  "id": "food-1",
+  "topicId": "fruits-food",
+  "order": 3,
+  "kind": "lesson",
+  "itemIds": [
+    "bread",
+    "milk",
+    "egg"
+  ],
+  "thumbnail": "bread",
+  "games": [
+    {
+      "gameType": "peekaboo",
+      "params": {
+        "perPage": 3
+      }
+    },
+    {
+      "gameType": "catch-gift",
+      "params": {
+        "choices": 3,
+        "rounds": 3
+      }
+    },
+    {
+      "gameType": "memory-match",
+      "params": {
+        "pairs": 2,
+        "rounds": 2
+      }
+    }
+  ],
+  "reward": "sticker-food-1",
+  "estimatedMinutes": 3
+}

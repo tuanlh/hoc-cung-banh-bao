@@ -1,0 +1,29 @@
+# Sảnh: bỏ trống time=10 -> mũi tên gợi ý chỉ chủ đề; chụp trước/sau.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'lobby'
+  lesson: ''
+  game: ''
+  seed: '1'
+  progress: 'empty'
+  anim: 'off'
+  time: '10'
+  hints: ''
+  tutorial: ''
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/idle-hints.yaml
+    env: { scenarioId: "${scenarioId}", idleMs: "4000" }

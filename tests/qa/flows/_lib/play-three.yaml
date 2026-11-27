@@ -1,0 +1,25 @@
+# Subflow: mở bài qua deep link (screen=game, lesson=<id>; bài ôn cũng mở được như vậy, screen=review không hỗ trợ),
+# chơi trọn 3 game + màn chuyển tới `stopAt` (mặc định screen-celebration), chụp đầu/cuối.
+# Env (cha truyền đủ): scenarioId, lesson, seed, anim, tutorial; tuỳ chọn stopAt, endStep.
+# Bài ôn có game kéo thả (animals/fruits-food/things-toys-review): đặt stopAt=drag-match, endStep=drag-ready
+# và khai `after: [drag-correct-all]` trong catalog để hook kéo nốt game cuối.
+appId: com.banhbao.hoccung
+---
+- runFlow:
+    file: open-qa.yaml
+    env:
+      screen: game
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+- runFlow:
+    file: finish-lesson.yaml
+    env:
+      stopAt: "${typeof stopAt === 'undefined' ? 'screen-celebration' : stopAt}"
+- runFlow:
+    file: shot.yaml
+    env: { scenarioId: "${scenarioId}", step: "${typeof endStep === 'undefined' ? 'celebration' : endStep}" }

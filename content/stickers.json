@@ -1,0 +1,212 @@
+[
+  {
+    "id": "sticker-fruits-1",
+    "image": "stickers/fruits-1",
+    "itemId": "apple",
+    "lessonId": "fruits-1"
+  },
+  {
+    "id": "sticker-fruits-find",
+    "image": "stickers/fruits-find",
+    "itemId": "apple",
+    "lessonId": "fruits-find"
+  },
+  {
+    "id": "sticker-animals-pets",
+    "image": "stickers/animals-pets",
+    "itemId": "dog",
+    "lessonId": "animals-pets"
+  },
+  {
+    "id": "sticker-animals-balloons",
+    "image": "stickers/animals-balloons",
+    "itemId": "dog",
+    "lessonId": "animals-balloons"
+  },
+  {
+    "id": "sticker-animals-match",
+    "image": "stickers/animals-match",
+    "itemId": "dog",
+    "lessonId": "animals-match"
+  },
+  {
+    "id": "sticker-numbers-count",
+    "image": "stickers/numbers-count",
+    "itemId": "number-1",
+    "lessonId": "numbers-count"
+  },
+  {
+    "id": "sticker-hello-talk",
+    "image": "stickers/hello-talk",
+    "itemId": "phrase-hello",
+    "lessonId": "hello-talk"
+  },
+  {
+    "id": "sticker-hello-morning",
+    "image": "stickers/hello-morning",
+    "itemId": "phrase-good-morning",
+    "lessonId": "hello-morning"
+  },
+  {
+    "id": "sticker-hello-thanks",
+    "image": "stickers/hello-thanks",
+    "itemId": "phrase-thank-you",
+    "lessonId": "hello-thanks"
+  },
+  {
+    "id": "sticker-hello-please",
+    "image": "stickers/hello-please",
+    "itemId": "phrase-please",
+    "lessonId": "hello-please"
+  },
+  {
+    "id": "sticker-hello-yesno",
+    "image": "stickers/hello-yesno",
+    "itemId": "phrase-yes",
+    "lessonId": "hello-yesno"
+  },
+  {
+    "id": "sticker-animals-farm",
+    "image": "stickers/animals-farm",
+    "itemId": "cow",
+    "lessonId": "animals-farm"
+  },
+  {
+    "id": "sticker-food-1",
+    "image": "stickers/food-1",
+    "itemId": "bread",
+    "lessonId": "food-1"
+  },
+  {
+    "id": "sticker-toys-1",
+    "image": "stickers/toys-1",
+    "itemId": "teddy-bear",
+    "lessonId": "toys-1"
+  },
+  {
+    "id": "sticker-toys-find",
+    "image": "stickers/toys-find",
+    "itemId": "car",
+    "lessonId": "toys-find"
+  },
+  {
+    "id": "sticker-toys-match",
+    "image": "stickers/toys-match",
+    "itemId": "doll",
+    "lessonId": "toys-match"
+  },
+  {
+    "id": "sticker-numbers-count-2",
+    "image": "stickers/numbers-count-2",
+    "itemId": "number-6",
+    "lessonId": "numbers-count-2"
+  },
+  {
+    "id": "sticker-numbers-count-3",
+    "image": "stickers/numbers-count-3",
+    "itemId": "number-10",
+    "lessonId": "numbers-count-3"
+  },
+  {
+    "id": "sticker-numbers-hear",
+    "image": "stickers/numbers-hear",
+    "itemId": "number-5",
+    "lessonId": "numbers-hear"
+  },
+  {
+    "id": "sticker-numbers-find",
+    "image": "stickers/numbers-find",
+    "itemId": "number-4",
+    "lessonId": "numbers-find"
+  },
+  {
+    "id": "sticker-alphabet-1",
+    "image": "stickers/alphabet-1",
+    "itemId": "letter-a",
+    "lessonId": "alphabet-1"
+  },
+  {
+    "id": "sticker-alphabet-2",
+    "image": "stickers/alphabet-2",
+    "itemId": "letter-d",
+    "lessonId": "alphabet-2"
+  },
+  {
+    "id": "sticker-alphabet-3",
+    "image": "stickers/alphabet-3",
+    "itemId": "letter-g",
+    "lessonId": "alphabet-3"
+  },
+  {
+    "id": "sticker-alphabet-4",
+    "image": "stickers/alphabet-4",
+    "itemId": "letter-j",
+    "lessonId": "alphabet-4"
+  },
+  {
+    "id": "sticker-alphabet-5",
+    "image": "stickers/alphabet-5",
+    "itemId": "letter-m",
+    "lessonId": "alphabet-5"
+  },
+  {
+    "id": "sticker-alphabet-6",
+    "image": "stickers/alphabet-6",
+    "itemId": "letter-p",
+    "lessonId": "alphabet-6"
+  },
+  {
+    "id": "sticker-alphabet-7",
+    "image": "stickers/alphabet-7",
+    "itemId": "letter-s",
+    "lessonId": "alphabet-7"
+  },
+  {
+    "id": "sticker-alphabet-8",
+    "image": "stickers/alphabet-8",
+    "itemId": "letter-v",
+    "lessonId": "alphabet-8"
+  },
+  {
+    "id": "sticker-alphabet-9",
+    "image": "stickers/alphabet-9",
+    "itemId": "letter-y",
+    "lessonId": "alphabet-9"
+  },
+  {
+    "id": "trophy-alphabet",
+    "image": "ui/trophy",
+    "itemId": "letter-a",
+    "lessonId": "alphabet-review"
+  },
+  {
+    "id": "trophy-numbers",
+    "image": "ui/trophy",
+    "itemId": "number-1",
+    "lessonId": "numbers-review"
+  },
+  {
+    "id": "trophy-animals",
+    "image": "ui/trophy",
+    "itemId": "dog",
+    "lessonId": "animals-review"
+  },
+  {
+    "id": "trophy-things-toys",
+    "image": "ui/trophy",
+    "itemId": "ball",
+    "lessonId": "things-toys-review"
+  },
+  {
+    "id": "trophy-fruits-food",
+    "image": "ui/trophy",
+    "itemId": "apple",
+    "lessonId": "fruits-food-review"
+  },
+  {
+    "id": "trophy-hello",
+    "image": "ui/trophy",
+    "itemId": "phrase-hello",
+    "lessonId": "hello-review"
+  }
+]

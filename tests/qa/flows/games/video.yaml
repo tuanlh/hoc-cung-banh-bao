@@ -1,0 +1,42 @@
+# Game video (T071, testID container `video-game`): KHÔNG có target/chạm/gợi ý/hướng dẫn; tự api.complete() khi clip phát hết.
+# Flow: mở bài animals-pets ở G1 (video) -> chụp start -> chờ clip phát HẾT (_lib/wait-video-end.yaml, ~45s, chụp video-mid)
+# -> chờ game kế (G2 của animals-pets = find-it) hiện bằng finish-lesson với stopAt = testID `find-it` (cách đã chạy ổn ở play-three-resume;
+# KHÔNG dùng stopAt = màn chuyển vì nó chỉ ~2s, Maestro hay bỏ lỡ; KHÔNG dùng extendedWaitUntil visible ngay sau video vì đã đo fail ~0,5s)
+# rồi chụp ảnh G2 => chứng minh video phát hết, tự chuyển màn và game kế vào được.
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  screen: 'game'
+  lesson: 'animals-pets'
+  game: 'video'
+  seed: '1'
+  progress: ''
+  anim: 'off'
+  time: ''
+  hints: ''
+  tutorial: 'skip'
+---
+- runFlow:
+    file: ../_lib/open-qa.yaml
+    env:
+      screen: "${screen}"
+      lesson: "${lesson}"
+      game: "${game}"
+      seed: "${seed}"
+      progress: "${progress}"
+      anim: "${anim}"
+      time: "${time}"
+      hints: "${hints}"
+      tutorial: "${tutorial}"
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: start }
+- runFlow:
+    file: ../_lib/wait-video-end.yaml
+    env: { scenarioId: "${scenarioId}", step: video-mid }
+- runFlow:
+    file: ../_lib/finish-lesson.yaml
+    env: { stopAt: mole-peek }
+- runFlow:
+    file: ../_lib/shot.yaml
+    env: { scenarioId: "${scenarioId}", step: after-video }

@@ -1,0 +1,236 @@
+{
+  "en/letter-a": {
+    "letter": "A",
+    "ipa": "eɪ",
+    "rate": -35
+  },
+  "en/letter-a-as": {
+    "text": "as in apple",
+    "rate": -12
+  },
+  "en/letter-b": {
+    "letter": "B",
+    "ipa": "biː",
+    "rate": -35
+  },
+  "en/letter-b-as": {
+    "text": "as in banana",
+    "rate": -12
+  },
+  "en/letter-c": {
+    "letter": "C",
+    "ipa": "siː",
+    "rate": -35
+  },
+  "en/letter-c-as": {
+    "text": "as in cat",
+    "rate": -12
+  },
+  "en/letter-d": {
+    "letter": "D",
+    "ipa": "diː",
+    "rate": -35
+  },
+  "en/letter-d-as": {
+    "text": "as in dog",
+    "rate": -12
+  },
+  "en/letter-e": {
+    "letter": "E",
+    "ipa": "iː",
+    "rate": -35
+  },
+  "en/letter-e-as": {
+    "text": "as in egg",
+    "rate": -12
+  },
+  "en/letter-f": {
+    "letter": "F",
+    "ipa": "ɛf",
+    "rate": -35
+  },
+  "en/letter-f-as": {
+    "text": "as in fish",
+    "rate": -12
+  },
+  "en/letter-g": {
+    "letter": "G",
+    "ipa": "dʒiː",
+    "rate": -35
+  },
+  "en/letter-g-as": {
+    "text": "as in grapes",
+    "rate": -12
+  },
+  "en/letter-h": {
+    "letter": "H",
+    "ipa": "eɪtʃ",
+    "rate": -35
+  },
+  "en/letter-h-as": {
+    "text": "as in horse",
+    "rate": -12
+  },
+  "en/letter-i": {
+    "letter": "I",
+    "ipa": "aɪ",
+    "rate": -35
+  },
+  "en/letter-i-as": {
+    "text": "as in ice cream",
+    "rate": -12
+  },
+  "en/letter-j": {
+    "letter": "J",
+    "ipa": "dʒeɪ",
+    "rate": -35
+  },
+  "en/letter-j-as": {
+    "text": "as in juice",
+    "rate": -12
+  },
+  "en/letter-k": {
+    "letter": "K",
+    "ipa": "keɪ",
+    "rate": -35
+  },
+  "en/letter-k-as": {
+    "text": "as in kite",
+    "rate": -12
+  },
+  "en/letter-l": {
+    "letter": "L",
+    "ipa": "ɛl",
+    "rate": -35
+  },
+  "en/letter-l-as": {
+    "text": "as in lion",
+    "rate": -12
+  },
+  "en/letter-m": {
+    "letter": "M",
+    "ipa": "ɛm",
+    "rate": -35
+  },
+  "en/letter-m-as": {
+    "text": "as in milk",
+    "rate": -12
+  },
+  "en/letter-n": {
+    "letter": "N",
+    "ipa": "ɛn",
+    "rate": -35
+  },
+  "en/letter-n-as": {
+    "text": "as in nest",
+    "rate": -12
+  },
+  "en/letter-o": {
+    "letter": "O",
+    "ipa": "oʊ",
+    "rate": -35
+  },
+  "en/letter-o-as": {
+    "text": "as in orange",
+    "rate": -12
+  },
+  "en/letter-p": {
+    "letter": "P",
+    "ipa": "piː",
+    "rate": -35
+  },
+  "en/letter-p-as": {
+    "text": "as in pig",
+    "rate": -12
+  },
+  "en/letter-q": {
+    "letter": "Q",
+    "ipa": "kjuː",
+    "rate": -35
+  },
+  "en/letter-q-as": {
+    "text": "as in queen",
+    "rate": -12
+  },
+  "en/letter-r": {
+    "letter": "R",
+    "ipa": "ɑɹ",
+    "rate": -35
+  },
+  "en/letter-r-as": {
+    "text": "as in rabbit",
+    "rate": -12
+  },
+  "en/letter-s": {
+    "letter": "S",
+    "ipa": "ɛs",
+    "rate": -35
+  },
+  "en/letter-s-as": {
+    "text": "as in sun",
+    "rate": -12
+  },
+  "en/letter-t": {
+    "letter": "T",
+    "ipa": "tiː",
+    "rate": -35
+  },
+  "en/letter-t-as": {
+    "text": "as in teddy bear",
+    "rate": -12
+  },
+  "en/letter-u": {
+    "letter": "U",
+    "ipa": "juː",
+    "rate": -35
+  },
+  "en/letter-u-as": {
+    "text": "as in umbrella",
+    "rate": -12
+  },
+  "en/letter-v": {
+    "letter": "V",
+    "ipa": "viː",
+    "rate": -35
+  },
+  "en/letter-v-as": {
+    "text": "as in violin",
+    "rate": -12
+  },
+  "en/letter-w": {
+    "letter": "W",
+    "ipa": "ˈdʌbəl.juː",
+    "rate": -35
+  },
+  "en/letter-w-as": {
+    "text": "as in watermelon",
+    "rate": -12
+  },
+  "en/letter-x": {
+    "letter": "X",
+    "ipa": "ɛks",
+    "rate": -35
+  },
+  "en/letter-x-as": {
+    "text": "as in xylophone",
+    "rate": -12
+  },
+  "en/letter-y": {
+    "letter": "Y",
+    "ipa": "waɪ",
+    "rate": -35
+  },
+  "en/letter-y-as": {
+    "text": "as in yo-yo",
+    "rate": -12
+  },
+  "en/letter-z": {
+    "letter": "Z",
+    "ipa": "ziː",
+    "rate": -35
+  },
+  "en/letter-z-as": {
+    "text": "as in zebra",
+    "rate": -12
+  }
+}

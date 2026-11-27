@@ -1,0 +1,5 @@
+{
+  "provider": "azure",
+  "vi": { "voice": "vi-VN-HoaiMyNeural" },
+  "en": { "voice": "en-US-AnaNeural", "rate": -10 }
+}

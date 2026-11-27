@@ -1,0 +1,38 @@
+{
+  "id": "fruits-1",
+  "topicId": "fruits-food",
+  "order": 1,
+  "kind": "lesson",
+  "itemIds": [
+    "apple",
+    "banana",
+    "orange"
+  ],
+  "thumbnail": "apple",
+  "games": [
+    {
+      "gameType": "tap-to-hear",
+      "params": {
+        "layout": "scene",
+        "perScene": 3
+      }
+    },
+    {
+      "gameType": "feed-mascot",
+      "params": {
+        "choices": 3,
+        "rounds": 3,
+        "mode": "eat"
+      }
+    },
+    {
+      "gameType": "train-load",
+      "params": {
+        "rounds": 3,
+        "choices": 3
+      }
+    }
+  ],
+  "reward": "sticker-fruits-1",
+  "estimatedMinutes": 3
+}

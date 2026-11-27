@@ -1,0 +1,44 @@
+{
+  "id": "numbers-count",
+  "topicId": "numbers",
+  "order": 1,
+  "kind": "lesson",
+  "itemIds": [
+    "number-1",
+    "number-2",
+    "number-3"
+  ],
+  "thumbnail": "number-1",
+  "games": [
+    {
+      "gameType": "video",
+      "itemIds": [
+        "number-1"
+      ],
+      "params": {
+        "src": "numbers-song",
+        "loop": false
+      }
+    },
+    {
+      "gameType": "pop-balloons",
+      "params": {
+        "balloons": 3,
+        "maxOnScreen": 3,
+        "rounds": 3,
+        "speed": "slow",
+        "skin": "bubble"
+      }
+    },
+    {
+      "gameType": "count",
+      "params": {
+        "object": "apple",
+        "from": 1,
+        "to": 3
+      }
+    }
+  ],
+  "reward": "sticker-numbers-count",
+  "estimatedMinutes": 3
+}

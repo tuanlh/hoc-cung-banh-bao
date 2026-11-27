@@ -1,0 +1,24 @@
+# Mở cổng phụ huynh, không bấm gì: sau GATE_TIMEOUT_MS=15s cổng tự đóng về sảnh, không vào vùng phụ huynh.
+appId: com.banhbao.hoccung
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: lobby
+    timeout: 15000
+- swipe:
+    start: 94%, 10%
+    end: 94%, 10%
+    duration: 3500
+    waitToSettleTimeoutMs: 100
+- assertVisible:
+    id: parent-gate
+- extendedWaitUntil:
+    notVisible:
+      id: parent-gate
+    timeout: 20000
+- assertVisible:
+    id: lobby
+- assertNotVisible:
+    id: parent-zone

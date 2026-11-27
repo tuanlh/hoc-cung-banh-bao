@@ -1,0 +1,20 @@
+[project]
+name = "tts-local"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.15.0",
+    "diffusers>=0.39.0",
+    "av>=14,<17",  # faster-whisper 1.2.x lỗi với av>=17 (metadata_errors)
+    "faster-whisper>=1.2.1",
+    "optimum-quanto>=0.2.7",
+    "protobuf>=7.36.2",
+    "sentencepiece>=0.2.3",
+    "torch==2.8.0",
+    "torchaudio==2.8.0",
+    "transformers==4.57.6",
+    "vieneu>=3.8.4",
+]
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu128"

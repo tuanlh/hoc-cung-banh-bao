@@ -1,0 +1,22 @@
+# T161: bài ôn animals-review (G1 find-it, G2 memory-match, G3 drag-match): chơi trọn 3 game + màn chuyển -> celebration.
+# G3 là drag-match: flow dừng khi vào game kéo thả; catalog khai after: [drag-correct-all] để hook kéo nốt (chưa kiểm chạy thật).
+appId: com.banhbao.hoccung
+env:
+  scenarioId: unknown
+  lesson: 'animals-review'
+  seed: '1'
+  anim: 'off'
+  tutorial: 'skip'
+  stopAt: 'drag-match'
+  endStep: 'drag-ready'
+---
+- runFlow:
+    file: ../_lib/play-three.yaml
+    env:
+      scenarioId: "${scenarioId}"
+      lesson: "${lesson}"
+      seed: "${seed}"
+      anim: "${anim}"
+      tutorial: "${tutorial}"
+      stopAt: "${stopAt}"
+      endStep: "${endStep}"

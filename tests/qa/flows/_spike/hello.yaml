@@ -1,0 +1,20 @@
+# Spike T140: kiem selector id:/point:, takeScreenshot, startRecording
+appId: com.banhbao.hoccung
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "lobby"
+    timeout: 15000
+- assertVisible:
+    id: "topic-hello"
+- takeScreenshot: _spike_lobby
+- startRecording: _spike_rec
+- tapOn:
+    point: "50%,30%"
+- extendedWaitUntil:
+    visible:
+      id: "icon-back"
+    timeout: 10000
+- takeScreenshot: _spike_after_tap
+- stopRecording
