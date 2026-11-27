@@ -248,17 +248,24 @@ Lưu ý:
 
 - Mỗi lần push lên `main` hoặc mở pull request, [CI](.github/workflows/ci.yml) chạy `npm run check`.
 - Đẩy tag `v<version>` thì [Release](.github/workflows/release.yml) tự build APK (arm64-v8a, armeabi-v7a) và đăng lên Releases.
+- Để build nhanh, workflow Release cũng build APK (không đăng) khi `main` đổi `package-lock.json`, `app.config.ts`, `plugins/`, `modules/` hoặc chính workflow. Lượt đó lưu cache Gradle và ccache cho các tag sau. Nếu đẩy tag trước khi lượt đó xong, tag chỉ dùng được cache cũ hơn. GitHub xoá cache không được dùng quá 7 ngày; khi đó vào **Actions → Release → Run workflow** (nhánh `main`), đợi xong rồi mới đẩy tag.
 
-Để ra bản mới: sửa `version` và **tăng `versionCode`** trong [app.config.ts](app.config.ts), thêm file `.github/release-notes/v<version>.md`, commit, tạo tag:
+Để ra bản mới: sửa `version` và **tăng `versionCode`** trong [app.config.ts](app.config.ts), thêm file `.github/release-notes/v<version>.md`, commit rồi đẩy `main`:
+
+```powershell
+git push origin main
+```
+
+Đợi lượt **Release** trên `main` chạy xong (lượt này tạo cache), sau đó tạo tag:
 
 ```powershell
 git tag v0.2
 ```
 
-Rồi đẩy nhánh cùng tag:
+Rồi đẩy tag:
 
 ```powershell
-git push origin main v0.2
+git push origin v0.2
 ```
 
 ## Giấy phép
