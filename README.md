@@ -11,7 +11,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Offline](https://img.shields.io/badge/Offline-100%25-orange)
 
-[Giao diện](#giao-diện) · [Tính năng](#tính-năng) · [Build](#build-android) · [Kiểm thử](#kiểm-thử) · [Tài liệu](#tài-liệu)
+[Triết lý](#triết-lý) · [Điểm khác biệt](#điểm-nổi-bật-và-khác-biệt) · [Giao diện](#giao-diện) · [Tính năng](#tính-năng) · [Build](#build-android) · [Kiểm thử](#kiểm-thử) · [Tài liệu](#tài-liệu)
 
 </div>
 
@@ -20,6 +20,40 @@ App Android được làm cho một bé trong gia đình, nay chia sẻ công kh
 ## Vì sao tên là "Học cùng Bánh Bao"?
 
 "Bánh Bao" là tên gọi của bé, người mà app này được làm cho. Tên app mang ý "cùng Bánh Bao học": bé vừa chơi vừa làm quen tiếng Anh.
+
+## Triết lý
+
+> **Làm cho một đứa trẻ cụ thể, như làm cho con em trong nhà.**
+
+- **Bé luôn được là người chiến thắng.** Ở tuổi lên 4, chọn sai là một phần của việc làm quen, không phải lỗi. App không chê, không trừ điểm, không hối thúc.
+- **Bé tự làm lấy.** Khi bé lúng túng, app gợi ý nhẹ rồi kiên nhẫn chờ, không làm hộ.
+- **Chơi là chính, tiếng Anh đến tự nhiên.** Mục tiêu là để bé quen tai, quen mắt và thấy thích, không phải để kiểm tra hay đua thành tích.
+- **Không tranh giành sự chú ý của bé.** Không quảng cáo chen ngang, không thông báo kéo bé quay lại. Đến giờ nghỉ thì nhẹ nhàng nhắc bé nghỉ ngơi và dừng.
+- **Tôn trọng tuổi thơ và gia đình.** Bé không phải là khách hàng để bán quảng cáo, cũng không phải nguồn dữ liệu để thu thập.
+- **Công nghệ hỗ trợ, không thay thế người lớn.** Những lúc ba mẹ cùng chơi, cùng nhắc lại một từ mới với bé là điều app không làm thay được.
+
+## Điểm nổi bật và khác biệt
+
+Bảng dưới so với những kiểu thiết kế hay gặp ở app cho trẻ em. Đây không phải khảo sát hay đánh giá một sản phẩm cụ thể nào; nhiều app khác cũng làm tốt một số điểm trong đó.
+
+| Điều hay gặp | Ở Học cùng Bánh Bao |
+|---|---|
+| Quảng cáo, mua thêm trong app | **Không quảng cáo, không bán gì.** Mọi bài học đã có sẵn trong app |
+| Đăng ký tài khoản, theo dõi hành vi | **Không tài khoản, không analytics.** Bản phát hành không khai báo quyền Internet |
+| Cần mạng để tải bài | **Chạy hoàn toàn offline**, dùng được khi đi xa hoặc mất mạng |
+| Sai thì bị trừ điểm, đếm ngược, thua cuộc | **Không có thua.** Chọn sai chỉ nhận phản hồi nhẹ; sai 2 lần liên tiếp thì đáp án được làm nổi |
+| Nhắc liên tục để giữ bé trên màn hình | **Nhắc ít:** để yên 5 giây thì nhắc bằng giọng, mỗi màn chơi chỉ một lần; sau 8 giây gợi ý bằng hình, rồi im lặng chờ |
+| Bé phải đọc chữ hoặc nhờ người lớn bấm hộ | **Thiết kế cho bé chưa biết đọc:** giọng cô tiếng Việt hướng dẫn, thao tác chỉ gồm chạm và kéo, nút chơi to, ít lựa chọn |
+| Chơi không điểm dừng | **Hẹn giờ có sẵn**, mặc định 30 phút; hết giờ thì chuyển sang màn nghỉ |
+| Thoát nhầm, bấm nhầm vào cài đặt | **Khu phụ huynh có cổng riêng:** giữ nút ở góc rồi giải một phép tính |
+
+Ngoài ra:
+
+- **Lộ trình lặp lại có chủ đích.** Mỗi bài gồm 3 game khác loại theo thứ tự làm quen, nhận diện, củng cố; mỗi chủ đề kết thúc bằng một bài ôn tập.
+- **Ôn đúng chỗ bé còn lúng túng.** Nhiều game ưu tiên đưa lại những từ bé từng chọn nhầm hoặc lâu chưa gặp. Việc này diễn ra ngay trên máy.
+- **Phụ huynh xem được mã nguồn.** Ai muốn kiểm chứng các cam kết về quyền riêng tư đều có thể đọc [mã nguồn](src) và [hiến chương dự án](.specify/memory/constitution.md).
+
+**Nói thật về giới hạn:** đây là dự án gia đình, chỉ có bản Android, nội dung gói trong 6 chủ đề. Chưa có nghiên cứu nào đo hiệu quả học tập của app.
 
 ## Tải về
 
