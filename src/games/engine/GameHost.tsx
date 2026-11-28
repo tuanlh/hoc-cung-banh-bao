@@ -23,7 +23,6 @@ import { BackdropHostContext, FullScreenBackdrop, type SceneBackdrop } from './s
 import { VolumeWarning, useSystemMuted } from './VolumeWarning';
 import type { GameApi } from './types';
 
-export const HOME_HOLD_SECONDS = 2;
 /** Tiếng chuông 'ting' phát mỗi lần bé chọn đúng (thay lời khen giọng nói; quyết định người dùng 2026-11-20). */
 export const CORRECT_SFX = 'sfx/ting';
 export const GENTLE_WRONG_IDS = ['vi/gentle-wrong-01', 'vi/gentle-wrong-02', 'vi/gentle-wrong-03'];
@@ -517,7 +516,6 @@ export function GameHost({ lesson, step: stepProp, onComplete, onExit, onBack, s
       )}
       <VolumeWarning muted={systemMuted} style={{ top: navCornerTop(edge) + 20, left: edge.left + navCornerWidth(onBack ? 2 : 1) + 24 }} />
       <NavCorner
-        homeSeconds={HOME_HOLD_SECONDS}
         onHome={() => {
           AudioManager.stopAll();
           onExit();

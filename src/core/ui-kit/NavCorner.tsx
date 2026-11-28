@@ -1,21 +1,17 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { HoldButton } from './HoldButton';
+import { NavButton } from './NavButton';
 import { BackIcon, HomeIcon } from './Icons';
 import { theme } from './theme';
 import { NAV_BUTTON_GAP, navCornerTop, useScreenMetrics } from './layout';
 
-/** Back điều hướng: giữ ngắn (~1s) để kích hoạt, không chạm đơn (bé lỡ chạm không mất bài). */
-export const BACK_HOLD_SECONDS = 1;
-const DEFAULT_HOME_SECONDS = 2;
 
 export interface NavCornerProps {
   /** Về màn hình trước đó (không truyền = không hiện nút Back, vd Lobby). */
   onBack?: () => void;
-  /** Về Lobby (giữ `homeSeconds`). */
+  /** Về Lobby (chạm đơn). */
   onHome?: () => void;
-  homeSeconds?: number;
-  /** Khoá: không nhận chạm/giữ. */
+  /** Khoá: không nhận chạm. */
   disabled?: boolean;
   /** Nút thêm cùng hàng, sau Back (vd nút trang tiếp). */
   extra?: React.ReactNode;
@@ -28,23 +24,23 @@ export const navCornerWidth = (buttons: number) => buttons * theme.aux.home + Ma
  * Cụm nút điều hướng phụ ở góc trên trái: Home (về Lobby) rồi Back (về màn trước), cách nhau NAV_BUTTON_GAP (48dp = 24 + 2*hitSlop).
  * Cả hai là NGOẠI LỆ khi đếm số nút trên màn (như nút phụ huynh); 48dp, hitSlop 12, mờ 60%.
  */
-export function NavCorner({ onBack, onHome, homeSeconds = DEFAULT_HOME_SECONDS, disabled, extra }: NavCornerProps) {
+export function NavCorner({ onBack, onHome, disabled, extra }: NavCornerProps) {
   const { edge } = useScreenMetrics();
   const btn = { backgroundColor: 'rgba(255,255,255,0.75)' };
   return (
     <View style={[styles.pos, { top: navCornerTop(edge), left: edge.left }]} testID="nav-corner">
       {onHome && (
         <View style={{ opacity: theme.aux.opacity }}>
-          <HoldButton seconds={homeSeconds} disabled={disabled} testID="home-button" size={theme.aux.home} hitSlop={theme.aux.hitSlop} onComplete={onHome} style={btn}>
+          <NavButton disabled={disabled} testID="home-button" size={theme.aux.home} hitSlop={theme.aux.hitSlop} onPress={onHome} style={btn}>
             <HomeIcon size={28} />
-          </HoldButton>
+          </NavButton>
         </View>
       )}
       {onBack && (
         <View style={{ opacity: theme.aux.opacity }}>
-          <HoldButton seconds={BACK_HOLD_SECONDS} disabled={disabled} testID="back-button" size={theme.aux.back} hitSlop={theme.aux.hitSlop} onComplete={onBack} style={btn}>
+          <NavButton disabled={disabled} testID="back-button" size={theme.aux.back} hitSlop={theme.aux.hitSlop} onPress={onBack} style={btn}>
             <BackIcon size={28} />
-          </HoldButton>
+          </NavButton>
         </View>
       )}
       {extra}

@@ -41,7 +41,7 @@ jest.mock('../../../src/core/audio', () => {
 
 import { content } from '../../../src/core/content';
 import { AudioManager } from '../../../src/core/audio';
-import { BACK_HOLD_SECONDS, setTapSfx } from '../../../src/core/ui-kit';
+import { setTapSfx } from '../../../src/core/ui-kit';
 import { GameHost } from '../../../src/games/engine';
 import '../../../src/games';
 import { Lobby } from '../../../src/features/child-zone/lobby/Lobby';
@@ -114,15 +114,15 @@ describe('Intro chủ đề phát thật khi vào màn Topic', () => {
   });
 
   it.each(content.topics().map((t) => [t.lessons[0]]))(
-    'Game %s -> giữ Back -> Topic: dọn dẹp của Game không cắt intro',
+    'Game %s -> chạm Back -> Topic: dọn dẹp của Game không cắt intro',
     async (lessonId) => {
       await renderApp('Game', lessonId);
       await wait(50);
       const intro = content.lesson(lessonId).script.intro;
       await act(async () => mockPlayers[intro]?.end());
       await wait(100);
-      await fireEvent(screen.getByTestId('back-button'), 'touchStart', { nativeEvent: { pageX: 10, pageY: 10, touches: [] } });
-      await wait(BACK_HOLD_SECONDS * 1000 + 100);
+      await fireEvent.press(screen.getByTestId('back-button'));
+      await wait(100);
       expect(screen.getByTestId('topic-map')).toBeTruthy();
       const t = content.topics().find((x) => x.id === content.lesson(lessonId).topicId)!;
       expect(since(t.nameVoiceEn)).toEqual([`play:${t.nameVoiceEn}`]);

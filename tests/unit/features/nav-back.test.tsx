@@ -6,59 +6,44 @@ jest.mock('../../../src/core/audio', () => ({ AudioManager: { play: jest.fn(() =
 
 import { backTarget } from '../../../src/app-shell/navigation';
 import { content } from '../../../src/core/content';
-import { BACK_HOLD_SECONDS, BigTouchable, NavCorner, StarIcon } from '../../../src/core/ui-kit';
+import { BigTouchable, NavCorner, StarIcon } from '../../../src/core/ui-kit';
 import { Celebration } from '../../../src/features/child-zone/celebration/Celebration';
 import { Lobby } from '../../../src/features/child-zone/lobby/Lobby';
 import { StickerAlbum } from '../../../src/features/child-zone/sticker-album/StickerAlbum';
 import { TopicMap } from '../../../src/features/child-zone/topic/TopicMap';
 
-// HoldButton dùng sự kiện chạm thô (không JS responder), xem HoldButton.tsx.
-const touch = { nativeEvent: { pageX: 10, pageY: 10, touches: [] } };
-const hold = async (id: string, seconds: number) => {
-  await fireEvent(screen.getByTestId(id), 'touchStart', touch);
+const tap = async (id: string) => {
+  await fireEvent.press(screen.getByTestId(id));
   await act(async () => {
-    jest.advanceTimersByTime(seconds * 1000 + 10);
+    jest.advanceTimersByTime(500);
   });
-  await fireEvent(screen.getByTestId(id), 'touchEnd', touch);
 };
 
 describe('NavCorner / nút Back', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
-  it('Back kích hoạt khi giữ ~1s, chạm ngắn thì không', async () => {
+  it('Back kích hoạt ngay khi chạm đơn, chạm đúp không gọi hai lần', async () => {
     const onBack = jest.fn();
     await render(<NavCorner onBack={onBack} onHome={jest.fn()} />);
-    await hold('back-button', BACK_HOLD_SECONDS * 0.5);
-    expect(onBack).not.toHaveBeenCalled();
-    await hold('back-button', BACK_HOLD_SECONDS);
+    await fireEvent.press(screen.getByTestId('back-button'));
+    await fireEvent.press(screen.getByTestId('back-button'));
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
-  it('Back chạy NGAY khi thanh giữ đầy (chưa nhấc tay) và không gọi lại khi nhấc', async () => {
-    const onBack = jest.fn();
-    await render(<NavCorner onBack={onBack} />);
-    await fireEvent(screen.getByTestId('back-button'), 'touchStart', touch);
-    await act(async () => {
-      jest.advanceTimersByTime(BACK_HOLD_SECONDS * 1000 + 10);
-    });
-    expect(onBack).toHaveBeenCalledTimes(1);
-    await fireEvent(screen.getByTestId('back-button'), 'touchEnd', touch);
-    await act(async () => {
-      jest.advanceTimersByTime(500);
-    });
-    expect(onBack).toHaveBeenCalledTimes(1);
-    expect(screen.queryByTestId('home-button')).toBeNull();
-  });
-
-  it('Home vẫn giữ 2s; Back không kích hoạt Home và ngược lại', async () => {
+  it('Home chạm đơn; Back không kích hoạt Home và ngược lại', async () => {
     const onBack = jest.fn();
     const onHome = jest.fn();
     await render(<NavCorner onBack={onBack} onHome={onHome} />);
-    await hold('home-button', 1);
-    expect(onHome).not.toHaveBeenCalled();
-    await hold('home-button', 2);
+    await tap('home-button');
     expect(onHome).toHaveBeenCalledTimes(1);
+    expect(onBack).not.toHaveBeenCalled();
+  });
+
+  it('disabled: không nhận chạm', async () => {
+    const onBack = jest.fn();
+    await render(<NavCorner onBack={onBack} onHome={jest.fn()} disabled />);
+    await fireEvent.press(screen.getByTestId('back-button'));
     expect(onBack).not.toHaveBeenCalled();
   });
 
@@ -67,7 +52,7 @@ describe('NavCorner / nút Back', () => {
     const onBack = jest.fn();
     await render(<TopicMap topicId={topic.id} onPlay={jest.fn()} onHome={jest.fn()} onBack={onBack} />);
     expect(screen.getByTestId('back-button')).toBeTruthy();
-    await hold('back-button', BACK_HOLD_SECONDS);
+    await tap('back-button');
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
@@ -78,14 +63,14 @@ describe('NavCorner / nút Back', () => {
     await render(<Celebration lessonId={lessonId} onDone={onBack} onHome={onHome} />);
     expect(screen.getByTestId('back-button')).toBeTruthy();
     expect(screen.getByTestId('home-button')).toBeTruthy();
-    await hold('home-button', 2);
+    await tap('home-button');
     expect(onHome).toHaveBeenCalledTimes(1);
   });
 
   it('Album có Back; Lobby không có Back', async () => {
     const onBack = jest.fn();
     await render(<StickerAlbum onHome={jest.fn()} onBack={onBack} />);
-    await hold('back-button', BACK_HOLD_SECONDS);
+    await tap('back-button');
     expect(onBack).toHaveBeenCalledTimes(1);
     await screen.unmount();
     await render(<Lobby onOpenTopic={jest.fn()} onOpenAlbum={jest.fn()} onOpenParent={jest.fn()} />);

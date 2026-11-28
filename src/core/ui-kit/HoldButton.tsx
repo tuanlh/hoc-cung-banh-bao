@@ -17,7 +17,7 @@ export interface HoldButtonProps {
   disabled?: boolean;
 }
 
-/** Ngoại lệ long-press duy nhất (nút nhà 2s, nút phụ huynh 3s): có vòng tiến trình khi giữ. */
+/** Ngoại lệ long-press duy nhất (nút phụ huynh 3s; Home/Back đã chuyển sang chạm đơn `NavButton`): có vòng tiến trình khi giữ. */
 export function HoldButton({ seconds, onComplete, size = theme.touch.min, hitSlop, style, children, testID, disabled }: HoldButtonProps) {
   const progress = useRef(new Animated.Value(0)).current;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

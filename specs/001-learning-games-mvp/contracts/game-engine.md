@@ -161,7 +161,7 @@ Cột Slot theo `NORMAL_SLOTS`/`REVIEW_SLOTS` (`src/core/content/schema.ts`), l�
   video phát hết → tính là game hoàn thành (1 sao).
 - Debounce chạm 250ms, khoá đa chạm.
 - Preload asset của game kế tiếp khi đang ở màn chuyển; giải phóng asset game vừa xong (giữ ảnh/âm của mục dùng chung).
-- Nút "nhà" giữ 2 giây; Back hệ thống bị chặn.
+- Nút "nhà" chạm đơn (2026-11-28); Back hệ thống bị chặn.
 
 ## Core services (interface công khai qua `index.ts`)
 
