@@ -3,7 +3,7 @@ import type { ExpoConfig } from 'expo/config';
 const config: ExpoConfig = {
   name: 'Học cùng Bánh Bao',
   slug: 'hoc-cung-banh-bao',
-  version: '0.1',
+  version: '0.1.1',
   scheme: 'banhbao',
   orientation: 'landscape',
   icon: './assets/icon.png',
@@ -11,7 +11,7 @@ const config: ExpoConfig = {
   
   android: {
     package: 'com.banhbao.hoccung',
-    versionCode: 1, // tăng 1 cho mỗi bản phát hành
+    versionCode: 2, // tăng 1 cho mỗi bản phát hành
     adaptiveIcon: {
       foregroundImage: './assets/android-icon-foreground.png',
       backgroundImage: './assets/android-icon-background.png',
