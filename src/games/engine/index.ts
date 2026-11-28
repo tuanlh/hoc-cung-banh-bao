@@ -3,7 +3,6 @@ export {
   HINT_BY_TYPE,
   pickNoRepeat,
   lessonAudioRefs,
-  HOME_HOLD_SECONDS,
   CORRECT_SFX,
   CORRECT_PAUSE_MS,
   ADAPTIVE_PROMPT_MS,

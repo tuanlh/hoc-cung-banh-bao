@@ -189,15 +189,14 @@ Mỗi màn hình mà bé thấy MUST dùng được bởi một em bé 4 tuổi 
   ≥ 24dp. Mỗi màn hình tối đa **4 lựa chọn** có thể chạm, khuyến nghị 2–3.
 - Chỉ dùng thao tác **chạm (tap)** và **kéo đơn giản (drag)**. Không dùng double-tap, vuốt
   nhiều ngón, pinch, long-press trong luồng của bé (trừ nút phụ theo ngoại lệ bên dưới).
-- **Ngoại lệ "nút phụ"** (nút phụ huynh, nút nhà và nút Back điều hướng `HoldButton`, dành cho người lớn):
+- **Ngoại lệ "nút phụ"** (nút phụ huynh `HoldButton`; nút nhà và nút Back điều hướng `NavButton` chạm đơn, dành cho người lớn):
   - Không tính vào giới hạn ≤ 4 lựa chọn chạm.
   - MAY nhỏ hơn 96dp: nút nhà 48dp, nút Back 48dp, nút phụ huynh 40dp, `hitSlop` 12dp mỗi phía, độ mờ thấp.
   - MUST đặt ở góc màn hình, cách nút/vật chính của bé ≥ 24dp (kể cả vùng `hitSlop`).
   - Nút Back điều hướng (về màn hình trước trong app) đặt cạnh nút nhà; KHÔNG có khoảng cách tối thiểu
-    giữa các nút phụ với nhau (hai nút đặt sát nhau, `hitSlop` được phép chồng; nút nhà giữ 2s, Back giữ ~1s
-    nên không nhầm do giữ lâu); giữ ~1s mới kích hoạt; nút nhà giữ 2s (về sảnh). Lobby không có nút Back.
-  - MAY dùng giữ-để-kích-hoạt (long-press có chủ đích) để chống chạm nhầm; MUST NOT kích hoạt
-    bằng một lần chạm đơn.
+    giữa các nút phụ với nhau (hai nút đặt sát nhau, `hitSlop` được phép chồng); nút nhà và nút Back
+    kích hoạt bằng CHẠM ĐƠN (quyết định người dùng 2026-11-28, thay giữ 2s/1s; có debounce 400ms). Lobby không có nút Back.
+  - Nút phụ huynh vẫn là giữ-để-kích-hoạt 3s (long-press có chủ đích, chống chạm nhầm) + Parent Gate.
   - Lý do: nút phụ phải nhỏ để màn hình tập trung vào nội dung chính của bé.
   - Chi tiết: `specs/001-learning-games-mvp/contracts/ui-child-zone.md` quy tắc 10.
 - **Ngoại lệ "màn gọi cô giáo"** (Phase 2, spec 002; quyết định người dùng 2026-11-20):
@@ -307,12 +306,12 @@ trẻ mẫu giáo, TT 50/2020/TT-BGDĐT), không phải kiểm tra.
 ### V. Chống thoát nhầm & thời gian sử dụng lành mạnh
 
 - Nút Back PHẦN CỨNG của Android trong vùng của bé MUST bị chặn hoặc chỉ mở "cổng phụ huynh"
-  (nút Back điều hướng trong app là nút phụ giữ ~1s theo ngoại lệ nguyên tắc I, không phải Back hệ thống).
+  (nút Back điều hướng trong app là nút phụ chạm đơn theo ngoại lệ nguyên tắc I, không phải Back hệ thống).
 - Vùng phụ huynh (thoát app, cài đặt, tiến độ) chỉ vào được qua **Parent Gate**: giữ nút nhỏ ở
   góc 3 giây, sau đó giải một phép tính đơn giản bằng chữ số (trẻ 4 tuổi không làm được).
 - Bật chế độ immersive (ẩn thanh trạng thái/điều hướng). Khuyến nghị phụ huynh dùng tính năng
   Ghim màn hình (Screen pinning) của Android.
-- Nút "về sảnh" trong game phải đặt ở góc, cần xác nhận bằng giữ 2 giây; không đặt nút thoát
+- Nút "về sảnh" trong game phải đặt ở góc, chạm đơn (2026-11-28); không đặt nút thoát
   cạnh đáp án.
 - Màn cuộc gọi cô giáo (Phase 2): lối thoát giữa cuộc gọi là nút KẾT THÚC đỏ chạm đơn (bài thưởng,
   không phạt) thay cho nút phụ giữ-để-kích-hoạt; Back phần cứng vẫn bị chặn. Đồng ý dùng camera và

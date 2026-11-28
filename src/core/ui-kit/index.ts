@@ -3,7 +3,8 @@ export { StageViewport, useViewport, useStageNativeMode, computeViewport, stageS
 export type { Viewport } from './viewport';
 export { BigTouchable, setTapSfx, bounce, DEBOUNCE_MS } from './BigTouchable';
 export { HoldButton } from './HoldButton';
-export { NavCorner, BACK_HOLD_SECONDS, navCornerWidth } from './NavCorner';
+export { NavCorner, navCornerWidth } from './NavCorner';
+export { NavButton } from './NavButton';
 export { ContentLabel, letterFontSize, labelText, contrastRatio, LabelBudgetContext, LabelBudgetProvider, createLabelBudget, LETTER_MIN_SP, LABEL_MIN_SP, MAX_LABELS_PER_SCREEN, MAX_LABELS_COUNT_GAME } from './ContentLabel';
 export type { LabelField, LabelBudget } from './ContentLabel';
 export { SceneBackground } from './SceneBackground';

@@ -155,7 +155,7 @@ thoát. Người lớn vào được vùng phụ huynh trong ≤ 10 giây.
    3 giây, **Then** hiện câu đố phụ huynh (phép tính bằng chữ số, ví dụ "7 + 5 = ?").
 3. **Given** câu đố phụ huynh, **When** trả lời sai hoặc không trả lời trong 15 giây, **Then** quay
    lại màn của bé.
-4. **Given** bé đang chơi, **When** muốn về sảnh, **Then** nút "nhà" ở góc cần giữ 2 giây (có vòng
+4. **Given** bé đang chơi, **When** muốn về sảnh, **Then** nút "nhà" ở góc chạm đơn là về sảnh (không còn vòng
    tiến trình), chạm nhanh không có tác dụng.
 5. **Given** app đang chạy, **When** hiển thị, **Then** thanh trạng thái và thanh điều hướng hệ
    thống bị ẩn.
@@ -296,7 +296,7 @@ huynh hiển thị số bài và thời gian chơi.
   4 lựa chọn, chỉ dùng chạm và kéo đơn giản. Vật chỉ để quan sát (không phản hồi chạm) không tính
   vào giới hạn 4. Giới hạn **≤ 4 vùng chạm mỗi màn** áp dụng cho **mọi** màn của bé (sảnh, bản đồ bài,
   album, game); nút nhà, nút Back điều hướng và nút phụ huynh không tính. Cảnh trong game được tối đa
-  4 vật chạm cùng lúc (không phân trang). **Ngoại lệ nút phụ**: nút nhà (48dp), nút Back điều hướng (48dp, về màn trước, giữ ~1s) và nút phụ huynh (40dp) được phép nhỏ hơn 96dp (hiển thị nhỏ, hitSlop 12dp, góc màn, cách nút chính ≥ 24dp; các nút phụ với nhau không yêu cầu khoảng cách tối thiểu, vẫn giữ-để-kích-hoạt chống chạm nhầm) để màn tập trung vào nội dung chính của bé. Quy tắc "phân trang khi có
+  4 vật chạm cùng lúc (không phân trang). **Ngoại lệ nút phụ**: nút nhà (48dp), nút Back điều hướng (48dp, về màn trước, chạm đơn) và nút phụ huynh (40dp) được phép nhỏ hơn 96dp (hiển thị nhỏ, hitSlop 12dp, góc màn, cách nút chính ≥ 24dp; các nút phụ với nhau không yêu cầu khoảng cách tối thiểu, Home/Back chạm đơn từ 2026-11-28; chỉ nút phụ huynh còn giữ 3s) để màn tập trung vào nội dung chính của bé. Quy tắc "phân trang khi có
   hơn 3 mục" (3 mục + 1 nút trang tiếp) chỉ áp dụng cho **sảnh, danh sách bài (bản đồ chủ đề), album và
   các danh sách tương tự**; trong game không phân trang mà chia thành nhiều cảnh/lượt (FR-002).
 - **FR-011**: *(Thay đổi 2026-11-26)* MUST NOT có hướng dẫn mẫu (tutorial), bàn tay ảo hay lời giới thiệu khi vào game. Vào màn chơi,
@@ -318,9 +318,9 @@ huynh hiển thị số bài và thời gian chơi.
 
 **An toàn & kiểm soát**
 - **FR-017**: App MUST chạy hoàn toàn offline; mọi tài nguyên đóng gói sẵn; không thu thập/gửi dữ liệu.
-- **FR-018**: Nút Back hệ thống (phần cứng) MUST không thoát bài/app khỏi vùng của bé. Nút Back điều hướng trong app (nút phụ, giữ ~1s) chỉ quay về màn hình trước theo luồng (Game→Topic, Topic/Album→Lobby, Celebration→Topic), Lobby không có.
+- **FR-018**: Nút Back hệ thống (phần cứng) MUST không thoát bài/app khỏi vùng của bé. Nút Back điều hướng trong app (nút phụ, chạm đơn) chỉ quay về màn hình trước theo luồng (Game→Topic, Topic/Album→Lobby, Celebration→Topic), Lobby không có.
 - **FR-019**: Vùng phụ huynh MUST chỉ vào được qua Parent Gate (giữ 3 giây + câu đố tính toán).
-- **FR-020**: Nút "về sảnh" MUST cần giữ 2 giây mới có tác dụng; nút Back điều hướng MUST cần giữ ~1 giây (không kích hoạt bằng chạm đơn).
+- **FR-020**: Nút "về sảnh" và nút Back điều hướng kích hoạt bằng chạm đơn (sửa 2026-11-28; trước đây giữ 2s/1s), có debounce chống chạm đúp; nút phụ huynh vẫn giữ 3s.
 - **FR-021**: App MUST chạy toàn màn hình, ẩn thanh hệ thống (ẩn lại sau mỗi lần cửa sổ đổi cỡ), khoá hướng ngang ở nơi hệ điều hành cho phép, bố cục tôn trọng vùng an toàn (notch/tai thỏ).
 - **FR-035** *(2026-11-26, hiến pháp 2.2.0 "Nhiều kích thước màn hình")*: Mọi màn và mọi game MUST chơi được trên cửa sổ từ 640×360dp trở lên, mọi tỉ lệ (kể cả dọc, gần vuông, tablet) và khi đổi cỡ giữa lượt: (a) không vật/nút nào ra ngoài màn hay chồng lên nút góc (riêng video bài học ở đúng cỡ tham chiếu: nút mờ nằm đè góc khung để video lớn nhất); (b) vùng chạm chính ≥ 72dp vật lý; (c) trên màn lớn vật to lên cùng một hệ số theo cạnh hạn chế hơn (so với 800×360dp, tối đa 2×); cửa sổ dọc/gần vuông bị giới hạn bởi bề ngang nên nội dung canh giữa trong một dải, nền phủ phần còn lại; (d) nền phủ kín, nút góc bám mép thật; (e) chạm/kéo/vuốt đúng chỗ ngón tay ở mọi hệ số phóng; (f) đổi cỡ giữa lượt giữ nguyên lượt đang chơi. Ở 800×360dp bố cục MUST như bố cục tham chiếu.
 - **FR-022**: Hẹn giờ phiên MUST mặc định 30 phút, phụ huynh chỉnh được 10–60 phút; báo trước 2 phút;

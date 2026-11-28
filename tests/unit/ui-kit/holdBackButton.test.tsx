@@ -5,17 +5,16 @@ jest.mock('../../../src/core/audio', () => ({ AudioManager: { play: jest.fn(() =
 
 import { backTarget } from '../../../src/app-shell/navigation';
 import { content } from '../../../src/core/content';
-import { BACK_HOLD_SECONDS, NavCorner } from '../../../src/core/ui-kit';
+import { NavCorner } from '../../../src/core/ui-kit';
 import { Lobby } from '../../../src/features/child-zone/lobby/Lobby';
 import { StickerAlbum } from '../../../src/features/child-zone/sticker-album/StickerAlbum';
 import { TopicMap } from '../../../src/features/child-zone/topic/TopicMap';
 import { Celebration } from '../../../src/features/child-zone/celebration/Celebration';
 
-const touch = { nativeEvent: { pageX: 10, pageY: 10, touches: [] } };
-const hold = async (id: string, seconds: number) => {
-  await fireEvent(screen.getByTestId(id), 'touchStart', touch);
-  await act(async () => { jest.advanceTimersByTime(seconds * 1000 + 10); });
-  await fireEvent(screen.getByTestId(id), 'touchEnd', touch);
+// Nút Home/Back là chạm đơn (quyết định 2026-11-28); mỗi lần chạm cách nhau quá NAV_DEBOUNCE_MS.
+const tap = async (id: string) => {
+  await fireEvent.press(screen.getByTestId(id));
+  await act(async () => { jest.advanceTimersByTime(500); });
 };
 const topicOf = (id: string) => content.lesson(id).topicId;
 
@@ -23,13 +22,11 @@ describe('Back điều hướng (FR-018, FR-020)', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
-  it('chạm nhanh / giữ < 1 s → KHÔNG điều hướng; giữ ≥ ~1 s → điều hướng', async () => {
+  it('một lần chạm → điều hướng ngay; chạm đúp liên tiếp chỉ tính một', async () => {
     const onBack = jest.fn();
     await render(<NavCorner onBack={onBack} onHome={jest.fn()} />);
-    await hold('back-button', 0.05);
-    await hold('back-button', BACK_HOLD_SECONDS * 0.6);
-    expect(onBack).not.toHaveBeenCalled();
-    await hold('back-button', BACK_HOLD_SECONDS);
+    await fireEvent.press(screen.getByTestId('back-button'));
+    await fireEvent.press(screen.getByTestId('back-button'));
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
@@ -46,27 +43,25 @@ describe('Back điều hướng (FR-018, FR-020)', () => {
     expect(screen.queryByTestId('back-button')).toBeNull();
   });
 
-  it('Topic và Album: giữ Back → về màn trước; nút nhà vẫn cần giữ 2 s', async () => {
+  it('Topic và Album: chạm Back → về màn trước; chạm Home → về sảnh', async () => {
     const onBack = jest.fn();
     const onHome = jest.fn();
     const topic = await render(<TopicMap topicId="animals" onPlay={jest.fn()} onHome={onHome} onBack={onBack} />);
-    await hold('back-button', BACK_HOLD_SECONDS);
+    await tap('back-button');
     expect(onBack).toHaveBeenCalledTimes(1);
-    await hold('home-button', 1);
-    expect(onHome).not.toHaveBeenCalled();
-    await hold('home-button', 2);
+    await tap('home-button');
     expect(onHome).toHaveBeenCalledTimes(1);
     await topic.unmount();
     const onAlbumBack = jest.fn();
     await render(<StickerAlbum onHome={jest.fn()} onBack={onAlbumBack} />);
-    await hold('back-button', BACK_HOLD_SECONDS);
+    await tap('back-button');
     expect(onAlbumBack).toHaveBeenCalledTimes(1);
   });
 
-  it('Celebration: giữ Back → onDone (về Topic)', async () => {
+  it('Celebration: chạm Back → onDone (về Topic)', async () => {
     const onDone = jest.fn();
     await render(<Celebration lessonId="animals-pets" onDone={onDone} onHome={jest.fn()} />);
-    await hold('back-button', BACK_HOLD_SECONDS);
+    await tap('back-button');
     expect(onDone).toHaveBeenCalled();
   });
 });

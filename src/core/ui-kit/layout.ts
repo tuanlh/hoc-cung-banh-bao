@@ -12,7 +12,7 @@ export const SAFE_MIN = { horizontal: 24, vertical: 16 } as const;
 export const HUD_TOP = 12;
 /**
  * Khoảng cách giữa khung nút nhà và nút quay lại (dp). Hiến pháp v1.9.0: KHÔNG còn khoảng cách tối thiểu giữa các
- * nút điều hướng phụ với nhau (hitSlop được phép chồng; nhà giữ 2s, back giữ 1s nên không nhầm). Quyết định người dùng 2026-11-24.
+ * nút điều hướng phụ với nhau (hitSlop được phép chồng). Quyết định người dùng 2026-11-24.
  */
 export const NAV_BUTTON_GAP = 12;
 /**

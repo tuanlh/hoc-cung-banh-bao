@@ -65,7 +65,7 @@ Theo constitution v1.5.0 nguyên tắc I: **không chữ chỉ dẫn, không ch�
 9. **Màu & tương phản**: nền pastel ít chi tiết; vật chơi có viền/bóng tách nền; không đỏ chói nhấp nháy.
 10. **Ngoại lệ nút phụ (nút nhà + nút Back điều hướng + nút phụ huynh)**: là nút dành cho người lớn, chủ ý NHỎ để màn tập trung vào nội dung chính của bé.
     - Không tính vào giới hạn ≤ 4 vùng chạm và được phép nhỏ hơn 96dp (không áp dụng 96/120dp).
-    - Kích thước hiển thị: nút nhà 48dp (icon 28dp, giữ 2s, góc trên trái, độ mờ 60%); nút Back 48dp (icon 28dp, giữ ~1s, cạnh nút nhà, KHÔNG có khoảng cách tối thiểu giữa các nút phụ (`NAV_BUTTON_GAP` = 12dp, hitSlop được phép chồng; nhà giữ 2s/back giữ 1s nên không nhầm), về màn trước: Game/Lesson→Topic, Topic/Album→Lobby, Celebration→Topic; Lobby không có); nút phụ huynh 40dp (icon 24dp, giữ 3s, góc trên phải, độ mờ 40%); `hitSlop` 12dp mỗi phía. Hằng số: `theme.aux`.
+    - Kích thước hiển thị: nút nhà 48dp (icon 28dp, chạm đơn, góc trên trái, độ mờ 60%); nút Back 48dp (icon 28dp, chạm đơn, cạnh nút nhà, KHÔNG có khoảng cách tối thiểu giữa các nút phụ (`NAV_BUTTON_GAP` = 12dp, hitSlop được phép chồng), về màn trước: Game/Lesson→Topic, Topic/Album→Lobby, Celebration→Topic; Lobby không có); nút phụ huynh 40dp (icon 24dp, giữ 3s, góc trên phải, độ mờ 40%); `hitSlop` 12dp mỗi phía. Hằng số: `theme.aux`.
     - Đặt ở góc, tách xa nút/vật chính của bé ≥ 24dp (kể cả vùng hitSlop).
     - Chống chạm nhầm: vẫn là `HoldButton` giữ-để-kích-hoạt (có vòng tiến trình); một lần chạm/lướt qua không kích hoạt.
 11. **Nút phụ huynh**: icon ổ khoá nhỏ 40dp (hitSlop 12dp), góc trên phải, độ mờ 40%, giữ 3s (chi tiết ngoại lệ ở quy tắc 10).
