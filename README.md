@@ -17,6 +17,10 @@
 
 App Android được làm cho một bé trong gia đình, nay chia sẻ công khai và phi thương mại. Viết bằng React Native (Expo SDK 58) và TypeScript. App chạy hoàn toàn offline.
 
+## Vì sao tên là "Học cùng Bánh Bao"?
+
+"Bánh Bao" là tên gọi của bé, người mà app này được làm cho. Tên app mang ý "cùng Bánh Bao học": bé vừa chơi vừa làm quen tiếng Anh.
+
 ## Tải về
 
 Tải file APK ở trang [Releases](https://github.com/tuanlh/hoc-cung-banh-bao/releases/latest) rồi cài lên máy Android 9 trở lên, chip ARM (cần cho phép cài ứng dụng từ nguồn ngoài). APK được GitHub Actions build tự động, kèm mã SHA-256 để đối chiếu.
