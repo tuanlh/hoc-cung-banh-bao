@@ -21,9 +21,9 @@ jest.mock('../../../src/core/qa', () => ({ qaEvent: jest.fn() }));
 jest.mock('../../../src/games/engine/registry', () => ({ getGame: () => ({ estimatedSeconds: 60 }) }));
 jest.mock('../../../src/features/lesson/TransitionScreen', () => {
   const R = require('react');
-  const { TouchableOpacity: T, Text: X, View: V } = require('react-native');
+  const { TouchableOpacity: T, Text: X } = require('react-native');
   return {
-    LessonStars: () => R.createElement(V),
+    LessonStars: ({ completed }: { completed: number }) => R.createElement(X, { testID: 'star-row' }, `sao${completed}`),
     TransitionScreen: ({ completed, onDone }: { completed: number; onDone(): void }) =>
       R.createElement(T, { testID: 'transition', onPress: onDone }, R.createElement(X, null, `t${completed}`)),
   };
@@ -77,13 +77,31 @@ describe('LessonPlayer', () => {
     expect(res?.topicCompleted).toBe(true); // bài duy nhất của chủ đề 3 sao → cúp
   });
 
-  it('thoát sau G1 rồi vào lại chạy tiếp từ G2 và giữ 1 sao (SC-014)', async () => {
+  it('mới xong 2/3 game rồi thoát: vào lại chơi từ G1, không mất sao (SC-014)', async () => {
     const first = await render(<LessonPlayer lessonId="L1" onDone={jest.fn()} onExit={jest.fn()} />);
+    await fireEvent.press(first.getByTestId('game'));
+    await fireEvent.press(first.getByTestId('transition'));
     await fireEvent.press(first.getByTestId('game'));
     await first.unmount();
     const again = await render(<LessonPlayer lessonId="L1" onDone={jest.fn()} onExit={jest.fn()} />);
+    expect(again.getByText('tap-to-hear')).toBeTruthy();
+    // Hàng sao trong game khớp game đang mở: G1 chưa có sao, dù sao cao nhất đã lưu là 2.
+    expect(again.getByText('sao0')).toBeTruthy();
+    expect(useProgress.getState().lessons.L1.bestStars).toBe(2);
+    expect(useProgress.getState().lessons.L1.gamesDone).toEqual([false, false, false]);
+    // Chơi lại: sau G1 sang G2 (không nhảy cóc), sao cao nhất vẫn là 2 cho tới khi xong đủ 3.
+    await fireEvent.press(again.getByTestId('game'));
+    await fireEvent.press(again.getByTestId('transition'));
     expect(again.getByText('find-it')).toBeTruthy();
-    expect(useProgress.getState().lessons.L1.bestStars).toBe(1);
+    expect(again.getByText('sao1')).toBeTruthy();
+    expect(useProgress.getState().lessons.L1.bestStars).toBe(2);
+    await fireEvent.press(again.getByTestId('game'));
+    await fireEvent.press(again.getByTestId('transition'));
+    expect(again.getByText('sao2')).toBeTruthy();
+    await fireEvent.press(again.getByTestId('game'));
+    await flush();
+    expect(useProgress.getState().lessons.L1).toMatchObject({ bestStars: 3, completedCount: 1 });
+    expect(takeLessonResult('L1')?.newSticker).toBe('st1');
   });
 
   it('bài đã 3 sao: vào lại gọi resetRun, chơi từ G1, bestStars không giảm', async () => {

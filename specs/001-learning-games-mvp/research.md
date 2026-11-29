@@ -442,7 +442,7 @@ vào `OVERRIDES`; KHÔNG nén PNG nguồn thẳng sang WebP; sau khi đổi ản
 - **Giảm thiểu**: `rounds` có khoảng giá trị trong `paramsSchema`; mỗi `GameDefinition.estimatedSeconds` nhắm ≈ ≤ 90 (hướng dẫn mềm, validator chỉ cảnh báo, không fail);
   lượt > 60 s tự làm mẫu (đã có); mục tiêu thực tế: G1 ~45 s, G2/G3 ~60 s → bài ~3,5–4,5 phút. Đo thủ công trung vị và giá trị tối đa ở M5 (chỉ ghi nhận, không ngưỡng chặn) và
   điều chỉnh `rounds` nếu thấy bé mệt (validate: `estimatedMinutes` không bao giờ fail; chỉ cảnh báo mềm, không chặn build, nếu > 10); `dailyMinutes` cộng theo từng game đã xong.
-- Bé mệt giữa bài → hết 30 phút giữa chừng: tiến độ theo game được lưu (SC-014); game dở làm lại từ đầu.
+- Bé mệt giữa bài → hết 30 phút giữa chừng: sao của game đã xong được lưu (SC-014); vào lại bài thì chơi từ game đầu.
 
 **Thời lượng bài SC-013 (bot bé chậm, think=3000ms, emulator)** — T131. Chỉ số THAY THẾ do bot đo từ log `QA_EVT`, KHÔNG phải thời gian bé thật
 (bé thật = hậu kiểm H3). Số đo gồm thoại intro và độ trễ Maestro mỗi lần chạm (~1–2 s) nên CAO hơn bé thật; ngưỡng 90 s/game chỉ là hướng dẫn mềm, KHÔNG chặn.
@@ -488,8 +488,8 @@ tạm — nhưng sai ma trận spec nên chỉ là biện pháp tình thế).
 
 ## R21. Tiến độ, bài review, bảng bài sinh từ content
 
-- **Progress v2** (data-model.md): `gamesDone[3]`, `bestStars`; lưu ngay sau mỗi game (trước khi chuyển Rest); vào lại từ game đầu
-  chưa xong; xong đủ 3 → lần sau chơi lại từ G1, giữ `bestStars`; chủ đề hoàn thành (mọi bài + review có `bestStars === 3`) → cúp sáng.
+- **Progress v2** (data-model.md): `gamesDone[3]`, `bestStars`; lưu ngay sau mỗi game (trước khi chuyển Rest); mỗi lần vào lại bài
+  đều chơi từ G1 (đổi 2026-11-28 theo yêu cầu người dùng, trước đó chạy tiếp từ game chưa xong), giữ `bestStars`; chủ đề hoàn thành (mọi bài + review có `bestStars === 3`) → cúp sáng.
 - **Rationale**: lưu theo game vì bài giờ dài ~4 phút và hết giờ phiên có thể xảy ra giữa bài; khoá theo `bestStars` (không giảm)
   để tránh bé "mất sao" khi chơi lại.
 - **Bảng bài sinh từ content**: `npm run content:matrix` (tools/build-content/lesson-matrix.ts) sinh khối bảng ở R18 và `--check`

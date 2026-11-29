@@ -60,9 +60,7 @@ interface ProgressStore extends Progress {
   ): { newSticker?: string; stars: Stars; lessonDone: boolean };
   /** Ghi nhận kết quả thực hành theo từng mục (`firstTry = true` khi đúng ngay lần đầu). */
   recordItemOutcome(itemId: string, firstTry: boolean, now?: string): void;
-  /** CHỈ ĐỌC: game đầu tiên chưa xong (cả 3 xong => 0). */
-  nextGameIndex(lessonId: string): 0 | 1 | 2;
-  /** Đặt lại lượt chơi (giữ bestStars); LessonPlayer gọi khi vào lại bài đã xong. */
+  /** Đặt lại lượt chơi (giữ bestStars); LessonPlayer gọi khi vào lại bài đã chơi (xong 1–3 game). */
   resetRun(lessonId: string): void;
   /** @deprecated API v1 — đánh dấu cả 3 game xong. Giữ tới khi LessonPlayer (T096) thay thế. */
   completeLesson(lessonId: string): { newSticker?: string };
@@ -131,10 +129,6 @@ export const useProgress = create<ProgressStore>((set, get) => ({
     persist(next); // đồng bộ, trước khi UI chuyển cảnh (SC-014)
     set(next);
     return { newSticker, stars: bestStars, lessonDone };
-  },
-  nextGameIndex(lessonId) {
-    const i = (get().lessons[lessonId] ?? blank(lessonId)).gamesDone.findIndex((d) => !d);
-    return (i < 0 ? 0 : i) as 0 | 1 | 2;
   },
   resetRun(lessonId) {
     const s = get();

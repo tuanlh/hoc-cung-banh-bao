@@ -142,11 +142,9 @@ Quy tắc:
 - `completeGame(lessonId, gameIndex)`: đặt `gamesDone[i] = true`, `bestStars = max(bestStars, số true)`,
   `updatedAt = now`, **ghi MMKV đồng bộ ngay** (trước khi LessonPlayer chuyển Rest khi hết giờ — SC-014).
   Nếu cả 3 true: `completedCount++`, `firstCompletedAt ??= now`, trao sticker (nếu chưa có).
-- Vào lại bài: LessonPlayer bắt đầu từ **game đầu tiên có `gamesDone[i] === false`**. Game đang dở (chưa gọi
-  `onComplete`) làm lại từ đầu, không lưu giữa chừng.
-- Bài đã xong cả 3 game khi vào lại: **chơi lại từ G1** — LessonPlayer gọi `resetRun(lessonId)` (hàm riêng) đặt
-  `gamesDone` về `[false,false,false]` (lượt mới), `bestStars` giữ nguyên (3). `nextGameIndex(lessonId)` là hàm
-  chỉ-đọc (không ghi). Các sao của lượt mới không làm `bestStars` giảm.
+- Vào lại bài (đã xong 1, 2 hay cả 3 game): **luôn chơi lại từ G1** — LessonPlayer gọi `resetRun(lessonId)` đặt
+  `gamesDone` về `[false,false,false]` (lượt mới), `bestStars` giữ nguyên. Các sao của lượt mới không làm
+  `bestStars` giảm. Game đang dở (chưa gọi `onComplete`) không lưu giữa chừng.
 - **Bài "đã hoàn thành"** (dùng cho `nextSuggested` và cúp): `bestStars === 3` (đã từng xong đủ 3 game, độc lập với
   lượt chơi lại). Hệ quả: bài cũ được migrate (1 sao) vẫn là "chưa hoàn thành" và được gợi ý chơi lại (D6).
 - **Chủ đề hoàn thành** = mọi `lessonId` trong `topic.lessons` (gồm review) đều "đã hoàn thành" →

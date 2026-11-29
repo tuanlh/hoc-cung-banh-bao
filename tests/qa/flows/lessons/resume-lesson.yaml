@@ -1,5 +1,5 @@
-# SC-014: chơi xong game 1, thoát giữa chừng (dừng app), vào lại -> tiến độ giữ (bài tiếp tục ở game 2),
-# thoát lần nữa khi đang ở game 2 (chưa xong) -> vào lại vẫn ở game 2, rồi chơi nốt tới celebration.
+# SC-014: chơi xong game 1, thoát giữa chừng (dừng app), vào lại -> bài chơi lại từ game 1,
+# thoát lần nữa khi đang ở game 1 (chưa xong) -> vào lại vẫn là game 1, rồi chơi trọn tới celebration.
 appId: com.banhbao.hoccung
 env:
   scenarioId: unknown
@@ -18,21 +18,21 @@ env:
 - runFlow:
     file: ../_lib/finish-lesson.yaml
     env: { stopAt: "${g2Id}" }
-# Thoát lần 1 (game 1 đã xong), vào lại.
+# Thoát lần 1 (game 1 đã xong), vào lại: chơi từ game 1.
 - runFlow:
     file: ../_lib/open-qa.yaml
     env: { screen: game, lesson: "${lesson}", seed: "${seed}", anim: "${anim}", tutorial: "${tutorial}", persist: "1" }
-- assertNotVisible:
-    id: "${g1Id}"
 - assertVisible:
+    id: "${g1Id}"
+- assertNotVisible:
     id: "${g2Id}"
-# Thoát lần 2 khi game 2 dở dang (chưa chạm), vào lại: vẫn game 2.
+# Thoát lần 2 khi game 1 dở dang (chưa chạm), vào lại: vẫn game 1.
 - runFlow:
     file: ../_lib/open-qa.yaml
     env: { screen: game, lesson: "${lesson}", seed: "${seed}", anim: "${anim}", tutorial: "${tutorial}", persist: "1" }
-- assertNotVisible:
-    id: "${g1Id}"
 - assertVisible:
+    id: "${g1Id}"
+- assertNotVisible:
     id: "${g2Id}"
 - runFlow:
     file: ../_lib/finish-lesson.yaml

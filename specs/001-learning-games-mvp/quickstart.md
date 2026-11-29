@@ -53,7 +53,7 @@
    bài chạy qua đủ 3 game đến màn ăn mừng; lần đầu mỗi loại có bàn tay mẫu; giữa hai game có màn chuyển ~2 giây (không về sảnh).
    trace-letter: tô sai 2 lần → chuyển sang chạm từng chấm vẫn xong.
 3b. **Bài 3 game & review (FR-030…034)** — chơi hết G1 rồi bấm Back/Home (hoặc dùng `sessionLimitMin=3` cho hết giờ giữa bài): vào
-   lại bài thấy giữ 1 sao và chạy tiếp từ G2; chơi xong cả bài rồi vào lại → chạy từ G1, sao không giảm. Chơi hết bài + ô review
+   lại bài thấy giữ 1 sao và chơi lại từ G1; chơi xong cả bài rồi vào lại → cũng chạy từ G1, sao không giảm. Chơi hết bài + ô review
    của một chủ đề → cúp trên thẻ chủ đề từ mờ thành sáng. Nâng cấp từ bản cũ có tiến độ: bài cũ giữ 1 sao (migration Progress v2).
 3c. **Chữ nội dung (SC-005)** — duyệt từng màn: không chữ hướng dẫn/tiếng Việt; chữ chỉ là chữ của mục đang học, ≥ 48sp (chữ/số
    đơn ≥ 160sp, kể cả trên màn 360dp cao), ≤ 4 nhãn/màn, nhãn nổi lên khi giọng đọc từ đó; `find-it` với từ vựng chỉ hiện

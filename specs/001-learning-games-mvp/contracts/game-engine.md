@@ -9,7 +9,7 @@ Mọi kiểu trò chơi là một module trong `src/games/<game-type>/` và tuâ
 
 ```text
 Topic ─▶ LessonPlayer(lessonId)
-            │ đọc Progress → nếu cả 3 game đã xong: `resetRun` (lượt mới); startIndex = `nextGameIndex` (game đầu tiên chưa xong)
+            │ đọc Progress → nếu đã xong ít nhất 1 game: `resetRun` (lượt mới); luôn bắt đầu từ i = 0
             │ (không phát lời giới thiệu)
             ├─▶ <GameHost key=i lesson step=games[i] onComplete={...} />   (i = 0,1,2)
             │       └─ HintController mới cho mỗi game (key=i) → timer gợi ý 5s/8s reset; tối đa 1 lời nhắc giọng mỗi game
@@ -184,8 +184,7 @@ useSession(): { state, remainingMs, unlock(), extend(min) }
 
 // src/core/progress  (schemaVersion 2 — data-model.md)
 progress.completeGame(lessonId, gameIndex: 0|1|2): { stars: number; lessonDone: boolean; newSticker?: StickerId }
-progress.nextGameIndex(lessonId): 0|1|2            // CHỈ ĐỌC: game đầu tiên có gamesDone[i] === false; cả 3 đã xong → 0 (không ghi)
-progress.resetRun(lessonId): void                   // lượt chơi lại: đặt gamesDone = [false,false,false], giữ bestStars; LessonPlayer gọi trước nextGameIndex khi cả 3 đã xong
+progress.resetRun(lessonId): void                   // lượt chơi lại: đặt gamesDone = [false,false,false], giữ bestStars; LessonPlayer gọi khi vào lại bài đã xong ít nhất 1 game
 progress.nextSuggestedLesson(): LessonId
 isTopicCompleted(topic, lessons): boolean           // mọi bài + review có bestStars === 3
 

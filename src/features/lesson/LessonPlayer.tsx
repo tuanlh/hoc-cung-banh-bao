@@ -24,7 +24,7 @@ type Phase = { kind: 'playing'; index: number } | { kind: 'transition'; index: n
 
 /**
  * Bài = 3 game nối tiếp G1 → G2 → G3 + 2 màn chuyển (FR-030). Mỗi game xong lưu ngay 1 sao (`completeGame`);
- * vào lại chạy tiếp từ game đầu chưa xong; bài đã đủ 3 sao thì `resetRun` rồi chơi lại từ G1 (không giảm bestStars).
+ * mỗi lần vào bài đều chơi từ G1 (kể cả khi lần trước mới xong 1–2 game): `resetRun` mở lượt mới, không giảm bestStars.
  * Bài chưa chuẩn hoá (1 game) chạy luồng cũ.
  */
 export function LessonPlayer(props: LessonPlayerProps) {
@@ -41,10 +41,10 @@ function ThreeGamePlayer({ lessonId, onDone, onExit, onBack, startRound }: Lesso
   const [phase, setPhase] = useState<Phase>(() => {
     const st = useProgress.getState();
     const rec = st.lessons[lessonId];
-    if (rec?.gamesDone.every(Boolean)) st.resetRun(lessonId);
+    if (rec?.gamesDone.some(Boolean)) st.resetRun(lessonId);
     // Chỉ QA: nhảy thẳng tới game có gameType yêu cầu (không đổi tiến độ).
     const qaIdx = QA && qaRuntime.game ? lesson.games.findIndex((g) => g.gameType === qaRuntime.game) : -1;
-    return { kind: 'playing', index: qaIdx >= 0 ? (qaIdx as 0 | 1 | 2) : useProgress.getState().nextGameIndex(lessonId) };
+    return { kind: 'playing', index: qaIdx >= 0 ? (qaIdx as 0 | 1 | 2) : 0 };
   });
 
   const handleGameDone = useCallback(
@@ -80,7 +80,6 @@ function ThreeGamePlayer({ lessonId, onDone, onExit, onBack, startRound }: Lesso
   }
 
   const index = phase.index as 0 | 1 | 2;
-  const done = useProgress.getState().lessons[lessonId]?.bestStars ?? 0;
   return (
     <View style={{ flex: 1 }}>
       <GameHost
@@ -93,7 +92,8 @@ function ThreeGamePlayer({ lessonId, onDone, onExit, onBack, startRound }: Lesso
         startRound={index === 0 ? startRound : undefined}
       />
       <View pointerEvents="none" style={{ position: 'absolute', top: 4, left: 0, right: 0, alignItems: 'center' }}>
-        <LessonStars completed={Math.max(done, index)} size={20} />
+        {/* Sao của LƯỢT đang chơi (khớp game đang mở); sao cao nhất đã đạt vẫn hiện ở bản đồ bài. */}
+        <LessonStars completed={index} size={20} />
       </View>
     </View>
   );

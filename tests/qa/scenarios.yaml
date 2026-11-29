@@ -1290,7 +1290,7 @@ scenarios:
     # Flow chơi trọn đo ở màn chúc mừng (không có snap-mid-*): R2/R3/R5 đo 0 là đúng; kiểm mục tiêu đã do stress bot + scenario game riêng.
     expect: { R2: none, R3: none, R5: none }
   - id: resume-lesson
-    title: 'SC-014: thoát giữa chừng (game 1 xong / game 2 dở) vào lại giữ tiến độ, chơi nốt'
+    title: 'SC-014: thoát giữa chừng (game 1 xong) vào lại chơi từ game 1, chơi trọn bài'
     flow: 'flows/lessons/resume-lesson.yaml'
     params: { screen: game, lesson: fruits-find, seed: 1, anim: off, time: 0.1, tutorial: skip }
     profile: native

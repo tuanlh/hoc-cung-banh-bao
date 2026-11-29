@@ -61,15 +61,6 @@ describe('completeGame (v2)', () => {
     st().completeGame('l1', 1);
     expect(stored().lessons.l1.gamesDone).toEqual([false, true, false]);
   });
-  it('nextGameIndex chỉ đọc; xong hết => 0', () => {
-    expect(st().nextGameIndex('l1')).toBe(0);
-    st().completeGame('l1', 0);
-    const before = JSON.stringify(stored());
-    expect(st().nextGameIndex('l1')).toBe(1);
-    expect(JSON.stringify(stored())).toBe(before);
-    st().completeGame('l1', 1); st().completeGame('l1', 2);
-    expect(st().nextGameIndex('l1')).toBe(0);
-  });
   it('resetRun giữ bestStars/completedCount; bestStars không giảm', () => {
     [0, 1, 2].forEach((i) => st().completeGame('l1', i as 0 | 1 | 2));
     st().resetRun('l1');

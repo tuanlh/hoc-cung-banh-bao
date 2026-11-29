@@ -192,7 +192,7 @@ description: "Task list — Học cùng Bánh Bao Phase 1"
 
 **Goal**: Mỗi bài = đúng 3 game cố định G1 → G2 → G3 (3 loại khác nhau) + 2 màn chuyển ~2 giây; 12 loại game; mỗi chủ đề đúng 1 bài review cuối; tiến độ lưu theo từng game (1 sao/game); chữ nội dung tiếng Anh hiện qua `ContentLabel` (FR-002, FR-005, FR-030–FR-034; SC-005, SC-011–SC-014; constitution v1.5.0).
 
-**Independent Test**: Chơi một bài bất kỳ trọn G1 → G2 → G3 → ăn mừng; thoát giữa chừng rồi vào lại chạy tiếp từ game đầu chưa xong, giữ đúng số sao; `content:validate` xác nhận 35 bài (29 thường + 6 review) đều có 3 game hợp lệ.
+**Independent Test**: Chơi một bài bất kỳ trọn G1 → G2 → G3 → ăn mừng; thoát giữa chừng rồi vào lại chơi từ G1, giữ đúng số sao; `content:validate` xác nhận 35 bài (29 thường + 6 review) đều có 3 game hợp lệ.
 
 **Nhãn [US]**: bài/game/chuyển màn/nội dung/audio = US3; tiến độ, sao, cúp, bản đồ bài = US6; chữ nội dung (`ContentLabel`) = US1 (FR-003).
 

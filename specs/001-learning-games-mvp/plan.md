@@ -161,7 +161,7 @@ Parent button (hold 3s) ─▶ ParentGate ─▶ ParentZone
 Session.locked / hết giờ giữa bài ─▶ (lưu game đã xong) ─▶ Rest (ghi đè mọi màn của bé)
 ```
 
-- **LessonPlayer** (`src/features/lesson/`): đọc `lesson.games[3]` + Progress → (nếu đã xong cả 3: `resetRun`) bắt đầu từ `nextGameIndex` (game đầu chưa xong); phát intro bài;
+- **LessonPlayer** (`src/features/lesson/`): đọc `lesson.games[3]` + Progress → (nếu đã xong ít nhất 1 game: `resetRun`) luôn bắt đầu từ G1; phát intro bài;
   chạy `GameHost` từng game (key theo index để reset HintController); chạy HandDemo + giọng tutorial lần đầu mỗi `gameType`;
   gọi `progress.completeGame` khi nhận `onComplete`; dựng `TransitionScreen` ~2 s và preload game kế; đưa sang Celebration sau G3
   hoặc sang Rest nếu phiên hết giờ.
@@ -180,7 +180,7 @@ Session.locked / hết giờ giữa bài ─▶ (lưu game đã xong) ─▶ Res
 | M2 Vòng lặp cốt lõi (US1+US2) | Lobby, Topic, GameHost, HintController, PointerArrow, tap-to-hear, Celebration; nội dung Fruits 1 + Animals Pets (phần tap-to-hear) | Bé chơi trọn bài "Fruits 1" tự lập |
 | M3 An toàn (US4+US5) | session-timer, Rest, Parent Gate, Parent Zone (settings, unlock, exit) | Maestro: session-lock, parent-gate pass |
 | M4 Đa dạng game (US3) | find-it, count, drag-match, pop-balloons, talk-scene, video; HandDemo tutorial | Mỗi game có 1 bài chạy end-to-end |
-| M4b Bài 3 game + review (FR-030…034) | `LessonPlayer` + Transition; schema `games[3]` + validate SC-011/012; Progress v2 (gamesDone/bestStars + migration); `ContentLabel` + LabelBudget + lint/test chữ; engine mới đợt 1: **memory-match, shadow-match, feed-mascot**; ô review + cúp chủ đề (Topic/Lobby) | 1 bài chạy trọn G1→G2→G3 → ăn mừng; thoát giữa chừng vào lại đúng game; `content:validate` kiểm cấu trúc |
+| M4b Bài 3 game + review (FR-030…034) | `LessonPlayer` + Transition; schema `games[3]` + validate SC-011/012; Progress v2 (gamesDone/bestStars + migration); `ContentLabel` + LabelBudget + lint/test chữ; engine mới đợt 1: **memory-match, shadow-match, feed-mascot**; ô review + cúp chủ đề (Topic/Lobby) | 1 bài chạy trọn G1→G2→G3 → ăn mừng; thoát giữa chừng vào lại chơi từ G1, giữ sao; `content:validate` kiểm cấu trúc |
 | M4c Engine đợt 2 | **jigsaw**, **trace-letter** (fallback chạm từng chấm sau 2 lần sai; dữ liệu nét `content/glyphs.json`) | Bé tô được chữ, ghép được hình; không bị kẹt |
 | M5 Nội dung đầy đủ | Toàn bộ 6 chủ đề, 29 bài thường + 6 review (ánh xạ id → 3 game: research.md R18), đo thời lượng ≈ ≤ 90 s/game (hướng dẫn mềm), ghi nhận thời lượng bài (không ngưỡng chặn); video khi có clip; duyệt asset với phụ huynh | `content:validate` pass (35 bài đều 3 game hợp lệ), asset đạt chuẩn chất lượng |
 | M6 Tiến độ & hoàn thiện (US6) | Sticker album, gợi ý bài tiếp (tính review), cúp chủ đề; polish, tối ưu hiệu năng; "Bánh Bao test" 2 tuần | Đạt SC-001…SC-014 |

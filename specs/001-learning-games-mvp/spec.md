@@ -177,7 +177,7 @@ huynh hiển thị số bài và thời gian chơi.
 1. **Given** bé hoàn thành bài "A-B-C" (đủ 3 game, `bestStars` = 3), **When** về bản đồ chủ đề Alphabet,
    **Then** bài "A-B-C" có 3 dấu sao và mũi tên chỉ sang bài "D-E-F".
 2. **Given** bé thoát giữa chừng một bài (Back/Home/hết giờ chơi) sau khi xong game thứ nhất,
-   **When** vào lại bài, **Then** bài giữ 1 sao và chạy tiếp từ game đầu tiên chưa xong.
+   **When** vào lại bài, **Then** bài giữ 1 sao và chơi lại từ game thứ nhất.
 3. **Given** bé đã xong mọi bài và bài review của một chủ đề, **When** về sảnh, **Then** thẻ chủ đề
    hiện huy hiệu/cúp sáng (khi chưa xong thì mờ).
 4. **Given** bé mở album, **When** chạm vào sticker, **Then** đọc tên tiếng Anh của sticker đó.
@@ -194,8 +194,8 @@ huynh hiển thị số bài và thời gian chơi.
   không đặt lại đồng hồ gợi ý (để gợi ý vẫn xuất hiện nếu bé chỉ chạm lung tung vào nền).
 - Âm lượng thiết bị bằng 0: hiển thị biểu tượng loa lớn nhấp nháy (chỉ biểu tượng, không có chữ chỉ
   dẫn hay chữ tiếng Việt) để phụ huynh biết.
-- Bé thoát giữa chừng một bài (Back/Home/hết giờ chơi): giữ sao của các game đã xong; game đang dở
-  làm lại từ đầu khi vào lại (xem FR-031).
+- Bé thoát giữa chừng một bài (Back/Home/hết giờ chơi): giữ sao của các game đã xong; khi vào lại,
+  bài chơi lại từ game thứ nhất (xem FR-031).
 - App bị chuyển nền / có cuộc gọi đến / màn hình tắt: tạm dừng audio và bộ đếm gợi ý; bộ hẹn giờ
   phiên chỉ tính thời gian app ở foreground.
 - Thiết bị đổi ngày giờ thủ công để lách thời gian nghỉ: dùng đồng hồ đơn điệu kết hợp, nếu bất
@@ -351,9 +351,9 @@ huynh hiển thị số bài và thời gian chơi.
   âm thanh chúc mừng không lời `sfx/round-win`, không giọng nói); sau game thứ 3 là màn ăn mừng cuối bài. Mỗi game của bài dùng một tập con (hoặc toàn bộ) mục học của bài,
   khai báo qua `itemIds` của từng bước (tập con MUST ⊂ `itemIds` của bài), để bé gặp lại từ vựng ở nhiều dạng.
 - **FR-031**: Tiến độ theo từng game: app MUST lưu việc hoàn thành theo từng game của bài. Thoát giữa
-  chừng (Back/Home/hết giờ chơi) MUST giữ các sao đã có; vào lại bài MUST chạy tiếp từ game đầu tiên
-  chưa xong. Bài đã xong cả 3 game khi vào lại MUST chơi lại từ G1; số sao giữ mức cao nhất đã đạt
-  (không bị giảm). Tiến độ cũ (bài đã được đánh dấu hoàn thành khi mỗi bài còn 1 game) MUST được giữ
+  chừng (Back/Home/hết giờ chơi) MUST giữ các sao đã có. Mỗi lần vào lại bài (dù lần trước mới xong
+  1–2 game hay đã xong cả 3) MUST chơi lại từ G1. Hàng sao trong lúc chơi MUST khớp game đang mở (G1: 0 sao,
+  G2: 1, G3: 2); số sao đã lưu (hiện ở bản đồ bài, dùng cho cúp) giữ mức cao nhất đã đạt (không bị giảm). Tiến độ cũ (bài đã được đánh dấu hoàn thành khi mỗi bài còn 1 game) MUST được giữ
   khi nâng cấp (migrate) và tính là 1 sao, nhưng **chưa tính là hoàn thành** (hoàn thành = `bestStars` = 3,
   FR-024) — bài đó vẫn được gợi ý chơi lại.
 - **FR-032**: Bài review: mỗi chủ đề MUST có đúng 1 bài review cuối chủ đề, id `<topic>-review`, loại
@@ -475,8 +475,8 @@ mục 4 và `tools/validate-content/antiRepeat.ts`.
 - **SC-013** (chỉ số tham khảo, KHÔNG pass/fail): đo thủ công thời lượng thực tế mỗi bài (3 game + màn chuyển)
   khi thử với bé, ghi trung vị và giá trị tối đa để điều chỉnh nội dung; mỗi game nên ≈ ≤ 90 giây (hướng
   dẫn mềm). Không có ngưỡng chặn; `estimatedMinutes` chỉ là thông tin (constitution 1.5.0).
-- **SC-014**: Thoát giữa chừng rồi vào lại: 100% trường hợp giữ đúng số sao đã có và chạy tiếp từ game
-  đầu tiên chưa xong.
+- **SC-014**: Thoát giữa chừng rồi vào lại: 100% trường hợp giữ đúng số sao đã có và chơi lại từ game
+  thứ nhất.
 
 ## Assumptions
 
