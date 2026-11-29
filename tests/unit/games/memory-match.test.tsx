@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { makeApi, mkLesson, mkItem, stepOf } from './helpers';
+import { DEBOUNCE_MS } from '../../../src/core/ui-kit/BigTouchable';
 
 jest.mock('../../../src/core/audio', () => ({ AudioManager: { play: jest.fn() } }));
 jest.mock('../../../src/core/content', () => ({ assets: { image: () => 1, audio: () => 1, video: () => 1 } }));
@@ -78,5 +79,65 @@ describe('memory-match', () => {
     await fireEvent.press(screen.getByTestId('card-0'));
     await fireEvent.press(screen.getByTestId('card-3'));
     await waitFor(() => expect(api.reportAnswer).toHaveBeenCalledWith(true, expect.anything()));
+  });
+
+  const said = (api: ReturnType<typeof makeApi>) => api.sayItem.mock.calls.map((c) => c[0].id);
+
+  it('chạm lại thẻ đang mở → đọc lại đúng từ đó, không lật thêm, không chấm', async () => {
+    const api = await mount(1);
+    await fireEvent.press(screen.getByTestId('card-0'));
+    await new Promise((r) => setTimeout(r, DEBOUNCE_MS + 20));
+    await fireEvent.press(screen.getByTestId('card-0'));
+    expect(said(api)).toEqual(['a', 'a']);
+    expect(api.reportAnswer).not.toHaveBeenCalled();
+    // thẻ thứ hai vẫn lật và ghép bình thường
+    await fireEvent.press(screen.getByTestId('card-3'));
+    await waitFor(() => expect(api.reportAnswer).toHaveBeenCalledWith(true, expect.anything()));
+  });
+
+  it('chạm lại thẻ đã ghép → vẫn đọc; chạm sau khi hết game thì im', async () => {
+    const api = await mount(1);
+    await fireEvent.press(screen.getByTestId('card-0'));
+    await fireEvent.press(screen.getByTestId('card-3'));
+    await waitFor(() => expect(said(api)).toHaveLength(3));
+    await new Promise((r) => setTimeout(r, DEBOUNCE_MS + 20));
+    await fireEvent.press(screen.getByTestId('card-0'));
+    expect(said(api)).toEqual(['a', 'a', 'a', 'a']);
+    await fireEvent.press(screen.getByTestId('card-1'));
+    await fireEvent.press(screen.getByTestId('card-2'));
+    await waitFor(() => expect(api.complete).toHaveBeenCalledTimes(1));
+    const n = said(api).length;
+    await new Promise((r) => setTimeout(r, DEBOUNCE_MS + 20));
+    await fireEvent.press(screen.getByTestId('card-1'));
+    expect(said(api)).toHaveLength(n);
+  });
+
+  it('đọc lại trong lúc vừa ghép xong cặp cuối → chờ đọc xong mới sang vòng, không cắt tiếng', async () => {
+    const pending: (() => void)[] = [];
+    // sayItem như bản thật: lần đọc mới ngắt lần đang đọc
+    const sayItem = jest.fn(() => {
+      pending.splice(0).forEach((done) => done());
+      return new Promise<void>((r) => pending.push(r));
+    });
+    const api = await mount(1, makeApi({ sayItem }));
+    const press = (i: number) => fireEvent.press(screen.getByTestId(`card-${i}`));
+    const finish = async () => {
+      pending.splice(0).forEach((done) => done());
+      await new Promise((r) => setTimeout(r, 0));
+    };
+    await press(0);
+    await press(3);
+    await waitFor(() => expect(sayItem).toHaveBeenCalledTimes(3));
+    await finish();
+    await press(1);
+    await press(2);
+    await waitFor(() => expect(sayItem).toHaveBeenCalledTimes(6));
+    await new Promise((r) => setTimeout(r, DEBOUNCE_MS + 20));
+    await press(1);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(sayItem).toHaveBeenCalledTimes(7);
+    expect(api.complete).not.toHaveBeenCalled();
+    await finish();
+    await waitFor(() => expect(api.complete).toHaveBeenCalledTimes(1));
   });
 });

@@ -73,6 +73,8 @@ export function MemoryMatch({ lesson, step, params, api, startRound }: GameProps
   const [open, setOpen] = useState<number[]>([]); // thẻ đang mở chưa ghép (≤ 2)
   const [matched, setMatched] = useState<string[]>([]); // id mục đã ghép
   const lock = useRef(false);
+  const finished = useRef(false);
+  const lastSay = useRef<Promise<void>>(Promise.resolve());
   const alive = useRef(true);
   const speakingId = useSpeakingItem();
   const metrics = useScreenMetrics();
@@ -107,12 +109,29 @@ export function MemoryMatch({ lesson, step, params, api, startRound }: GameProps
     // eslint-disable-next-line
   }, [round, open, matched]);
 
+  const say = (item: LearningItem) => (lastSay.current = api.sayItem(item));
+  /** Chờ tới khi lần đọc mới nhất xong (bé chạm đọc lại sẽ ngắt lần trước). */
+  const saidAll = async () => {
+    let p: Promise<void>;
+    do {
+      p = lastSay.current;
+      await p;
+    } while (p !== lastSay.current);
+  };
+
   const onFlip = async (card: Card) => {
-    if (lock.current || isOpen(card)) return;
+    if (finished.current) return;
+    // Thẻ đang mở (kể cả đã ghép): chạm lại chỉ đọc lại từ, không lật thêm, không chấm.
+    if (isOpen(card)) {
+      api.reportInteraction();
+      void say(card.item);
+      return;
+    }
+    if (lock.current) return;
     api.reportInteraction();
     const nowOpen = [...open, card.index];
     setOpen(nowOpen);
-    void api.sayItem(card.item);
+    void say(card.item);
     if (nowOpen.length < 2) return;
     lock.current = true;
     const [first, second] = nowOpen.map((i) => cards[i]);
@@ -122,13 +141,16 @@ export function MemoryMatch({ lesson, step, params, api, startRound }: GameProps
       const nextMatched = [...matched, card.item.id];
       setMatched(nextMatched);
       setOpen([]);
-      await api.sayItem(card.item);
+      void say(card.item);
+      await saidAll();
       if (!alive.current) return;
       lock.current = false;
       if (nextMatched.length >= 2) {
         api.turnFinished();
-        if (round + 1 >= maxRounds || api.shouldWrapUp) api.complete();
-        else setRound(round + 1);
+        if (round + 1 >= maxRounds || api.shouldWrapUp) {
+          finished.current = true;
+          api.complete();
+        } else setRound(round + 1);
       }
       return;
     }

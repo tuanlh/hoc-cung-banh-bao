@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Image, StyleSheet, View } from 'react-native';
+import { Animated, Image, Pressable, StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 import type { LearningItem } from '../../core/content/schema';
 import { QA, QaTarget } from '../../core/qa';
@@ -120,8 +120,11 @@ export function Peekaboo({ lesson, params, api, startRound }: GameProps<Peekaboo
       {stage.ready &&
         current.map((item, i) =>
           open.has(item.id) && !isGlyph(item) ? (
-            <View key={`label-${item.id}`} pointerEvents="none" style={[styles.label, { left: spots[i].x - size / 2 - 10, top: spots[i].y + size / 2 + 4, width: size + 20 }]}>
-              <ContentLabel item={item} fitWidth={size + 20} highlight={speakingId === item.id} style={styles.word} />
+            <View key={`label-${item.id}`} pointerEvents="box-none" style={[styles.label, { left: spots[i].x - size / 2 - 10, top: spots[i].y + size / 2 + 4, width: size + 20 }]}>
+              {/* Chạm vào chữ cũng đọc lại từ: đây là phần nối dài vùng chạm của chính vật ở trên (cùng một việc), không phải lựa chọn mới. */}
+              <Pressable testID={`peek-label-${item.id}`} onPress={() => tap(item, i)} style={{ width: size, alignItems: 'center' }}>
+                <ContentLabel item={item} fitWidth={size + 20} highlight={speakingId === item.id} style={styles.word} />
+              </Pressable>
             </View>
           ) : null,
         )}
