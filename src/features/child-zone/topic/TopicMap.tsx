@@ -96,24 +96,29 @@ function SuggestedGlowRing({ size }: { size: number }) {
   );
 }
 
-/** Mặt ô review: cúp/rương ở trên + lưới 2×2 tối đa 4 ảnh mục review. */
+/** Mặt ô review: cúp/rương ở trên + ảnh bìa riêng (nếu bài có `cover`), không thì lưới 2×2 tối đa 4 ảnh mục review. */
 function ReviewFace({ lesson, size }: { lesson: MapLesson; size: number }) {
   const chest = assets.image('ui/review-chest') ?? assets.image('ui/trophy');
   const thumbs = lesson.items.slice(0, 4).map((it) => assets.image(it.image ?? it.scene));
   const cell = Math.round(size * 0.28);
+  const cover = lesson.cover ? assets.image(lesson.cover) : undefined;
   return (
     <View style={{ alignItems: 'center', justifyContent: 'center' }} testID="review-face">
       <View pointerEvents="none" style={{ position: 'absolute', top: -2, right: -8 }}>
         <SparkleIcon size={16} color="#FFFDF5" />
       </View>
       {chest !== undefined && <Image source={chest} style={{ width: size * 0.42, height: size * 0.42 }} resizeMode="contain" />}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: cell * 2 + 4, justifyContent: 'center' }}>
-        {thumbs.map((src, i) => (
-          <View key={i} style={{ width: cell, height: cell, margin: 1 }}>
-            {src !== undefined && <Image source={src} style={{ width: cell, height: cell }} resizeMode="contain" />}
-          </View>
-        ))}
-      </View>
+      {cover !== undefined ? (
+        <Image testID="review-cover" source={cover} style={{ width: size * 0.5, height: size * 0.5 }} resizeMode="contain" />
+      ) : (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: cell * 2 + 4, justifyContent: 'center' }}>
+          {thumbs.map((src, i) => (
+            <View key={i} style={{ width: cell, height: cell, margin: 1 }}>
+              {src !== undefined && <Image source={src} style={{ width: cell, height: cell }} resizeMode="contain" />}
+            </View>
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -140,7 +145,7 @@ export function TopicMap({
   const reviewSize = Math.max(d, Math.min(Math.round(d * REVIEW_SCALE), metrics.contentHeight - 64));
   // Ô review xếp chung liền mạch sau các bài thường (không đệm, không trang riêng).
   const hasCall = !!onCall && hasCallTile(topicId);
-  // Thẻ gọi cô là phần tử cuối (ngay sau review), luôn có khi chủ đề có cuộc gọi; chưa đủ điều kiện thì hiện mờ + khoá.
+  // Thẻ gọi cô là phần tử cuối (ngay sau review), luôn có khi chủ đề có cuộc gọi; không đủ giờ chơi thì hiện mờ + khoá.
   const items = useMemo<MapEntry[]>(() => {
     const base: MapEntry[] = buildMapItems(topic.lessons.map((id) => content.lesson(id)));
     return hasCall ? [...base, { kind: 'call', id: `call-${topicId}` }] : base;
@@ -271,7 +276,8 @@ export function TopicMap({
             );
           }
           const thumb = lesson.thumbnail ? content.item(lesson.thumbnail) : lesson.items[0];
-          const img = thumb?.image ? assets.image(thumb.image) : undefined;
+          const cover = lesson.cover ? assets.image(lesson.cover) : undefined;
+          const img = cover ?? (thumb?.image ? assets.image(thumb.image) : undefined);
           return (
             <View style={styles.cell}>
               <InlineArrow visible={isSuggested} />
@@ -283,7 +289,7 @@ export function TopicMap({
                   onPress={() => play(lesson.id)}
                   style={[styles.island, { width: d, height: d, borderRadius: d / 2, backgroundColor: topic.color }]}
                 >
-                  {img !== undefined && <Image source={img} style={{ width: d * 0.7, height: d * 0.7 }} resizeMode="contain" />}
+                  {img !== undefined && <Image testID={`lesson-image-${lesson.id}`} source={img} style={{ width: d * 0.7, height: d * 0.7 }} resizeMode="contain" />}
                 </BigTouchable>
               </View>
               <LessonStarsRow stars={stars} scale={starScale} />

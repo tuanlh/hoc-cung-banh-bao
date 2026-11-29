@@ -110,11 +110,11 @@ Quy tắc:
 - Không có "đã mời trong phiên này" persist: việc "không lặp lại trong cùng phiên" giữ trong bộ nhớ (reset khi mở lại app/phiên mới).
 - Đổi `manifest.version` không xoá bản ghi (không bắt xem lại).
 - "Xoá tiến độ" của khu phụ huynh xoá `teacherCallState` (về `{ calls: {} }`), giữ `teacherCallPrefs`.
-- Ô "gọi cô" luôn nằm ở cuối danh sách bản đồ chủ đề (sau ô review) khi manifest và asset hợp lệ cho `topicId` ở chế độ build hiện tại (FR-008, FR-013). Ô mở khoá/cho chạm gọi khi tiến độ 001 cho thấy `<topic>-review` có `completedCount >= 1` (đã hoàn thành ≥ 1 lần) **và** đủ điều kiện giờ chơi (`eligibility`, gồm phiên `idle`); khi chưa đủ điều kiện, ô hiển thị mờ kèm biểu tượng khoá nhỏ và chạm chỉ rung nhẹ (không gọi). Không phụ thuộc `TeacherCallState` (kể cả khi chưa từng xem). *(Cập nhật 2026-11-25.)*
+- Ô "gọi cô" luôn nằm ở cuối danh sách bản đồ chủ đề (sau ô review) khi manifest và asset hợp lệ cho `topicId` ở chế độ build hiện tại (FR-008, FR-013). Ô mở khoá/cho chạm gọi khi đủ điều kiện giờ chơi (`eligibility`, gồm phiên `idle`), không phụ thuộc tiến độ bài học; khi không đủ giờ chơi, ô hiển thị mờ kèm biểu tượng khoá nhỏ và chạm chỉ rung nhẹ (không gọi). Không phụ thuộc `TeacherCallState` (kể cả khi chưa từng xem). *(Cập nhật 2026-11-29.)*
 
 ### Trạng thái cuộc gọi (in-memory, `useCallMachine`; cập nhật 2026-11-20 theo QĐ-9)
 ```
-idle ──(review xong ∧ eligibility)──▶ incoming (NGANG) ──(chạm nút xanh)──▶ rotatingIn ──(đã xoay dọc | quá 1,5 s | lỗi → vẫn phát, bố cục theo hình dạng cửa sổ)──▶ playing
+idle ──(mời sau review | chạm ô gọi cô; ∧ eligibility)──▶ incoming (NGANG) ──(chạm nút xanh)──▶ rotatingIn ──(đã xoay dọc | quá 1,5 s | lỗi → vẫn phát, bố cục theo hình dạng cửa sổ)──▶ playing
 playing ──(qua goodbyeAtMs / Session.ending)──▶ wrapUp ──(video hết)──▶ endScreen(2 s) ──▶ rotatingOut ──▶ ended(completed)
   incoming ──(10 s không chạm)──▶ ended(skipped)                         // chưa xoay
   playing|wrapUp ──(chạm nút KẾT THÚC)──▶ endScreen(1 s) ──▶ rotatingOut ──▶ ended(aborted)

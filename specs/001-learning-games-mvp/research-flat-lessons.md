@@ -11,7 +11,7 @@
   | Giọng đọc tên + giới thiệu chủ đề | `TopicMap` (mount) | định hướng cho bé khi vào chủ đề |
   | Cúp chủ đề | `Lobby.Trophy`, `isTopicCompleted` | phần thưởng hoàn thành chủ đề (FR-034) |
   | Chấm tiến độ trên thẻ | `TopicProgressDots` | tiến độ theo chủ đề |
-  | Ô gọi cô | `CallTile` (cuối TopicMap, mở khi review xong) | phần thưởng video |
+  | Ô gọi cô | `CallTile` (cuối TopicMap, mở sẵn, khoá khi hết giờ (từ 2026-11-29)) | phần thưởng video |
   | Nhớ trang + tự lật trang | `pageMemory`, `useAutoAdvance` | quay lại đúng trang, lật khi trang xong |
   | Back/Home | `backTarget` (Game→Topic→Lobby) | luồng điều hướng 3 tầng |
   | Gợi ý bài kế | `nextSuggested(orderedLessonIds)` | đã là danh sách phẳng, theo thứ tự chủ đề |

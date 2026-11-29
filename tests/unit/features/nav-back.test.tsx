@@ -5,7 +5,7 @@ import { render, screen, fireEvent, act } from '@testing-library/react-native';
 jest.mock('../../../src/core/audio', () => ({ AudioManager: { play: jest.fn(() => Promise.resolve()), stopAll: jest.fn(), stopVoice: jest.fn() } }));
 
 import { backTarget } from '../../../src/app-shell/navigation';
-import { content } from '../../../src/core/content';
+import { assets, content } from '../../../src/core/content';
 import { BigTouchable, NavCorner, StarIcon } from '../../../src/core/ui-kit';
 import { Celebration } from '../../../src/features/child-zone/celebration/Celebration';
 import { Lobby } from '../../../src/features/child-zone/lobby/Lobby';
@@ -116,9 +116,18 @@ describe('Thumbnail bài học', () => {
       // Ô review (T124) tự ghép lưới ảnh, không dùng thumbnail đơn.
       const imgs = t.lessons.filter((id) => content.lesson(id).kind !== 'review').map((id) => {
         const l = content.lesson(id);
-        return (l.thumbnail ? content.item(l.thumbnail) : l.items[0]).image;
+        return l.cover ?? (l.thumbnail ? content.item(l.thumbnail) : l.items[0]).image;
       });
       expect(new Set(imgs).size).toBe(imgs.length);
     }
+  });
+
+  it('alphabet: cả 10 ô (gồm review) có ảnh bìa riêng, có trong gói, không dùng lại ảnh của mục nào', () => {
+    const topic = content.topics().find((t) => t.id === 'alphabet')!;
+    const covers = topic.lessons.map((id) => content.lesson(id).cover);
+    expect(covers.every((c) => !!c && assets.image(c) !== undefined)).toBe(true);
+    expect(new Set(covers).size).toBe(10);
+    const itemImages = new Set(content.topics().flatMap((t) => t.lessons).flatMap((id) => content.lesson(id).items.map((i) => i.image)));
+    expect(covers.filter((c) => itemImages.has(c))).toEqual([]);
   });
 });

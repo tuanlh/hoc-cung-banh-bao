@@ -1,5 +1,9 @@
 # Nhật ký thay đổi khung QA (`tests/qa/`, `tools/qa/`)
 
+## 2026-11-29 - Ô gọi cô mở sẵn; bìa riêng cho chủ đề alphabet
+
+- Ô "gọi cô" không còn cần xong bài review (chỉ khoá khi không đủ giờ chơi). Chủ đề alphabet dùng ảnh bìa `alphabet/cover-*` cho 9 ô bài và ô review: baseline ảnh bản đồ chủ đề dự kiến lệch.
+
 ## 2026-11-24 - Hiến pháp 1.9.0: bỏ khe tối thiểu giữa các nút nav phụ
 
 - NAV_BUTTON_GAP 48 -> 12, NAV_RESERVE 180 -> 144; `tools/qa/checks/touch.mjs` không kiểm khe nút phụ<->nút phụ (R3 chỉ xét `target-*`, không đổi). Baseline ảnh jigsaw/topic map/drag-match/pop-balloons và các màn có NavCorner dự kiến lệch.

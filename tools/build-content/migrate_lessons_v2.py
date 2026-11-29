@@ -45,6 +45,8 @@ def lesson(topic_dir, lid, order, item_ids, games, minutes=None, thumbnail="keep
     thumb = o.get("thumbnail") if thumbnail == "keep" else thumbnail
     if thumb and thumb in item_ids:
         out["thumbnail"] = thumb
+    if o.get("cover"):
+        out["cover"] = o["cover"]
     out["games"] = games
     out["script"] = {"intro": o["script"]["intro"], "outro": o["script"]["outro"]}
     out["reward"] = o["reward"]

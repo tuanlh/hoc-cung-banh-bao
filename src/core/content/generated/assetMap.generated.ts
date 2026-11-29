@@ -1,6 +1,16 @@
 // AUTO-GENERATED bởi `npm run content:build` — không sửa tay.
 /* eslint-disable */
 export const images: Record<string, number> = {
+  "alphabet/cover-1": require("../../../../assets/images/alphabet/cover-1.webp"),
+  "alphabet/cover-2": require("../../../../assets/images/alphabet/cover-2.webp"),
+  "alphabet/cover-3": require("../../../../assets/images/alphabet/cover-3.webp"),
+  "alphabet/cover-4": require("../../../../assets/images/alphabet/cover-4.webp"),
+  "alphabet/cover-5": require("../../../../assets/images/alphabet/cover-5.webp"),
+  "alphabet/cover-6": require("../../../../assets/images/alphabet/cover-6.webp"),
+  "alphabet/cover-7": require("../../../../assets/images/alphabet/cover-7.webp"),
+  "alphabet/cover-8": require("../../../../assets/images/alphabet/cover-8.webp"),
+  "alphabet/cover-9": require("../../../../assets/images/alphabet/cover-9.webp"),
+  "alphabet/cover-review": require("../../../../assets/images/alphabet/cover-review.webp"),
   "alphabet/ice-cream": require("../../../../assets/images/alphabet/ice-cream.webp"),
   "alphabet/juice": require("../../../../assets/images/alphabet/juice.webp"),
   "alphabet/kite": require("../../../../assets/images/alphabet/kite.webp"),

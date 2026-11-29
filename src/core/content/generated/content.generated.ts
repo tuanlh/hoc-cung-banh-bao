@@ -781,6 +781,7 @@ export const content: GeneratedContent = {
         "letter-b",
         "letter-c"
       ],
+      "cover": "alphabet/cover-1",
       "games": [
         {
           "gameType": "video",
@@ -825,6 +826,7 @@ export const content: GeneratedContent = {
         "letter-e",
         "letter-f"
       ],
+      "cover": "alphabet/cover-2",
       "games": [
         {
           "gameType": "tap-to-hear",
@@ -863,6 +865,7 @@ export const content: GeneratedContent = {
         "letter-h",
         "letter-i"
       ],
+      "cover": "alphabet/cover-3",
       "games": [
         {
           "gameType": "peekaboo",
@@ -899,6 +902,7 @@ export const content: GeneratedContent = {
         "letter-k",
         "letter-l"
       ],
+      "cover": "alphabet/cover-4",
       "games": [
         {
           "gameType": "tap-to-hear",
@@ -937,6 +941,7 @@ export const content: GeneratedContent = {
         "letter-n",
         "letter-o"
       ],
+      "cover": "alphabet/cover-5",
       "games": [
         {
           "gameType": "peekaboo",
@@ -974,6 +979,7 @@ export const content: GeneratedContent = {
         "letter-q",
         "letter-r"
       ],
+      "cover": "alphabet/cover-6",
       "games": [
         {
           "gameType": "tap-to-hear",
@@ -1015,6 +1021,7 @@ export const content: GeneratedContent = {
         "letter-t",
         "letter-u"
       ],
+      "cover": "alphabet/cover-7",
       "games": [
         {
           "gameType": "peekaboo",
@@ -1051,6 +1058,7 @@ export const content: GeneratedContent = {
         "letter-w",
         "letter-x"
       ],
+      "cover": "alphabet/cover-8",
       "games": [
         {
           "gameType": "tap-to-hear",
@@ -1089,6 +1097,7 @@ export const content: GeneratedContent = {
         "letter-z",
         "letter-x"
       ],
+      "cover": "alphabet/cover-9",
       "games": [
         {
           "gameType": "peekaboo",
@@ -1128,6 +1137,7 @@ export const content: GeneratedContent = {
         "letter-s",
         "letter-z"
       ],
+      "cover": "alphabet/cover-review",
       "games": [
         {
           "gameType": "find-it",

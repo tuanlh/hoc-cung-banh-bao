@@ -169,6 +169,7 @@ export async function validate(opts: ValidateOptions = {}): Promise<ValidateResu
   for (const s of c.stickers) need('image', s.image, `sticker ${s.id}`);
   for (const l of c.lessonsV2) {
     need('image', l.scene, `lesson ${l.id}`); need('audio', l.music, `lesson ${l.id}`);
+    need('image', l.cover, `lesson ${l.id} cover`);
     l.games.forEach((g, i) => {
       if (g.gameType === 'sort-baskets')
         for (const b of (g.params as { baskets?: { icon?: string }[] }).baskets ?? []) need('image', b.icon, `lesson ${l.id} G${i + 1} giỏ`);

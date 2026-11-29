@@ -3,6 +3,7 @@
   "topicId": "alphabet",
   "order": 10,
   "kind": "review",
+  "cover": "alphabet/cover-review",
   "itemIds": [
     "letter-a",
     "letter-d",

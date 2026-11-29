@@ -82,21 +82,22 @@ quay về bản đồ chủ đề; không cần quyền nào; ngoài thanh trên
 ### User Story 3 - Xem lại cuộc gọi từ bản đồ chủ đề (Priority: P2)
 
 Bé (hoặc phụ huynh) có thể xem lại cuộc gọi bất cứ lúc nào: ở bản đồ chủ đề, sau ô review có thêm một ô "gọi cô" (hình điện
-thoại + ảnh cô, không chữ) luôn nằm ở cuối danh sách khi chủ đề có cuộc gọi hợp lệ; trước khi hoàn thành review (hoặc khi
-không đủ giờ chơi), ô này hiện mờ kèm biểu tượng khoá nhỏ để bé thấy phần thưởng phía trước, chạm chỉ rung nhẹ và không gọi.
-Khi đã mở khoá, chạm → cùng luồng "cuộc gọi đến" → video. Xem lại nhiều lần giúp tăng tương tác (Blue's Clues).
+thoại + ảnh cô, không chữ) luôn nằm ở cuối danh sách khi chủ đề có cuộc gọi hợp lệ. Ô mở sẵn: bé chọn được ngay, không cần
+học xong bài nào hay bài review. Chỉ khi không đủ giờ chơi, ô mới hiện mờ kèm biểu tượng khoá nhỏ, chạm chỉ rung nhẹ và
+không gọi. Chạm ô đang mở → cùng luồng "cuộc gọi đến" → video. Xem lại nhiều lần giúp tăng tương tác (Blue's Clues).
+*(Cập nhật 2026-11-29 theo yêu cầu người dùng.)*
 
 **Why this priority**: Tăng giá trị lặp lại với chi phí thấp (dùng lại US1/US2); không thiết yếu cho lần xem đầu.
 
-**Independent Test**: Chơi xong một chủ đề (hoặc nạp tiến độ mẫu), vào bản đồ chủ đề, chạm ô "gọi cô", xem trọn cuộc gọi,
-rồi lặp lại lần nữa; khi chưa hoàn thành review, xác nhận ô "gọi cô" hiện mờ + khoá ở cuối danh sách và chạm chỉ rung nhẹ.
+**Independent Test**: Với tiến độ trống, vào bản đồ chủ đề, chạm ô "gọi cô", xem trọn cuộc gọi, rồi lặp lại lần nữa;
+khi không đủ giờ chơi, xác nhận ô "gọi cô" hiện mờ + khoá ở cuối danh sách và chạm chỉ rung nhẹ.
 
 **Acceptance Scenarios**:
 
-1. **Given** bé đã hoàn thành `<topic>-review` ít nhất một lần và còn đủ giờ chơi (`FR-014`, gồm phiên `idle`), **When** vào bản đồ chủ đề, **Then** ô "gọi cô" hiện ở cuối
+1. **Given** còn đủ giờ chơi (`FR-014`, gồm phiên `idle`), kể cả khi bé chưa học bài nào, **When** vào bản đồ chủ đề, **Then** ô "gọi cô" hiện ở cuối
    danh sách phân trang, liền sau ô review, cùng cỡ ô thường, chỉ hình (không chữ), sáng rõ (không khoá).
-2. **Given** bé chưa hoàn thành review của chủ đề (hoặc không đủ giờ chơi theo `FR-014`), **When** vào bản đồ chủ đề, **Then** ô "gọi cô" vẫn hiện ở cuối
-   danh sách phân trang, liền sau ô review, ở trạng thái mờ kèm biểu tượng khoá nhỏ (không chữ); chạm vào chỉ rung nhẹ (không phát cuộc gọi, không phạt). *(Cập nhật 2026-11-25 theo quyết định người dùng.)*
+2. **Given** không đủ giờ chơi theo `FR-014`, **When** vào bản đồ chủ đề, **Then** ô "gọi cô" vẫn hiện ở cuối
+   danh sách phân trang, ở trạng thái mờ kèm biểu tượng khoá nhỏ (không chữ); chạm vào chỉ rung nhẹ (không phát cuộc gọi, không phạt). *(Cập nhật 2026-11-29.)*
 3. **Given** ô "gọi cô" đang mở khoá và bé chạm vào, **When** chạm, **Then** vào luồng cuộc gọi đến như US1 (kể cả bỏ qua sau 10 s, thoát bằng nút kết thúc đỏ).
 4. **Given** một cuộc gọi đã được mời nhưng bé bỏ qua (hết 10 s hoặc phiên chơi sắp hết giờ), **When** về bản đồ chủ đề,
    **Then** ô "gọi cô" vẫn có để xem sau.
@@ -235,7 +236,7 @@ trước, chấm điểm tự nhiên và duyệt/không duyệt; đối chiếu 
 - **FR-007**: Video MUST phát bằng trình phát có `nativeControls={false}`; bé không tua/dừng được. Thoát giữa cuộc gọi chỉ qua
   nút KẾT THÚC đỏ (FR-006) → màn "cuộc gọi đã kết thúc" ~1 s → xoay ngang → bản đồ chủ đề; Back phần cứng MUST
   tiếp tục bị chặn. Lần xem lại sau khi thoát giữa chừng bắt đầu từ đầu (không lưu vị trí xem).
-- **FR-008**: Bản đồ chủ đề MUST luôn có ô "gọi cô" (chỉ hình, không chữ) xếp chung danh sách phân trang liền sau ô review khi chủ đề có cuộc gọi hợp lệ (`FR-013`). Khi `<topic>-review` đã hoàn thành ≥ 1 lần và đủ điều kiện giờ chơi (`FR-014`, gồm phiên `idle`), ô mở khoá sáng rõ và chạm → luồng cuộc gọi đến (xem lại không giới hạn số lần, chịu giờ chơi); khi chưa hoàn thành `<topic>-review` hoặc không đủ giờ chơi, ô MUST hiển thị mờ kèm biểu tượng khoá nhỏ và chạm chỉ rung nhẹ (không phát cuộc gọi). *(Cập nhật 2026-11-25 theo quyết định người dùng.)*
+- **FR-008**: Bản đồ chủ đề MUST luôn có ô "gọi cô" (chỉ hình, không chữ) xếp chung danh sách phân trang liền sau ô review khi chủ đề có cuộc gọi hợp lệ (`FR-013`). Ô MUST mở khoá và chạm được mà không cần hoàn thành bài nào (kể cả `<topic>-review`), chỉ cần đủ điều kiện giờ chơi (`FR-014`, gồm phiên `idle`); chạm → luồng cuộc gọi đến (xem lại không giới hạn số lần, chịu giờ chơi). Khi không đủ giờ chơi, ô MUST hiển thị mờ kèm biểu tượng khoá nhỏ và chạm chỉ rung nhẹ (không phát cuộc gọi). Thời gian xem video MUST tính vào giờ chơi kể cả khi bé chưa vào game nào: phiên `idle` chuyển `active` khi video bắt đầu phát (lời mời bị bỏ qua không tính). *(Cập nhật 2026-11-29 theo yêu cầu người dùng.)*
 
 **Camera & quyền**
 - **FR-009**: Camera trước PiP MẶC ĐỊNH BẬT (QĐ-5, 2026-11-20) nhưng CHỈ có hiệu lực khi phụ huynh đã đồng ý (màn đồng ý) VÀ đã cấp quyền

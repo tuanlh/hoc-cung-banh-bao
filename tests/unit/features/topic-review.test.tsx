@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 jest.mock('../../../src/core/audio', () => ({ AudioManager: { play: jest.fn(() => Promise.resolve()), stopVoice: jest.fn(), stopAll: jest.fn() } }));
 
-import { content } from '../../../src/core/content';
+import { assets, content } from '../../../src/core/content';
 import { useProgress } from '../../../src/core/progress';
 import { pageCount, pageItems } from '../../../src/core/ui-kit';
 import { rememberTopicPage, resetTopicPage } from '../../../src/features/child-zone/topic/pageMemory';
@@ -56,7 +56,7 @@ describe('bản đồ bài: ô review xếp chung như thẻ khác (quyết đ�
   });
 
   it.each(['hello', 'animals', 'fruits-food', 'things-toys', 'numbers', 'alphabet'])(
-    '%s: thẻ gọi cô luôn có ở trang cuối (mờ + khoá khi chưa đủ điều kiện), chạm không gọi',
+    '%s: thẻ gọi cô ở trang cuối mở sẵn dù chưa học bài nào, chạm là gọi',
     async (topicId) => {
       useProgress.getState().reset();
       resetTopicPage();
@@ -66,12 +66,27 @@ describe('bản đồ bài: ô review xếp chung như thẻ khác (quyết đ�
       await render(<TopicMap topicId={topicId} onPlay={jest.fn()} onCall={onCall} onHome={jest.fn()} suggestedLesson={`${topicId}-review`} />);
       expect(screen.getByTestId('call-card')).toBeTruthy();
       expect(screen.getByTestId('call-tile')).toBeTruthy();
-      expect(screen.getByTestId('call-tile-lock')).toBeTruthy();
+      expect(screen.queryByTestId('call-tile-lock')).toBeNull();
       expect(screen.queryByTestId('call-slot')).toBeNull();
       await fireEvent.press(screen.getByTestId('call-tile'));
-      expect(onCall).not.toHaveBeenCalled();
+      expect(onCall).toHaveBeenCalledWith(topicId);
     },
   );
+
+  it('alphabet: ô bài và ô review hiện ảnh bìa riêng; chủ đề khác giữ lưới ảnh ở ô review', async () => {
+    useProgress.getState().reset();
+    resetTopicPage();
+    const first = await render(<TopicMap topicId="alphabet" onPlay={jest.fn()} onHome={jest.fn()} suggestedLesson="alphabet-1" />);
+    expect(screen.getByTestId('lesson-image-alphabet-1').props.source).toBe(assets.image('alphabet/cover-1'));
+    await first.unmount();
+    resetTopicPage();
+    const second = await render(<TopicMap topicId="alphabet" onPlay={jest.fn()} onHome={jest.fn()} suggestedLesson="alphabet-review" />);
+    expect(screen.getByTestId('review-cover').props.source).toBe(assets.image('alphabet/cover-review'));
+    await second.unmount();
+    resetTopicPage();
+    await render(<TopicMap topicId="fruits-food" onPlay={jest.fn()} onHome={jest.fn()} suggestedLesson="fruits-food-review" />);
+    expect(screen.queryByTestId('review-cover')).toBeNull();
+  });
 
   it('mở thẳng trang chứa review: ô review có mặt', async () => {
     useProgress.getState().reset();

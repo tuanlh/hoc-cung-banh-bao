@@ -68,6 +68,7 @@ export interface ResolvedLesson extends Omit<LessonData, 'items' | 'format' | 'g
   /** Chỉ có ở bài V2. */
   order?: number;
   kind?: 'lesson' | 'review';
+  cover?: string;
   topic: ResolvedTopic;
 }
 

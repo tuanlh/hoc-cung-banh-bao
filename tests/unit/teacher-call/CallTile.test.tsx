@@ -11,21 +11,21 @@ const CALL = { durationMs: 180_000, goodbyeAtMs: 170_000, poster: 1, source: 2 }
 beforeEach(() => mockGetCall.mockReset());
 
 describe('callTileEnabled', () => {
-  it('cần review xong >= 1 lần', () => {
+  it('đủ giờ là dùng được, không cần học xong bài nào (kể cả phiên idle)', () => {
     mockGetCall.mockReturnValue(CALL);
-    expect(callTileEnabled('hello', 0, 'active', 1_000_000)).toBe(false);
-    expect(callTileEnabled('hello', 1, 'active', 1_000_000)).toBe(true);
+    expect(callTileEnabled('hello', 'active', 1_000_000)).toBe(true);
+    expect(callTileEnabled('hello', 'idle', 1_000_000)).toBe(true);
   });
   it('không có cuộc gọi hợp lệ → không dùng được', () => {
     mockGetCall.mockReturnValue(null);
-    expect(callTileEnabled('hello', 3, 'active', 1_000_000)).toBe(false);
+    expect(callTileEnabled('hello', 'active', 1_000_000)).toBe(false);
     expect(hasCallTile('hello')).toBe(false);
   });
   it('không đủ giờ (biên duration + 60 s) hoặc phiên khoá → không dùng được', () => {
     mockGetCall.mockReturnValue(CALL);
-    expect(callTileEnabled('hello', 1, 'active', 240_000)).toBe(true);
-    expect(callTileEnabled('hello', 1, 'active', 239_999)).toBe(false);
-    expect(callTileEnabled('hello', 1, 'locked', 1_000_000)).toBe(false);
+    expect(callTileEnabled('hello', 'active', 240_000)).toBe(true);
+    expect(callTileEnabled('hello', 'active', 239_999)).toBe(false);
+    expect(callTileEnabled('hello', 'locked', 1_000_000)).toBe(false);
   });
 });
 

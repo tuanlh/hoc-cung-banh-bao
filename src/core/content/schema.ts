@@ -333,6 +333,8 @@ const LessonObjectV2 = z.object({
   /** 2–6 mục (ngoại lệ numbers tới 10). */
   itemIds: z.array(kebab).min(2).max(10),
   thumbnail: kebab.optional(),
+  /** Ảnh bìa riêng cho ô bài trên bản đồ chủ đề (ưu tiên hơn ảnh của mục). */
+  cover: ImageRefSchema.optional(),
   scene: ImageRefSchema.optional(),
   music: AudioRefSchema.optional(),
   /** Đúng 3 game, thứ tự G1→G2→G3. */

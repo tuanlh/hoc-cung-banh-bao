@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, StyleSheet, Vibration, View } from 'react-native';
-import { useProgress } from '../../../core/progress';
 import { useSession, type SessionStateName } from '../../../core/session-timer';
 import { eligibility } from '../../../core/teacher-call/eligibility';
 import { getCall } from '../../../core/teacher-call/manifest';
@@ -11,17 +10,15 @@ export function hasCallTile(topicId: string): boolean {
   return !!getCall(topicId);
 }
 
-/** Thẻ gọi "dùng được" khi: review của chủ đề đã hoàn thành >= 1 lần ∧ có cuộc gọi hợp lệ ∧ còn đủ giờ. Hàm thuần. */
-export function callTileEnabled(topicId: string, reviewCompletedCount: number, sessionState: SessionStateName, remainingMs: number): boolean {
-  if (reviewCompletedCount < 1) return false;
+/** Thẻ gọi "dùng được" khi: có cuộc gọi hợp lệ ∧ còn đủ giờ (không cần học xong bài nào). Hàm thuần. */
+export function callTileEnabled(topicId: string, sessionState: SessionStateName, remainingMs: number): boolean {
   const call = getCall(topicId);
   return !!call && eligibility(sessionState, remainingMs, call.durationMs, true);
 }
 
 export function useCallTileEnabled(topicId: string): boolean {
-  const count = useProgress((s) => s.lessons[`${topicId}-review`]?.completedCount ?? 0);
   const session = useSession();
-  return callTileEnabled(topicId, count, session.state, session.remainingMs);
+  return callTileEnabled(topicId, session.state, session.remainingMs);
 }
 
 /** Ống nghe vẽ bằng View (không chữ). */

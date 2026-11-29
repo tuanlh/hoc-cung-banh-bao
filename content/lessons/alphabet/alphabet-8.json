@@ -3,6 +3,7 @@
   "topicId": "alphabet",
   "order": 8,
   "kind": "lesson",
+  "cover": "alphabet/cover-8",
   "itemIds": [
     "letter-v",
     "letter-w",

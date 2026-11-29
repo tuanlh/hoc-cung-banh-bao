@@ -43,7 +43,7 @@ export function buildProgressFixture(kind: QaProgress, lessons: LessonRef[], now
   const full = new Set<string>();
   if (kind === 'all-done') topics.forEach((t) => full.add(t));
   if (kind === 'mid') topics.slice(0, 1).forEach((t) => full.add(t));
-  // review-done: chỉ chủ đề `topicId` (mặc định chủ đề đầu) xong hết, gồm bài review -> ô gọi cô đủ điều kiện hiện.
+  // review-done: chỉ chủ đề `topicId` (mặc định chủ đề đầu) xong hết, gồm bài review (ô gọi cô không còn phụ thuộc review).
   if (kind === 'review-done') full.add(topicId && topics.includes(topicId) ? topicId : topics[0]);
   if (kind === 'trophy-3') topics.slice(0, TROPHY_TOPICS).forEach((t) => full.add(t));
 

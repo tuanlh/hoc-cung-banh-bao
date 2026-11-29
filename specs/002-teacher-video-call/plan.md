@@ -195,7 +195,7 @@ CallEndedScreen (2 s | 1 s) ─▶ useCallOrientation.restoreLandscape(): mờ �
 Topic (hoặc Rest nếu Session đã khoá)      [mọi nhánh kết thúc/lỗi/nền > 30 s đều đi qua restoreLandscape]
 
 Parent Gate ─▶ ParentZone ─▶ [Cuộc gọi cô giáo]: công tắc camera ─▶ ConsentScreen ─▶ xin CAMERA (OS) ; AiNotice
-Topic map ─▶ CallTile ("gọi cô", sau review) ─▶ IncomingCall
+Topic map ─▶ CallTile ("gọi cô", cuối bản đồ, mở sẵn) ─▶ IncomingCall
 ```
 
 **State machine cuộc gọi** (`useCallMachine`; chi tiết data-model.md): `idle → incoming → rotatingIn → playing → wrapUp → endScreen → rotatingOut → ended(outcome)`; `outcome ∈ { completed, skipped, aborted, failed }`.

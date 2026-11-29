@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, StyleSheet, View } from 'react-native';
-import { useSessionState } from '../../core/session-timer';
+import { getSessionTimer, useSessionState } from '../../core/session-timer';
 import { useStageNativeMode } from '../../core/ui-kit/viewport';
 import { needsCameraDecision, useTeacherCallPrefs } from '../../core/teacher-call/prefs';
 import type { ResolvedTeacherCall } from '../../core/teacher-call/manifest';
@@ -47,6 +47,11 @@ export function TeacherCallFlow({ call, onDone, ParentGate, ConsentScreen }: Tea
   }, []);
 
   const { phase } = m.state;
+  // Xem video cũng là giờ chơi: ô gọi cô mở sẵn nên bé có thể gọi khi chưa vào game nào (phiên còn idle, không đếm giờ).
+  // Bắt đầu đếm khi video chạy; lời mời bị bỏ qua thì không tính. start() không làm gì nếu phiên đã chạy.
+  useEffect(() => {
+    if (phase === 'playing') getSessionTimer().start();
+  }, [phase]);
   // Video cô giáo và khung camera vẽ đúng điểm ảnh thật của máy: tắt sân khấu ảo trong lúc gọi (đổi khi màn đang
   // mờ đen; cây view giữ nguyên nên trình phát không bị dựng lại).
   useStageNativeMode(phase === 'playing' || phase === 'wrapUp' || phase === 'endScreen');

@@ -81,6 +81,7 @@ export function build(): { assets: number } {
     if (l.scene) images.add(l.scene);
     if (l.music) audio.add(l.music);
   }
+  for (const l of c.lessonsV2) if (l.cover) images.add(l.cover);
   for (const l of c.lessons) if (l.gameType === 'video') video.add((l.params as { src: string }).src);
   for (const l of c.lessonsV2) for (const g of l.games) if (g.gameType === 'video') video.add((g.params as { src: string }).src);
   for (const ref of paramImageRefs(c.lessonsV2)) images.add(ref);
