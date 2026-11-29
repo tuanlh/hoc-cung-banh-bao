@@ -200,7 +200,7 @@ export function GameHost({ lesson, step: stepProp, onComplete, onExit, onBack, s
   }, []);
 
   const say = useCallback(
-    (ref: string, opts?: { channel?: 'voice' | 'sfx'; interrupt?: boolean; track?: boolean }) => AudioManager.play(ref, opts),
+    (ref: string, opts?: { channel?: 'voice' | 'sfx'; interrupt?: boolean; track?: boolean; fresh?: boolean }) => AudioManager.play(ref, opts),
     [],
   );
 
@@ -424,7 +424,9 @@ export function GameHost({ lesson, step: stepProp, onComplete, onExit, onBack, s
         const token = nextSpeakingToken();
         setSpeaking(item.id, token);
         try {
-          await withTimeout(say(item.audioEn, { track: true }), SAY_MAX_MS);
+          // NGHI VẤN (chưa chứng minh): trên Samsung A22, lần phát đầu của player dựng sẵn đôi khi báo "đang phát" mà không ra tiếng
+          // (2026-11-28: log không thấy AudioTrack của lần phát đó). Trong câu hướng dẫn không cần độ trễ thấp nên tạo player mới như hai clip tiếng Việt.
+          await withTimeout(say(item.audioEn, { track: true, fresh: true }), SAY_MAX_MS);
         } finally {
           clearSpeaking(token);
         }

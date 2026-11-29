@@ -215,6 +215,13 @@ describe('GameHost + sayPromptWithItem', () => {
     expect(getSpeakingItem()).toBeUndefined();
   });
 
+  it('từ EN trong câu hướng dẫn dùng trình phát mới (không dùng player dựng sẵn bị câm trên máy thật)', async () => {
+    const h = await setup();
+    (AudioManager.play as jest.Mock).mockClear();
+    await h.api.sayPromptWithItem('vi/prompt-x', apple);
+    expect(AudioManager.play).toHaveBeenCalledWith('en/apple', { track: true, fresh: true });
+  });
+
   it('gọi lại giữa chừng huỷ chuỗi cũ', async () => {
     const h = await setup();
     let releaseA!: () => void;

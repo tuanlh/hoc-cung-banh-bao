@@ -16,7 +16,7 @@ export interface Player {
   duration?(): number | undefined;
   release(): void;
 }
-export type PlayerFactory = ((source: number) => Player) & {
+export type PlayerFactory = ((source: number, opts?: { fresh?: boolean }) => Player) & {
   /** Dựng sẵn player cho các nguồn (giảm độ trễ chạm→âm). */
   warm?(sources: number[]): void;
   /** Giải phóng player dựng sẵn, trừ các nguồn trong `keep`. */
@@ -28,6 +28,8 @@ export interface PlayOptions {
   interrupt?: boolean;
   /** QA: phát voice_start/voice_end (+ highlight_on/off đi kèm) cho clip giọng này. */
   track?: boolean;
+  /** Chỉ kênh giọng: luôn tạo player mới, không lấy player dựng sẵn. */
+  fresh?: boolean;
   /** Chỉ kênh sfx: âm lượng 0..1 (mặc định 1). */
   volume?: number;
 }
@@ -35,6 +37,7 @@ export interface PlayOptions {
 interface QueuedVoice {
   ref: string;
   track?: boolean;
+  fresh?: boolean;
   resolve: () => void;
 }
 
@@ -126,7 +129,7 @@ export class AudioManagerImpl {
     perfMark('audio-play', `${channel}:${ref}`);
     if (channel === 'music') return this.playMusic(ref);
     if (channel === 'sfx') return this.playSfx(ref, opts.volume);
-    return this.playVoice(ref, !!opts.interrupt, !!opts.track);
+    return this.playVoice(ref, !!opts.interrupt, !!opts.track, !!opts.fresh);
   }
 
   private src(ref: string): number | undefined {
@@ -135,10 +138,10 @@ export class AudioManagerImpl {
     return s;
   }
 
-  private playVoice(ref: string, interrupt: boolean, track = false): Promise<void> {
+  private playVoice(ref: string, interrupt: boolean, track = false, fresh = false): Promise<void> {
     return new Promise((resolve) => {
       if (interrupt) this.stopVoice();
-      this.voiceQueue.push({ ref, resolve, track });
+      this.voiceQueue.push({ ref, resolve, track, fresh });
       if (!this.currentVoice) this.nextVoice();
     });
   }
@@ -157,7 +160,7 @@ export class AudioManagerImpl {
     }
     let player: Player;
     try {
-      player = this.factory(source);
+      player = this.factory(source, item.fresh ? { fresh: true } : undefined);
     } catch {
       // file hỏng/không giải mã được: bỏ qua clip, không crash (T076)
       this.onMissing(item.ref);

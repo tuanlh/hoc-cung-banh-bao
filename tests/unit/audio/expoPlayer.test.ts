@@ -132,6 +132,32 @@ test('player {error} không làm treo play(); clip kế tiếp vẫn chạy', as
   expect(m.isVoicePlaying).toBe(true);
 });
 
+test('fresh: không dùng player dựng sẵn đang chờ, tạo mới và release sau khi phát; pool giữ nguyên', () => {
+  warm([51]);
+  const pl = expoPlayerFactory(51, { fresh: true });
+  expect(created).toHaveLength(2);
+  pl.onEnd(() => {});
+  pl.play();
+  expect(created[1].play).toHaveBeenCalled();
+  expect(created[0].play).not.toHaveBeenCalled();
+  pl.release();
+  expect(created[1].release).toHaveBeenCalled();
+  expect(created[0].release).not.toHaveBeenCalled();
+  expoPlayerFactory(51); // lần chạm thường vẫn dùng player trong pool
+  expect(created).toHaveLength(2);
+});
+
+test('AudioManager: tuỳ chọn fresh đi tới trình phát kể cả khi clip phải chờ trong hàng đợi', () => {
+  warm(['en/pig'.length + 1000]);
+  const m = new AudioManagerImpl(expoPlayerFactory, (r) => r.length + 1000);
+  m.play('vi/prompt-xx');
+  m.play('en/pig', { fresh: true });
+  created[1].emit({ didJustFinish: true });
+  expect(created).toHaveLength(3);
+  expect(created[2].play).toHaveBeenCalled();
+  expect(created[0].play).not.toHaveBeenCalled();
+});
+
 describe('watchdog', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());

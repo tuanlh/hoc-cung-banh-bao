@@ -102,13 +102,13 @@ function wrap(p: AudioPlayer, entry?: PoolEntry): Player {
 }
 
 export const expoPlayerFactory: PlayerFactory = Object.assign(
-  (source: number): Player => {
-    const entry = pool.get(source);
+  (source: number, opts?: { fresh?: boolean }): Player => {
+    const entry = opts?.fresh ? undefined : pool.get(source);
     if (entry && !entry.busy && !entry.dead) {
       entry.busy = true;
       return wrap(entry.p, entry);
     }
-    return wrap(createAudioPlayer(source)); // chưa preload / đang bận (phát chồng): tạo mới, release sau khi dùng
+    return wrap(createAudioPlayer(source)); // yêu cầu player mới / chưa preload / đang bận (phát chồng): tạo mới, release sau khi dùng
   },
   {
     warm(sources: number[]) {
