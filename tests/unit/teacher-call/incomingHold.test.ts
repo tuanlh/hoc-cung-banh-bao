@@ -8,7 +8,7 @@ const orientation = { enterPortrait: async () => undefined, restoreLandscape: as
 describe('useCallMachine holdIncoming (đang xin camera)', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
-  const opts = (holdIncoming: boolean) => ({ call: CALL, orientation, sessionEnding: false, holdIncoming, onDone: jest.fn() });
+  const opts = (holdIncoming: boolean) => ({ call: CALL, orientation, holdIncoming, onDone: jest.fn() });
 
   it('giữ → quá 10 s vẫn ở incoming; thả → timeout tính lại', async () => {
     const h = await renderHook((p: boolean) => useCallMachine(opts(p)), { initialProps: true });

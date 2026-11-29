@@ -21,9 +21,6 @@ export const flush = () => act(async () => { await Promise.resolve(); await Prom
 
 export async function mount(orientation = mkOrientation(), call = CALL) {
   const done: CallOutcome[] = [];
-  const hook = await renderHook(
-    ({ ending }: { ending: boolean }) => useCallMachine({ call, orientation, sessionEnding: ending, onDone: (o) => done.push(o) }),
-    { initialProps: { ending: false } },
-  );
+  const hook = await renderHook(() => useCallMachine({ call, orientation, onDone: (o) => done.push(o) }));
   return { ...hook, done, orientation };
 }

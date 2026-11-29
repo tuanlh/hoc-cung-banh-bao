@@ -51,7 +51,7 @@ Hai nửa chỉ gặp nhau ở **hợp đồng manifest** ([contracts/teacher-ca
 | II | Học qua chơi, không có thất bại | Không thua/điểm trừ/đồng hồ đếm ngược (đồng hồ cuộc gọi chỉ tăng dần, trang trí); không có "sai"; bỏ qua cuộc gọi không phạt (FR-002/FR-005). Cuộc gọi không phải game (không còn tương tác chạm): hệ thống gợi ý 5s/8s/20s và "lượt ≤ 1 phút" không áp dụng, bất biến "3 game/bài" giữ nguyên (FR-001) — cần ghi rõ ngoại lệ ở 1.8.0 | ✅ đã áp dụng 1.8.0 (làm rõ ngoại lệ) |
 | III | Giọng nói là giao diện | Lời mời/chuyển cảnh VI do giọng cô Việt duy nhất (QĐ-8); giọng cô tiếng Anh là file dựng sẵn lúc build (giọng nữ người lớn cố định, QĐ-4) — vi phạm "một giọng nữ duy nhất"/`AnaNeural` nên cần ngoại lệ; mọi audio đóng gói, không TTS runtime; kênh giọng độc quyền (FR-015); không còn "ting"/đọc từ trong cuộc gọi; tiếng "tút" kết thúc (tuỳ chọn) chỉ phát sau khi giọng cô dứt | ✅ đã áp dụng 1.8.0 (ngoại lệ giọng cô giáo EN) |
 | IV | Offline & riêng tư | Không `INTERNET`, không tải video; thêm DUY NHẤT quyền `CAMERA` cho xem trước tại chỗ; cấm `RECORD_AUDIO`, cấm chụp/ghi/lưu/gửi (FR-010); không SDK telemetry; kiểm tự động trong `qa:leak` + lint | ✅ đã áp dụng 1.8.0 (cho phép quyền CAMERA + nguyên tắc Riêng tư cảm biến: camera "bật mặc định khi đã được phụ huynh cấp quyền lần đầu", QĐ-5) |
-| V | Chống thoát & thời gian | Đồng ý + cấp quyền camera lần đầu chỉ trong khu phụ huynh sau Parent Gate (bé không bao giờ thấy hộp thoại quyền); có công tắc tắt trong khu phụ huynh; nhãn "video do AI tạo" sau gate (FR-009/FR-017); hết giờ → tua `goodbye` (≤ 15 s) rồi Rest (FR-014); Back phần cứng vẫn chặn | ✅ cơ chế / ✅ đã áp dụng 1.8.0 (ghi đồng ý camera vào V) |
+| V | Chống thoát & thời gian | Đồng ý + cấp quyền camera lần đầu chỉ trong khu phụ huynh sau Parent Gate (bé không bao giờ thấy hộp thoại quyền); có công tắc tắt trong khu phụ huynh; nhãn "video do AI tạo" sau gate (FR-009/FR-017); hết giờ → video chạy hết rồi Rest (FR-014, 2026-11-29); Back phần cứng vẫn chặn | ✅ cơ chế / ✅ đã áp dụng 1.8.0 (ghi đồng ý camera vào V) |
 | VI | Nội dung là dữ liệu | `topics.json.teacherCall` + `manifest.json` + zod + validator (FR-018); thêm cuộc gọi chủ đề mới chỉ cần dữ liệu + asset | ✅ |
 | VII | Kiến trúc module rõ ràng | `features/teacher-call` → `core/teacher-call`/`core/*`; không import `games/*` chéo; `core/teacher-call` không import `features`; đăng ký extension ở `app-shell`; UI khu phụ huynh/bản đồ chỉ import `core/teacher-call` (không import chéo feature); ESLint `import/no-restricted-paths` cập nhật | ✅ |
 | VIII | Tài nguyên dễ thương nhưng đủ chân thật | Cô giáo người thật (photoreal) không phải linh vật: rủi ro uncanny/rợn với bé (Spike A + tiêu chí dừng R9); poster đặt ở `assets/video/teacher-call/posters/` (ngoài `assets/images/**` để không vướng quy tắc RGBA trong suốt); credits + `aiGenerated` cho mỗi video; giữ phong cách linh vật cho màn cuộc gọi đến | ⚠ rủi ro chất lượng, chưa vi phạm |
@@ -100,7 +100,7 @@ src/
 │   │   ├── extension.tsx           # LessonEndExtension: teacherCallExtension
 │   │   ├── IncomingCallScreen.tsx  # NGANG: chuông, ảnh cô trong khung tròn, linh vật cầm điện thoại, nút xanh, timeout 10 s
 │   │   ├── CallScreen.tsx          # DỌC toàn màn: ghép CallPlayer + CallTopBar + CameraPip + CallBottomBar (QĐ-9)
-│   │   ├── CallPlayer.tsx          # expo-video `cover`, state machine, wrap-up khi hết giờ
+│   │   ├── CallPlayer.tsx          # expo-video `cover`, state machine, đoạn tạm biệt
 │   │   ├── CallTopBar.tsx          # tên "Teacher Anna" + đồng hồ mm:ss (trang trí, không chạm)
 │   │   ├── CallBottomBar.tsx       # nút KẾT THÚC đỏ (hiển thị 72dp, vùng chạm 120dp) + biểu tượng camera trạng thái
 │   │   ├── CallEndedScreen.tsx     # "Cuộc gọi đã kết thúc" 2 s / 1 s, biểu tượng + tuỳ chọn tiếng tút
@@ -188,21 +188,21 @@ IncomingCall (NGANG, ≤10 s) ──không chạm──▶ Topic (chưa đánh d
 useCallOrientation.enterPortrait(): mờ đen ─▶ lockAsync(PORTRAIT_UP) ─▶ immersive + keep-awake ─▶ mờ vào   (lỗi/quá 1,5 s ─▶ vẫn phát, bố cục theo cửa sổ)
         ▼
 CallScreen (DỌC): CallPlayer (expo-video, cover, toàn màn) + CallTopBar (tên + đồng hồ) + CameraPip ◀ useCameraGate(consent ∧ permission ∧ foreground ∧ ¬thermal) + CallBottomBar (nút KẾT THÚC)
-        │ Session.ending ──▶ seek(goodbyeAtMs) ──▶ phát ≤ 15 s
+        │ hết giờ giữa chừng: video vẫn chạy hết (phiên bị hoãn khoá)
         ▼ hết video (sau cô vẫy tay) / chạm KẾT THÚC
 CallEndedScreen (2 s | 1 s) ─▶ useCallOrientation.restoreLandscape(): mờ đen ─▶ lockAsync(LANDSCAPE) ─▶ immersive ngang
         ▼
 Topic (hoặc Rest nếu Session đã khoá)      [mọi nhánh kết thúc/lỗi/nền > 30 s đều đi qua restoreLandscape]
 
 Parent Gate ─▶ ParentZone ─▶ [Cuộc gọi cô giáo]: công tắc camera ─▶ ConsentScreen ─▶ xin CAMERA (OS) ; AiNotice
-Topic map ─▶ CallTile ("gọi cô", cuối bản đồ, mở sẵn) ─▶ IncomingCall
+Topic map ─▶ CallTile ("gọi cô", cuối bản đồ, không khoá) ─▶ IncomingCall
 ```
 
 **State machine cuộc gọi** (`useCallMachine`; chi tiết data-model.md): `idle → incoming → rotatingIn → playing → wrapUp → endScreen → rotatingOut → ended(outcome)`; `outcome ∈ { completed, skipped, aborted, failed }`.
 - `incoming`: timeout 10 s → `ended(skipped)` (chưa xoay).
 - `rotatingIn`: mờ đen + khoá dọc + chờ đổi hướng (trần 1,5 s); quá hạn/lỗi → vẫn vào `playing`; bố cục đi theo hình dạng cửa sổ.
 - `playing`: lỗi player/thiếu asset → `rotatingOut` → `ended(failed)` (log cục bộ, về Topic).
-- `wrapUp`: do Session `ending` (tua tới `goodbyeAtMs`) hoặc video đã qua `goodbyeAtMs`; hết video → `endScreen` 2 s → `rotatingOut` → `ended(completed)`.
+- `wrapUp`: video đã qua `goodbyeAtMs`; hết video (hoặc quá trần 15 s, không đếm khi tạm dừng) → `endScreen` 2 s → `rotatingOut` → `ended(completed)`.
 - Chạm KẾT THÚC → `endScreen` 1 s → `rotatingOut` → `ended(aborted)`; ra nền/cuộc gọi thật chen vào: tạm dừng + tắt camera; về trước 30 s → tiếp tục (vẫn dọc), sau 30 s → `rotatingOut` → `ended(aborted)` về Topic.
 - `completed` ghi `teacherCallState.calls[topic]`; `skipped/aborted/failed` không ghi "đã xem trọn".
 
@@ -212,7 +212,7 @@ Topic map ─▶ CallTile ("gọi cô", cuối bản đồ, mở sẵn) ─▶ I
 
 ### Giờ chơi 30 phút
 
-`eligibility({ sessionState, remainingMs, call.durationMs })`: mời khi `sessionState ∈ {active, warning}` và `remainingMs ≥ durationMs + 60 000`. `warning` (còn ≤ 2 phút) luôn không đủ nếu video > 1 phút → thực tế không mời. Khi đang gọi mà Session chuyển `ending`: `wrapUp` → `player.currentTime = goodbyeAtMs/1000` (nếu chưa qua), phát hết đoạn tạm biệt (≤ 15 s) → `CallEndedScreen` → `restoreLandscape()` → `onDone()` → luồng Rest sẵn có (Rest là màn ngang). Thời gian xem tính vào `usedMs` như foreground thường (không thêm cơ chế riêng); `AppState` nền không tính.
+`eligibility({ sessionState, remainingMs, call.durationMs })` chỉ dùng cho lời mời TỰ ĐỘNG sau bài review: mời khi `sessionState ∈ {idle, active, warning}` và `remainingMs ≥ durationMs + 60 000`. Ô "gọi cô" không xét giờ. Suốt luồng gọi, `TeacherCallFlow` giữ `SessionTimer.hold()`: hết giờ thì vẫn cộng `usedMs` nhưng không khoá; nhả (unmount) khi phiên `ending` → khoá ngay → Rest. Mở lại app khi phiên `ending` → khoá ngay. *(Cập nhật 2026-11-29.)*
 
 ### Parent Gate & đồng ý camera
 

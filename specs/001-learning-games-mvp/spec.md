@@ -324,7 +324,7 @@ huynh hiển thị số bài và thời gian chơi.
 - **FR-021**: App MUST chạy toàn màn hình, ẩn thanh hệ thống (ẩn lại sau mỗi lần cửa sổ đổi cỡ), khoá hướng ngang ở nơi hệ điều hành cho phép, bố cục tôn trọng vùng an toàn (notch/tai thỏ).
 - **FR-035** *(2026-11-26, hiến pháp 2.2.0 "Nhiều kích thước màn hình")*: Mọi màn và mọi game MUST chơi được trên cửa sổ từ 640×360dp trở lên, mọi tỉ lệ (kể cả dọc, gần vuông, tablet) và khi đổi cỡ giữa lượt: (a) không vật/nút nào ra ngoài màn hay chồng lên nút góc (riêng video bài học ở đúng cỡ tham chiếu: nút mờ nằm đè góc khung để video lớn nhất); (b) vùng chạm chính ≥ 72dp vật lý; (c) trên màn lớn vật to lên cùng một hệ số theo cạnh hạn chế hơn (so với 800×360dp, tối đa 2×); cửa sổ dọc/gần vuông bị giới hạn bởi bề ngang nên nội dung canh giữa trong một dải, nền phủ phần còn lại; (d) nền phủ kín, nút góc bám mép thật; (e) chạm/kéo/vuốt đúng chỗ ngón tay ở mọi hệ số phóng; (f) đổi cỡ giữa lượt giữ nguyên lượt đang chơi. Ở 800×360dp bố cục MUST như bố cục tham chiếu.
 - **FR-022**: Hẹn giờ phiên MUST mặc định 30 phút, phụ huynh chỉnh được 10–60 phút; báo trước 2 phút;
-  hết giờ → hoàn tất lượt hiện tại (tối đa 1 phút) rồi vào màn nghỉ ngơi khoá chơi; trạng thái khoá MUST giữ nguyên khi tắt/mở lại app.
+  hết giờ → hoàn tất lượt hiện tại (tối đa 1 phút) rồi vào màn nghỉ ngơi khoá chơi; trạng thái khoá MUST giữ nguyên khi tắt/mở lại app. Mở lại app khi đã hết giờ MUST khoá ngay. Ngoại lệ: cuộc gọi cô giáo chạy hết rồi mới khoá (spec 002 FR-014, 2026-11-29).
 - **FR-023**: Phụ huynh MUST đặt được thời gian nghỉ tối thiểu (mặc định: khoá cho tới khi phụ huynh mở).
 
 **Tiến độ & phụ huynh**

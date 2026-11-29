@@ -35,7 +35,7 @@
 - [x] Màn của bé không chữ/không tiếng Việt (FR-016; ngoại lệ trang trí HẸP: thanh trên màn gọi dọc "Teacher Anna" + đồng hồ, chờ constitution 1.8.0); màn gọi chỉ có MỘT vùng chạm là nút kết thúc ≥ 120dp (FR-006), không cue/ảnh chọn (FR-005)
 - [x] Errorless: không trạng thái "sai", không phạt khi bỏ qua (FR-002, FR-005)
 - [x] Offline tuyệt đối, không `INTERNET`, không `RECORD_AUDIO` (FR-004, FR-010, FR-013)
-- [x] Giờ chơi 30 phút được tôn trọng, tua `goodbye` ≤ 15 s (FR-014)
+- [x] Giờ chơi được tính cả khi xem; cuộc gọi không bị cắt, khoá sau khi rời luồng gọi (FR-014, 2026-11-29)
 - [x] Giữ bất biến "đúng 3 game/bài" của 001 (cuộc gọi không phải game, không sao — FR-001)
 - [x] Con số nhất quán giữa spec/plan/tasks/data-model/contract/research (cập nhật 2026-11-20, sau khi QĐ-9 chốt): video DỌC 9:16 528×960 25 fps (ảnh ref 1080×1920) phủ toàn màn dọc A22 ~339×753 dp (cắt ~10% mỗi biên; phóng ~1,25× — đã xử lý rủi ro độ nét cũ, vẫn kiểm), PiP ~96×128 dp góc phải-trên (≈ 28% chiều rộng), nút kết thúc ≥ 120dp, xoay ≤ 1,5 s, không cue (manifest chỉ còn goodbyeAtMs), dừng ≥ 4 s (mục tiêu 5–6 s), video 2,5–4 phút (mục tiêu 3–3,5), H.264 ~3–4 MB/phút (ước tính, cần đo), ngân sách 450 MB (6 video ≈ 65–85 MB), ngưỡng QC R3 + khuôn mặt 18–35% chiều cao khung + vùng cấm PiP, cổng R3/R9 (Gate A đạt cho Modal), lộ trình P0–P7, 9 quyết định R11; sản xuất trên Modal 5,15 s GPU/s video, ~$0,00565/s video, 6 chủ đề ≈ $7; 97 task T201–T297 (T243 hủy)
 - [x] Điểm mở rộng `LessonEndExtension` (research 001 R14, `src/extensions/lessonEnd.ts`) được dùng, không sửa ranh giới module (VII)
@@ -50,5 +50,5 @@
 ## Ghi chú
 
 - Quyết định bám mặc định R11 để các tài liệu thống nhất (trừ QĐ-5 = camera mặc định BẬT và QĐ-7 = dùng Modal credit free $30 do người dùng chốt 2026-11-20; video dọc 9:16 cũng do người dùng chốt cùng ngày); nếu người dùng đổi QĐ-2 (có micro), spec/plan/tasks cần viết lại các phần FR-004/FR-010, cue và khu phụ huynh. Nếu thử với bé thấy xao nhãng (SC-008) thì đổi lại mặc định camera TẮT (chỉ đổi mặc định).
-- Hai điểm tác giả spec tự quyết (không có trong research, cập nhật 2026-11-25): (1) ô "gọi cô" trên bản đồ chủ đề luôn hiện ở cuối danh sách (liền sau ô review) khi chủ đề có cuộc gọi hợp lệ — mở sẵn không cần học bài nào, chỉ mờ + khoá (chạm chỉ rung nhẹ) khi không đủ giờ chơi (người dùng yêu cầu 2026-11-29, thay điều kiện xong review ngày 2026-11-25); (2) vào nền ≤ 30 s thì tiếp tục, > 30 s thì về bản đồ chủ đề.
+- Hai điểm tác giả spec tự quyết (không có trong research, cập nhật 2026-11-25): (1) ô "gọi cô" trên bản đồ chủ đề luôn hiện ở cuối danh sách (liền sau ô review) khi chủ đề có cuộc gọi hợp lệ — mở sẵn không cần học bài nào, không khoá theo giờ chơi (người dùng yêu cầu 2026-11-29, thay điều kiện xong review ngày 2026-11-25); (2) vào nền ≤ 30 s thì tiếp tục, > 30 s thì về bản đồ chủ đề.
 - Mâu thuẫn nhỏ phát hiện ở research.md (không sửa, để người dùng quyết): R8 gọi mục QA là "VIII (QA)" nhưng QA nằm ở mục "Quy trình phát triển & cổng chất lượng" của constitution, không ở nguyên tắc VIII; research R5/R6 xét Google Play trong khi constitution/spec 001 ghi app dùng riêng, cài sideload.

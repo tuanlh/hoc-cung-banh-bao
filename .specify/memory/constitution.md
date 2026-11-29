@@ -1,5 +1,6 @@
 <!--
 Sync Impact Report
+- Chỉnh 2026-11-29 (người dùng yêu cầu "Bỏ khóa theo giờ", không đổi phiên bản): ô gọi cô trên bản đồ chủ đề không khoá theo giờ chơi; cuộc gọi đang diễn ra được tính là "lượt hiện tại" và chạy hết rồi mới vào màn nghỉ (V).
 - Version change: 2.3.0 → 2.4.0 (MINOR, 2026-11-27, người dùng quyết định chia sẻ công khai mã nguồn và APK trên GitHub)
 - Modified: phần mở đầu (bỏ "không phát hành công khai"). Điều kiện (a) ở research 002 R14: chưa rà lại pháp lý, người dùng chấp nhận.
 
@@ -319,6 +320,9 @@ trẻ mẫu giáo, TT 50/2020/TT-BGDĐT), không phải kiểm tra.
 - **Hẹn giờ phiên chơi mặc định 30 phút** (phụ huynh chỉnh được 10–60 phút). Trước 2 phút cô
   giáo báo nhẹ; hết giờ → hoàn tất lượt hiện tại, màn chúc ngủ ngoan/nghỉ ngơi, khoá chơi tiếp
   cho tới khi phụ huynh mở khoá hoặc hết thời gian nghỉ do phụ huynh đặt.
+  Ngoại lệ cuộc gọi cô giáo (người dùng yêu cầu 2026-11-29): ô "gọi cô" không khoá theo giờ; cuộc gọi đang mở là "lượt hiện
+  tại" dù dài hơn 1 phút, video chạy hết rồi mới khoá (bé có thể lố giới hạn tối đa một cuộc gọi cộng thời gian ân hạn trước
+  đó). Xem video vẫn tính vào giờ chơi. Mở lại app khi đã hết giờ thì khoá ngay.
 
 ### VI. Nội dung là dữ liệu (Content-as-Data)
 
@@ -391,7 +395,7 @@ trẻ mẫu giáo, TT 50/2020/TT-BGDĐT), không phải kiểm tra.
   1600×720 px; ~2048px cạnh dài vẫn giữ làm dư địa, không bắt buộc hơn); audio AAC/OGG 44.1kHz ≥ 128kbps, chuẩn hoá loudness (−16 LUFS); video
   MP4 H.264 1080p (ngoại lệ: video cô giáo Phase 2 dọc 9:16, độ phân giải theo spec 002).
 - **Ngoại lệ hướng màn hình**: màn cuộc gọi cô giáo (Phase 2) được xoay **DỌC tạm thời** (khoá
-  `PORTRAIT_UP` lúc vào; MỌI đường kết thúc — nút kết thúc, hết video, hết giờ, lỗi, app ra nền —
+  `PORTRAIT_UP` lúc vào; MỌI đường kết thúc — nút kết thúc, hết video, lỗi, app ra nền —
   MUST khoá lại ngang). Mọi màn khác khoá ngang ở nơi hệ điều hành cho phép (xem "Nhiều kích thước màn hình").
   Bố cục dọc MUST vừa A22 dọc (~339×753 dp) và tôn trọng vùng an toàn/notch. Bố cục màn gọi đi theo **hình dạng cửa sổ
   đang có** (cửa sổ ngang hoặc gần vuông: video 9:16 không cắt, trên nền mờ). Video và camera vẽ ở cỡ điểm ảnh thật

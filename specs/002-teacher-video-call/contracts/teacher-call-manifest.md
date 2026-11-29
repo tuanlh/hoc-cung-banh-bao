@@ -2,7 +2,7 @@
 
 > **Cập nhật 2026-11-20 (độ phân giải & thời lượng)**: người dùng chốt **540×960** sau khi đo chi phí; ffmpeg/model cho ra **528×960** (bội số 16), nên mọi nơi ghi 720×1280 nay là **528×960** (vẫn 9:16, ±0,02). Kịch bản đã duyệt dài 213–279 s nên V-06 nới thành FAIL ngoài [150000, 300000], WARN ngoài [180000, 285000]. Các ước tính chi phí/dung lượng/độ phóng suy ra từ 720×1280 chưa được tính lại (đo thật: xem manifest/tasks).
 
-> **Cập nhật 2026-11-20 (QĐ-9 đã chốt)**: app xoay DỌC khi gọi, video phủ toàn màn (`cover`); KHÔNG còn cue chọn đáp án (`tapChoices`) — bỏ `cues[]`, `stubCues`, kiểu `TapChoicesCue`, `fit: blur|letterbox`. Còn lại `goodbyeAtMs` (đích tua khi hết giờ chơi) và các trường video.
+> **Cập nhật 2026-11-20 (QĐ-9 đã chốt)**: app xoay DỌC khi gọi, video phủ toàn màn (`cover`); KHÔNG còn cue chọn đáp án (`tapChoices`) — bỏ `cues[]`, `stubCues`, kiểu `TapChoicesCue`, `fit: blur|letterbox`. Còn lại `goodbyeAtMs` (từ đó vào pha `wrapUp`) và các trường video.
 >
 > **Cập nhật 2026-11-26 (constitution 1.10.0)**: bổ sung `propCues[]` và `stubPropCues[]` cho sân khấu thẻ minh hoạ Show-and-Tell (`CallPropStage`) đồng bộ với lời nói thật trong MP4 trên cả 6 chủ đề (`extract_props.py` + `06_manifest.py`). Chạm thẻ chỉ nảy/lấp lánh thuần thị giác, không chấm đúng/sai, không phát âm thanh.
 
@@ -55,7 +55,7 @@ interface TeacherCall {
   fit: 'cover';                  // literal; video phủ toàn màn dọc, contentFit="cover" căn giữa (cắt biên khi màn khác 9:16), không méo (QĐ-9 đã chốt; thay cho 'blur'|'letterbox')
   durationMs: number;            // ffprobe, ±100 ms
   poster: PosterRef;             // 9:16; dùng ở màn chuông (ảnh cô trong khung tròn), ô "gọi cô", khung nền màn kết thúc
-  goodbyeAtMs: number;           // mốc bắt đầu đoạn tạm biệt; đích tua khi hết giờ chơi (FR-014); durationMs − goodbyeAtMs ≤ 15000
+  goodbyeAtMs: number;           // mốc bắt đầu đoạn tạm biệt; vào pha wrapUp; durationMs − goodbyeAtMs ≤ 15000
   // Chế độ stub (TEACHER_CALL_ASSETS=stub):
   stubFile: VideoRef;
   stubDurationMs: number;        // ≈ 10000
@@ -126,7 +126,7 @@ FAIL (chặn build) nếu vi phạm; WARN là cảnh báo mềm.
 | V-05 | `durationMs` (và `stubDurationMs`) khớp `ffprobe` ±100 ms; mã hoá đúng chuẩn: codec H.264, `yuv420p`, 25 fps, **dọc** (`height > width`, 528×960 hiện tại — validator kiểm khớp ffprobe và 9:16; video mẫu cũ 480×832 chỉ để tham khảo), `width`/`height` trong manifest khớp ffprobe, `orientation === 'portrait'`, `aspect === '9:16'` (±0,02), audio AAC (không H.265) | FAIL |
 | V-06 | `durationMs ∈ [150000, 300000]`; ngoài `[180000, 285000]` chỉ WARN (kịch bản đã duyệt dài 213–279 s; mục tiêu QĐ-6 cũ 180–210 s không còn áp dụng) | FAIL / WARN |
 | V-07 | `goodbyeAtMs ∈ (0, durationMs]`; `fit === 'cover'` (không còn `blur`/`letterbox`); không có khoá thừa `cues`/`stubCues` (zod strict) | FAIL |
-| V-08 | `durationMs − goodbyeAtMs ≤ 15000` (đoạn tạm biệt ≤ 15 s, đích tua khi hết giờ chơi) | FAIL |
+| V-08 | `durationMs − goodbyeAtMs ≤ 15000` (đoạn tạm biệt ≤ 15 s, khớp trần wrapUp) | FAIL |
 | V-09 | `propCues[]` (nếu có): `0 ≤ startMs < endMs ≤ durationMs`, ảnh `image` tồn tại trong `assets/images/**` (từ vựng/hành động/parade cả 6 chủ đề) | FAIL |
 | V-10 | `stubPropCues[]` (nếu có): `0 ≤ startMs < endMs ≤ stubDurationMs`, ảnh `image` tồn tại trong `assets/images/**` | FAIL |
 | V-11 | `stubDurationMs` ∈ [8000, 15000]; `stubGoodbyeAtMs ∈ (0, stubDurationMs]` và `stubDurationMs − stubGoodbyeAtMs ≤ 15000`; stub cùng `width/height` dọc 9:16 với bản full | FAIL |
@@ -158,5 +158,5 @@ FAIL (chặn build) nếu vi phạm; WARN là cảnh báo mềm.
 
 - **Hiển thị video dọc (QĐ-9 đã chốt)**: khi bé nhận cuộc gọi app xoay DỌC (FR-022) rồi hiển thị video PHỦ TOÀN MÀN (`contentFit="cover"` theo `fit`, căn giữa; A22 dọc ~339×753 dp cắt ~10% mỗi biên); không méo, không viền đen. PiP ở góc phải-trên dưới thanh trên, không che mặt cô (vùng cấm PiP kiểm bởi QC, TR-004). `orientation`/`aspect` dùng để quyết định khoá `PORTRAIT_UP`. Từ 2026-11-26 cách vẽ đi theo hình dạng cửa sổ: cửa sổ ngang hoặc rộng/cao > 0,75 (xoay thất bại, màn lớn bỏ khoá hướng) → `contain` giữa nền mờ từ poster. Chỉ MỘT video dọc cho mọi thiết bị (CH-1 đã đóng: không có biến thể ngang).
 - Đồng hồ cuộc gọi ở thanh trên (trang trí) lấy `positionMs` của trình phát (`expo-video`, cập nhật mỗi ≤ 250 ms), dạng mm:ss, dừng khi video dừng.
-- `Session.ending` giữa cuộc gọi: nếu `positionMs < goodbyeAtMs` thì `seek(goodbyeAtMs)`; phát tới hết (≤ 15 s), màn "cuộc gọi đã kết thúc", xoay ngang rồi `onDone`. Video hết (kể cả khi tua) → màn kết thúc 2 s → xoay ngang.
+- Hết giờ chơi giữa cuộc gọi: không tua, video chạy hết; khoá phiên hoãn tới khi rời luồng gọi (spec FR-014, cập nhật 2026-11-29).
 - Đọc manifest thất bại (schema sai ở runtime) → coi mọi chủ đề là không có cuộc gọi, ghi log cục bộ, không crash (validator đã chặn ở build, đây là lớp phòng thủ).

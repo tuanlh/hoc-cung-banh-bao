@@ -46,6 +46,8 @@ type Listener = (d: SessionData) => void;
 export class SessionTimer {
   private data: SessionData;
   private listeners = new Set<Listener>();
+  /** Số lượt đang giữ (cuộc gọi cô giáo); chỉ nằm trong bộ nhớ. */
+  private holds = 0;
 
   constructor(
     private clock: ClockSource,
@@ -56,6 +58,8 @@ export class SessionTimer {
     this.data = store.load() ?? defaultSession(limitMin);
     // Giới hạn mới (cài đặt/launch arg) áp dụng cho phiên chưa khoá.
     if (this.data.state !== 'locked') this.data.limitMs = limitMin * 60_000;
+    // Tắt app lúc đã hết giờ (vd giữa cuộc gọi đang được giữ): mở lại là khoá, không được thêm lượt nữa.
+    if (this.data.state === 'ending') this.lock();
     this.evaluateLock();
   }
 
@@ -104,6 +108,8 @@ export class SessionTimer {
     const s = this.data.state;
     if (s === 'idle' || s === 'locked') return;
     if (s === 'ending') {
+      // Đang giữ: vẫn tính giờ nhưng chưa đếm tới mốc khoá.
+      if (this.holds > 0) return this.commit({ usedMs: this.data.usedMs + deltaMs });
       const endingMs = this.data.endingMs + deltaMs;
       if (endingMs >= MAX_ENDING_MS) return this.lock();
       return this.commit({ endingMs, usedMs: this.data.usedMs + deltaMs });
@@ -117,7 +123,22 @@ export class SessionTimer {
 
   /** Game báo lượt hiện tại đã xong: nếu đang ending thì khoá ngay. */
   turnFinished() {
-    if (this.data.state === 'ending') this.lock();
+    if (this.data.state === 'ending' && this.holds === 0) this.lock();
+  }
+
+  /**
+   * Hoãn khoá cho lượt không được cắt ngang (cuộc gọi cô giáo): hết giờ giữa chừng thì chạy hết rồi mới khoá.
+   * Trả về hàm nhả (gọi nhiều lần vẫn chỉ tính một); nhả lượt cuối khi phiên đã hết giờ -> khoá ngay.
+   */
+  hold(): () => void {
+    this.holds += 1;
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      this.holds -= 1;
+      this.turnFinished();
+    };
   }
 
   private lock() {

@@ -1,5 +1,9 @@
 # Nhật ký thay đổi khung QA (`tests/qa/`, `tools/qa/`)
 
+## 2026-11-29 - Bỏ khoá theo giờ cho cuộc gọi cô giáo
+
+- Ô "gọi cô" không còn trạng thái mờ + khoá (bỏ `call-tile-lock`). Hết giờ giữa cuộc gọi không tua tới đoạn tạm biệt; video chạy hết rồi mới vào màn nghỉ. Kịch bản `call-session-ending` đổi theo (vẫn CHƯA kiểm chứng trên máy).
+
 ## 2026-11-29 - Ô gọi cô mở sẵn; bìa riêng cho chủ đề alphabet
 
 - Ô "gọi cô" không còn cần xong bài review (chỉ khoá khi không đủ giờ chơi). Chủ đề alphabet dùng ảnh bìa `alphabet/cover-*` cho 9 ô bài và ô review: baseline ảnh bản đồ chủ đề dự kiến lệch.

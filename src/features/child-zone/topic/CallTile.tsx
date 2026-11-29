@@ -1,24 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, StyleSheet, Vibration, View } from 'react-native';
-import { useSession, type SessionStateName } from '../../../core/session-timer';
-import { eligibility } from '../../../core/teacher-call/eligibility';
+import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import { getCall } from '../../../core/teacher-call/manifest';
-import { BigTouchable, LockIcon, theme } from '../../../core/ui-kit';
+import { BigTouchable, theme } from '../../../core/ui-kit';
 
 /** Chủ đề có cuộc gọi hợp lệ => thẻ gọi luôn nằm trong danh sách. */
 export function hasCallTile(topicId: string): boolean {
   return !!getCall(topicId);
-}
-
-/** Thẻ gọi "dùng được" khi: có cuộc gọi hợp lệ ∧ còn đủ giờ (không cần học xong bài nào). Hàm thuần. */
-export function callTileEnabled(topicId: string, sessionState: SessionStateName, remainingMs: number): boolean {
-  const call = getCall(topicId);
-  return !!call && eligibility(sessionState, remainingMs, call.durationMs, true);
-}
-
-export function useCallTileEnabled(topicId: string): boolean {
-  const session = useSession();
-  return callTileEnabled(topicId, session.state, session.remainingMs);
 }
 
 /** Ống nghe vẽ bằng View (không chữ). */
@@ -33,18 +20,18 @@ function Handset({ size }: { size: number }) {
   );
 }
 
-/** Ô gọi cô trên bản đồ chủ đề: ảnh cô + biểu tượng điện thoại, không chữ. Chỉ import core/teacher-call. */
-export function CallTile({ topicId, size, disabled, enabled = true, onCall }: {
+/**
+ * Ô gọi cô trên bản đồ chủ đề: ảnh cô + biểu tượng điện thoại, không chữ. Chỉ import core/teacher-call.
+ * Không bao giờ khoá theo giờ chơi: còn vào được bản đồ thì còn gọi được.
+ */
+export function CallTile({ topicId, size, disabled, onCall }: {
   topicId: string; size: number; disabled?: boolean;
-  /** false: thẻ mờ + khoá nhỏ; chạm chỉ rung nhẹ, không gọi. */
-  enabled?: boolean;
   onCall(topicId: string): void;
 }) {
   const call = getCall(topicId);
   const pulse = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (!enabled) return undefined;
     pulse.setValue(0);
     const loop = Animated.loop(
       Animated.sequence([
@@ -54,7 +41,7 @@ export function CallTile({ topicId, size, disabled, enabled = true, onCall }: {
     );
     loop.start();
     return () => loop.stop();
-  }, [enabled, pulse]);
+  }, [pulse]);
 
   if (!call) return null;
 
@@ -65,49 +52,30 @@ export function CallTile({ topicId, size, disabled, enabled = true, onCall }: {
   return (
     <View style={styles.cell}>
       <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-        {enabled && (
-          <Animated.View
-            pointerEvents="none"
-            style={{
-              position: 'absolute',
-              width: ringSize,
-              height: ringSize,
-              borderRadius: ringSize / 2,
-              borderWidth: 4,
-              borderColor: '#52D681',
-              backgroundColor: 'rgba(82, 214, 129, 0.2)',
-              opacity: ringOpacity,
-              transform: [{ scale: ringScale }],
-            }}
-          />
-        )}
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            width: ringSize,
+            height: ringSize,
+            borderRadius: ringSize / 2,
+            borderWidth: 4,
+            borderColor: '#52D681',
+            backgroundColor: 'rgba(82, 214, 129, 0.2)',
+            opacity: ringOpacity,
+            transform: [{ scale: ringScale }],
+          }}
+        />
         <BigTouchable
           testID="call-tile"
           disabled={disabled}
-          onPress={() => {
-            if (enabled) onCall(topicId);
-            else Vibration.vibrate(30);
-          }}
-          style={[
-            styles.tile,
-            {
-              width: size,
-              height: size,
-              borderRadius: size / 2,
-              borderColor: enabled ? '#FFFFFF' : 'rgba(255,255,255,0.65)',
-              opacity: enabled ? 1 : 0.45,
-            },
-          ]}
+          onPress={() => onCall(topicId)}
+          style={[styles.tile, { width: size, height: size, borderRadius: size / 2, borderColor: '#FFFFFF' }]}
         >
           <Image source={call.poster} style={{ width: size, height: size }} resizeMode="cover" />
           <View style={[styles.badge, { width: size * 0.36, height: size * 0.36, borderRadius: size * 0.18 }]}>
             <Handset size={size * 0.24} />
           </View>
-          {!enabled && (
-            <View testID="call-tile-lock" style={[styles.lock, { width: size * 0.26, height: size * 0.26, borderRadius: size * 0.13 }]}>
-              <LockIcon size={size * 0.16} color="#fff" />
-            </View>
-          )}
         </BigTouchable>
       </View>
       {/* Đệm bằng chiều cao hàng sao (StarIcon 36) để căn đỉnh/đáy với thẻ bài/review. */}
@@ -125,16 +93,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 5,
     ...theme.cardShadow,
-  },
-  lock: {
-    position: 'absolute',
-    left: 8,
-    top: 8,
-    backgroundColor: 'rgba(0,0,0,0.6)',
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.85)',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   badge: {
     position: 'absolute',

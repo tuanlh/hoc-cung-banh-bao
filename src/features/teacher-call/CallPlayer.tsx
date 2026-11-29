@@ -3,12 +3,9 @@ import { StyleSheet } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { useSettings } from '../../core/storage/settings';
 
-export interface SeekRequest { toMs: number; nonce: number }
-
 interface Props {
   source: number;
   paused: boolean;
-  seek?: SeekRequest;
   onPosition(ms: number): void;
   onEnd(): void;
   onError(): void;
@@ -20,7 +17,7 @@ interface Props {
  * Video dọc 9:16 phủ toàn màn, không điều khiển native, không nhận chạm (QĐ-9).
  * TODO Gate B: chọn `surfaceType` ('surfaceView' | 'textureView') theo số đo A22; hiện dùng mặc định của expo-video.
  */
-export function CallPlayer({ source, paused, seek, onPosition, onEnd, onError, contain = false }: Props) {
+export function CallPlayer({ source, paused, onPosition, onEnd, onError, contain = false }: Props) {
   const voiceVolume = useSettings((s) => s.voiceVolume);
   const player = useVideoPlayer(source, (p) => {
     p.loop = false;
@@ -54,15 +51,6 @@ export function CallPlayer({ source, paused, seek, onPosition, onEnd, onError, c
       onError();
     }
   }, [paused, player, onError]);
-
-  useEffect(() => {
-    if (!seek) return;
-    try {
-      player.currentTime = seek.toMs / 1000;
-    } catch {
-      /* seek lỗi: bỏ qua, video vẫn chạy tiếp */
-    }
-  }, [seek, player]);
 
   return <VideoView player={player} nativeControls={false} contentFit={contain ? 'contain' : 'cover'} pointerEvents="none" style={StyleSheet.absoluteFill} />;
 }

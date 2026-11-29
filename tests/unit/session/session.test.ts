@@ -49,6 +49,61 @@ describe('SessionTimer', () => {
     expect(t2.state).toBe('locked');
   });
 
+  describe('hold: lượt không được cắt ngang (cuộc gọi cô giáo)', () => {
+    const ending = () => {
+      const s = setup({ limitMin: 1 });
+      const t = s.make();
+      t.start();
+      const release = t.hold();
+      t.tick(60_000);
+      expect(t.state).toBe('ending');
+      return { s, t, release };
+    };
+
+    it('đang giữ: quá 60 s và turnFinished không khoá, giờ vẫn cộng; nhả thì khoá ngay', () => {
+      const { t, release } = ending();
+      for (let i = 0; i < 300; i++) t.tick(1000);
+      t.turnFinished();
+      expect(t.state).toBe('ending');
+      expect(t.snapshot.usedMs).toBe(360_000);
+      release();
+      expect(t.isLocked).toBe(true);
+    });
+
+    it('giữ lồng nhau; nhả hai lần cùng một lượt chỉ tính một', () => {
+      const { t, release } = ending();
+      const second = t.hold();
+      release();
+      release();
+      expect(t.state).toBe('ending');
+      second();
+      expect(t.isLocked).toBe(true);
+    });
+
+    it('nhả khi chưa hết giờ không khoá; sau đó ân hạn 60 s hoạt động như cũ', () => {
+      const s = setup({ limitMin: 1 });
+      const t = s.make();
+      t.start();
+      t.hold()();
+      expect(t.state).toBe('active');
+      t.tick(60_000);
+      t.tick(60_000);
+      expect(t.isLocked).toBe(true);
+    });
+
+    it('phụ huynh cho chơi thêm trong lúc giữ: nhả không khoá', () => {
+      const { t, release } = ending();
+      t.extend(10);
+      release();
+      expect(t.state).toBe('active');
+    });
+
+    it('tắt app khi đã hết giờ (đang giữ): mở lại là khoá, không được thêm lượt', () => {
+      const { s } = ending();
+      expect(s.make().isLocked).toBe(true);
+    });
+  });
+
   it('khoá bền vững qua khởi động lại tiến trình (force-stop)', () => {
     const s = setup({ limitMin: 1 });
     const t = s.make();

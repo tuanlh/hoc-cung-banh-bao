@@ -5,7 +5,7 @@ import type { PropCue } from '../../core/teacher-call/schema';
 import { VolumeWarning, useSystemMuted } from '../../core/ui-kit/VolumeWarning';
 import { useViewport } from '../../core/ui-kit/viewport';
 import { CallBottomBar } from './CallBottomBar';
-import { CallPlayer, type SeekRequest } from './CallPlayer';
+import { CallPlayer } from './CallPlayer';
 import { CallPropStage } from './CallPropStage';
 import { CallTopBar } from './CallTopBar';
 import { useInsets } from './hooks/useInsets';
@@ -28,7 +28,6 @@ interface Props {
   poster: ImageSourcePropType;
   positionMs: number;
   paused: boolean;
-  seek?: SeekRequest;
   topicId?: string;
   propCues?: readonly PropCue[];
   /** PiP camera: chỉ hiển thị preview. */
@@ -44,7 +43,7 @@ interface Props {
  * Đạo cụ Show-and-Tell ở góc dưới-trái có thể chạm để nảy/lấp lánh thị giác (không chấm điểm, không ngắt lời cô).
  */
 export function CallScreen({
-  source, poster, positionMs, paused, seek, topicId, propCues,
+  source, poster, positionMs, paused, topicId, propCues,
   pip, onPosition, onVideoEnd, onError, onEndTap,
 }: Props) {
   const insets = useInsets();
@@ -62,7 +61,7 @@ export function CallScreen({
       {contain ? <Image source={poster} blurRadius={24} resizeMode="cover" style={StyleSheet.absoluteFill} pointerEvents="none" testID="call-backdrop" /> : null}
       {/* Một cây view duy nhất cho mọi hình dạng cửa sổ: đổi bố cục không được dựng lại trình phát (video sẽ chạy lại từ đầu). */}
       <View pointerEvents="none" testID="call-video-frame" style={wide ? styles.wideFrame : StyleSheet.absoluteFill}>
-        <CallPlayer source={source} paused={paused} seek={seek} contain={contain} onPosition={onPosition} onEnd={onVideoEnd} onError={onError} />
+        <CallPlayer source={source} paused={paused} contain={contain} onPosition={onPosition} onEnd={onVideoEnd} onError={onError} />
       </View>
       <CallTopBar positionMs={positionMs} />
       {pip ? <View pointerEvents="none" testID="call-pip-box" style={[styles.pip, { top: insets.top + PIP_TOP_OFFSET }]}>{pip}</View> : null}

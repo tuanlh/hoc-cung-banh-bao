@@ -6,7 +6,7 @@ import { assets, content } from '../../../core/content';
 import { progress } from '../../../core/progress';
 import { qaEvent } from '../../../core/qa';
 import { ArrowRightIcon, BigTouchable, NavCorner, SceneBackground, StarIcon, theme, useScreenMetrics } from '../../../core/ui-kit';
-import { lessonEndExtensions } from '../../../extensions/lessonEnd';
+import { lessonEndExtensions, type LessonEndExtension } from '../../../extensions/lessonEnd';
 
 const CONFETTI_COLORS = ['#FF9F1C', '#2EC4B6', '#E71D36', '#FFD166', '#9B5DE5'];
 
@@ -56,7 +56,8 @@ function Piece({ left, delay, color, fall, w, h, round, spin, sway }: {
 export function Celebration({ lessonId, onDone, onHome }: { lessonId: string; onDone(): void; onHome?(): void }) {
   const lesson = useMemo(() => content.lesson(lessonId), [lessonId]);
   const [newSticker, setNewSticker] = useState<string | undefined>();
-  const [ext, setExt] = useState(false);
+  // Chốt extension lúc bé bấm: đang chạy thì không bị gỡ dù isAvailable đổi (vd hết giờ giữa cuộc gọi).
+  const [active, setActive] = useState<LessonEndExtension | undefined>();
   const [stars, setStars] = useState(3);
   const [trophy, setTrophy] = useState(false);
   const recorded = useRef(false);
@@ -75,8 +76,13 @@ export function Celebration({ lessonId, onDone, onHome }: { lessonId: string; on
     void AudioManager.play(res?.topicCompleted ? 'sfx/trophy-fanfare' : 'sfx/celebrate', { channel: 'sfx' });
   }, [lessonId]);
 
-  const extension = lessonEndExtensions.find((e) => e.isAvailable(lesson));
-  if (ext && extension) return <extension.Component lesson={lesson} onDone={onDone} />;
+  if (active) return <active.Component lesson={lesson} onDone={onDone} />;
+  // Xét điều kiện đúng lúc bấm (giờ chơi trôi mà màn này không render lại).
+  const next = () => {
+    const extension = lessonEndExtensions.find((e) => e.isAvailable(lesson));
+    if (extension) setActive(extension);
+    else onDone();
+  };
 
   const sticker = newSticker ? content.sticker(newSticker) : undefined;
   const stickerImg = sticker ? assets.image(sticker.image) : undefined;
@@ -109,7 +115,7 @@ export function Celebration({ lessonId, onDone, onHome }: { lessonId: string; on
         </View>
       </View>
       <View style={[styles.nextCol, colStyle]}>
-        <BigTouchable primary testID="celebration-next" style={{ width: nextSize, height: nextSize, backgroundColor: theme.colors.primary }} onPress={() => (extension ? setExt(true) : onDone())}>
+        <BigTouchable primary testID="celebration-next" style={{ width: nextSize, height: nextSize, backgroundColor: theme.colors.primary }} onPress={next}>
           <ArrowRightIcon size={Math.round(nextSize * 0.5)} />
         </BigTouchable>
       </View>

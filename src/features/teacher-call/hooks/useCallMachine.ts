@@ -4,9 +4,8 @@ import { BACKGROUND_RESUME_MS, callReducer, initialCallState, INCOMING_TIMEOUT_M
 import type { ResolvedTeacherCall } from '../../../core/teacher-call/manifest';
 import { useTeacherCallState, type CallOutcome } from '../../../core/teacher-call/state';
 import { qaEvent } from '../../../core/qa';
-import type { SeekRequest } from '../CallPlayer';
 
-/** Trần phát khi vào wrapUp (giờ chơi hết): ≤ 15 s rồi sang màn kết thúc. */
+/** Trần phát của đoạn tạm biệt (wrapUp): phòng trình phát kẹt không báo hết video. */
 export const WRAP_UP_CAP_MS = 15_000;
 export const MANIFEST_VERSION = 1;
 
@@ -22,19 +21,16 @@ export interface CallOrientationApi {
 interface Options {
   call: ResolvedTeacherCall;
   orientation: CallOrientationApi;
-  /** Session đang `ending` (hết giờ chơi). */
-  sessionEnding: boolean;
   /** Đang xin camera (Parent Gate/đồng ý) ở màn gọi đến: tạm hoãn timeout 10 s. */
   holdIncoming?: boolean;
   onDone(outcome: CallOutcome): void;
 }
 
-/** Máy trạng thái cuộc gọi + hiệu ứng phụ (xoay, giờ chơi, vòng đời nền, ghi kết quả). */
-export function useCallMachine({ call, orientation, sessionEnding, holdIncoming = false, onDone }: Options) {
+/** Máy trạng thái cuộc gọi + hiệu ứng phụ (xoay, vòng đời nền, ghi kết quả). */
+export function useCallMachine({ call, orientation, holdIncoming = false, onDone }: Options) {
   const [state, dispatch] = useReducer(callReducer, initialCallState);
   const [positionMs, setPositionMs] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [seek, setSeek] = useState<SeekRequest | undefined>();
   const orientationRef = useRef(orientation);
   orientationRef.current = orientation;
   const onDoneRef = useRef(onDone);
@@ -86,18 +82,12 @@ export function useCallMachine({ call, orientation, sessionEnding, holdIncoming 
     return () => { cancelled = true; };
   }, [state.phase]);
 
-  // Hết giờ chơi giữa cuộc gọi: tua tới goodbyeAtMs (nếu chưa qua), phát ≤ 15 s.
   useEffect(() => {
-    if (!sessionEnding || state.phase !== 'playing') return;
-    dispatch({ type: 'GOODBYE' });
-    if (positionRef.current < call.goodbyeAtMs) setSeek((s) => ({ toMs: call.goodbyeAtMs, nonce: (s?.nonce ?? 0) + 1 }));
-  }, [sessionEnding, state.phase, call.goodbyeAtMs]);
-
-  useEffect(() => {
-    if (state.phase !== 'wrapUp') return undefined;
+    // Đang tạm dừng (app ở nền) thì không đếm, kẻo cắt đoạn tạm biệt; quay lại đếm từ đầu.
+    if (state.phase !== 'wrapUp' || paused) return undefined;
     const t = setTimeout(() => dispatch({ type: 'VIDEO_ENDED' }), WRAP_UP_CAP_MS);
     return () => clearTimeout(t);
-  }, [state.phase]);
+  }, [state.phase, paused]);
 
   // Vòng đời: nền/màn tắt → tạm dừng; ≤ 30 s tiếp tục, > 30 s → aborted (không màn kết thúc).
   useEffect(() => {
@@ -138,7 +128,6 @@ export function useCallMachine({ call, orientation, sessionEnding, holdIncoming 
     state,
     positionMs,
     paused,
-    seek,
     onPosition,
     accept: useCallback(() => dispatch({ type: 'ACCEPT' }), []),
     endTap: useCallback(() => {

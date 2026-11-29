@@ -1535,7 +1535,7 @@ scenarios:
     owner: T254
     expect: { targets: none }
   - id: call-session-ending
-    title: 'Hết giờ chơi giữa cuộc gọi: GOODBYE, tự kết thúc <=15s (cần e2e; sessionLimitMin=0)'
+    title: 'Hết giờ chơi giữa cuộc gọi: video chạy hết rồi vào màn nghỉ (cần e2e; sessionLimitMin=0)'
     flow: 'flows/teacher-call/call-session-ending.yaml'
     params: { screen: teacher-call, progress: review-done, seed: 1, anim: off, tutorial: skip, assets: stub, limit: on }
     profile: native

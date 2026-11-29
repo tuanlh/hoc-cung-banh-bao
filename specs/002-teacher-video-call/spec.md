@@ -58,7 +58,7 @@ quay về bản đồ chủ đề; không cần quyền nào; ngoài thanh trên
 5. **Given** video đang phát, **When** bé (hoặc phụ huynh) chạm nút KẾT THÚC đỏ (vùng chạm duy nhất của màn gọi, chạm đơn), **Then** cuộc gọi dừng ngay, màn "Cuộc gọi đã kết thúc" ~1 s, xoay lại ngang, về
    bản đồ chủ đề, không phạt; lần xem sau bắt đầu lại từ đầu. Màn gọi KHÔNG hiện các nút phụ (nhà/Back/phụ huynh); nút kết thúc là lối thoát.
 6. **Given** bé bấm Back phần cứng khi đang gọi, **When** bấm, **Then** không có gì xảy ra (FR-018 spec 001).
-7. **Given** mọi cách cuộc gọi kết thúc (hết video, bấm kết thúc, hết giờ chơi, nền quá 30 s rồi quay lại, lỗi video), **When** rời màn gọi, **Then** màn hình luôn được khoá lại NGANG và thanh hệ thống ẩn như trước; không bao giờ kẹt ở dọc.
+7. **Given** mọi cách cuộc gọi kết thúc (hết video, bấm kết thúc, nền quá 30 s rồi quay lại, lỗi video), **When** rời màn gọi, **Then** màn hình luôn được khoá lại NGANG và thanh hệ thống ẩn như trước; không bao giờ kẹt ở dọc.
 
 ---
 
@@ -83,22 +83,21 @@ quay về bản đồ chủ đề; không cần quyền nào; ngoài thanh trên
 
 Bé (hoặc phụ huynh) có thể xem lại cuộc gọi bất cứ lúc nào: ở bản đồ chủ đề, sau ô review có thêm một ô "gọi cô" (hình điện
 thoại + ảnh cô, không chữ) luôn nằm ở cuối danh sách khi chủ đề có cuộc gọi hợp lệ. Ô mở sẵn: bé chọn được ngay, không cần
-học xong bài nào hay bài review. Chỉ khi không đủ giờ chơi, ô mới hiện mờ kèm biểu tượng khoá nhỏ, chạm chỉ rung nhẹ và
-không gọi. Chạm ô đang mở → cùng luồng "cuộc gọi đến" → video. Xem lại nhiều lần giúp tăng tương tác (Blue's Clues).
-*(Cập nhật 2026-11-29 theo yêu cầu người dùng.)*
+học xong bài nào hay bài review, và ô không khoá theo giờ chơi. Chạm ô → cùng luồng "cuộc gọi đến" → video. Xem lại nhiều
+lần giúp tăng tương tác (Blue's Clues). *(Cập nhật 2026-11-29 theo yêu cầu người dùng.)*
 
 **Why this priority**: Tăng giá trị lặp lại với chi phí thấp (dùng lại US1/US2); không thiết yếu cho lần xem đầu.
 
 **Independent Test**: Với tiến độ trống, vào bản đồ chủ đề, chạm ô "gọi cô", xem trọn cuộc gọi, rồi lặp lại lần nữa;
-khi không đủ giờ chơi, xác nhận ô "gọi cô" hiện mờ + khoá ở cuối danh sách và chạm chỉ rung nhẹ.
+khi phiên sắp hết giờ, xác nhận ô vẫn chạm được, video chạy hết rồi mới vào màn Rest.
 
 **Acceptance Scenarios**:
 
-1. **Given** còn đủ giờ chơi (`FR-014`, gồm phiên `idle`), kể cả khi bé chưa học bài nào, **When** vào bản đồ chủ đề, **Then** ô "gọi cô" hiện ở cuối
-   danh sách phân trang, liền sau ô review, cùng cỡ ô thường, chỉ hình (không chữ), sáng rõ (không khoá).
-2. **Given** không đủ giờ chơi theo `FR-014`, **When** vào bản đồ chủ đề, **Then** ô "gọi cô" vẫn hiện ở cuối
-   danh sách phân trang, ở trạng thái mờ kèm biểu tượng khoá nhỏ (không chữ); chạm vào chỉ rung nhẹ (không phát cuộc gọi, không phạt). *(Cập nhật 2026-11-29.)*
-3. **Given** ô "gọi cô" đang mở khoá và bé chạm vào, **When** chạm, **Then** vào luồng cuộc gọi đến như US1 (kể cả bỏ qua sau 10 s, thoát bằng nút kết thúc đỏ).
+1. **Given** bé vào được bản đồ chủ đề, kể cả khi chưa học bài nào, **When** bản đồ hiện, **Then** ô "gọi cô" ở cuối
+   danh sách phân trang, liền sau ô review, cùng cỡ ô thường, chỉ hình (không chữ), sáng rõ, không bao giờ khoá.
+2. **Given** thời gian còn lại ít hơn độ dài video (hoặc phiên đang `ending`), **When** bé chạm ô và nhận cuộc gọi, **Then** video
+   chạy hết (không tua, không cắt), rời luồng gọi xong mới vào màn Rest. *(Cập nhật 2026-11-29.)*
+3. **Given** bé chạm ô "gọi cô", **When** chạm, **Then** vào luồng cuộc gọi đến như US1 (kể cả bỏ qua sau 10 s, thoát bằng nút kết thúc đỏ).
 4. **Given** một cuộc gọi đã được mời nhưng bé bỏ qua (hết 10 s hoặc phiên chơi sắp hết giờ), **When** về bản đồ chủ đề,
    **Then** ô "gọi cô" vẫn có để xem sau.
 5. **Given** chủ đề không có cuộc gọi (ví dụ video chưa sản xuất hoặc thiếu file), **When** vào bản đồ, **Then** không hiện ô
@@ -188,9 +187,9 @@ trước, chấm điểm tự nhiên và duyệt/không duyệt; đối chiếu 
 - **Máy không có camera trước** (hoặc tắt trong cấu hình): `uses-feature` required=false giữ app cài được; công tắc camera bị
   vô hiệu với giải thích cho phụ huynh; cuộc gọi luôn phát video.
 - **Camera bị app khác dùng / mở lỗi**: bắt lỗi, không PiP, không crash, ghi log cục bộ; video vẫn phát; không thử mở lại lặp.
-- **Gọi đến ngay lúc hết giờ chơi**: nếu phiên đang `ending/locked` hoặc thời gian còn lại < độ dài video + 60 s, KHÔNG mời gọi
-  (bé được đưa về bản đồ chủ đề/Rest theo luồng cũ); ô "gọi cô" vẫn còn cho phiên sau.
-- **Hết giờ giữa cuộc gọi**: tua tới mốc `goodbyeAtMs` (≤ 15 s), phát tạm biệt, màn "Cuộc gọi đã kết thúc", xoay ngang rồi vào màn Rest (không cắt ngang đột ngột).
+- **Lời mời tự động sau bài review ngay lúc hết giờ chơi**: nếu phiên đang `ending/locked` hoặc thời gian còn lại < độ dài video + 60 s, KHÔNG tự mời
+  (bé được đưa về bản đồ chủ đề/Rest theo luồng cũ); ô "gọi cô" trên bản đồ vẫn chạm gọi được.
+- **Hết giờ giữa cuộc gọi**: video chạy hết như bình thường (không tua), màn "Cuộc gọi đã kết thúc", xoay ngang, rời luồng gọi rồi mới vào màn Rest. Tắt app giữa chừng khi đã hết giờ: mở lại là khoá ngay. *(Cập nhật 2026-11-29.)*
 - **Tỉ lệ màn khác 9:16** (QĐ-9; CH-1 đóng: không cần video ngang cho tablet; **cập nhật 2026-11-26**): cửa sổ dọc có rộng/cao ≤ 0,75 → video `cover` căn giữa vào mặt, không méo (A22 dọc ~9:20 bị cắt đều hai biên ~10% mỗi bên; tablet 10" dọc chỉ phóng to); cửa sổ "mập" hơn 0,75 hoặc ngang → `contain` 9:16 giữa nền mờ (`cover` sẽ cắt quá 1/4 bề ngang video). Mặt/tay cô MUST nằm trong ~80% chiều rộng giữa của khung (QC TR-004). Trong lúc gọi, sân khấu ảo tắt phóng (video/camera vẽ đúng điểm ảnh thật, chất lượng như trước).
 - **Xoay màn hình có chủ đích** (app vốn khoá ngang): vào màn gọi → khoá DỌC (`PORTRAIT_UP`), mọi đường rời màn gọi → khoá lại NGANG (FR-022). Xoay máy vật lý khi đang khoá: không có hiệu lực (UI không xoay theo); lưu ý bé đang cầm ngang thì UI dọc sẽ hiện nghiêng cho tới khi bé xoay máy thật — màn chuông có hình điện thoại xoay (animation, không chữ) để gợi ý xoay máy. **ĐÃ CHỐT 2026-11-20**: chỉ xoay giao diện trong app bằng `expo-screen-orientation` `lockAsync(PORTRAIT_UP)` / trả `LANDSCAPE`; KHÔNG dùng gia tốc kế/`expo-sensors`; KHÔNG yêu cầu cầm máy dọc; coi là rủi ro chấp nhận được (theo dõi T293, SC-009).
 - **A22 xoay chậm / xoay thất bại**: chuyển cảnh mờ-đen che khoảng xoay; nếu sau 1,5 s hướng chưa đổi (hoặc `lockAsync` lỗi) → phát video ở bố cục cửa sổ ngang (US1 AC 2b), không treo, không báo bé, log cục bộ; nếu xoay NGANG trở lại thất bại → thử lại 1 lần, rồi để `App` khoá lại ngang khi quay về màn thường.
@@ -231,12 +230,12 @@ trước, chấm điểm tự nhiên và duyệt/không duyệt; đối chiếu 
 - **FR-004**: Giao tiếp MUST là một chiều: app MUST NOT dùng micro, MUST NOT khai báo `RECORD_AUDIO`, MUST NOT nhận diện giọng
   nói (VAD) trong Phase 2. Lời thoại trong video MUST trung thực: không tuyên bố "đang gọi trực tiếp"; dùng lối nói như "Cô gửi
   video cho con nè!". Nhân vật MUST NOT giả danh một người có thật.
-- **FR-005** (**Cập nhật 2026-11-26, constitution 1.10.0**): Cuộc gọi là MỘT chiều và KHÔNG có cue chọn đáp án (`tapChoices`): app MUST NOT hiện ảnh chọn đáp án đúng/sai, MUST NOT phát "ting"/sao hay chấm điểm trong cuộc gọi, MUST NOT có trạng thái "sai". Được phép hiển thị thẻ minh hoạ **Show-and-Tell** (`propCues[]` cho bản full và `stubPropCues[]` cho chế độ stub trên cả 6 chủ đề) đồng bộ theo timestamp lời cô (ảnh từ vựng chuẩn trong `assets/images/**`, nhãn tiếng Anh tuỳ chọn qua `ContentLabel`/thẻ gọn, màu chủ đề, viền vàng nhẹ khi `listen`); chạm thẻ chỉ nảy nhẹ + lấp lánh thuần thị giác (không âm thanh cạnh tranh, không đổi nhánh). Manifest khai `goodbyeAtMs` (mốc bắt đầu đoạn tạm biệt, đích tua khi hết giờ chơi — FR-014) cùng `propCues[]` / `stubPropCues[]`.
+- **FR-005** (**Cập nhật 2026-11-26, constitution 1.10.0**): Cuộc gọi là MỘT chiều và KHÔNG có cue chọn đáp án (`tapChoices`): app MUST NOT hiện ảnh chọn đáp án đúng/sai, MUST NOT phát "ting"/sao hay chấm điểm trong cuộc gọi, MUST NOT có trạng thái "sai". Được phép hiển thị thẻ minh hoạ **Show-and-Tell** (`propCues[]` cho bản full và `stubPropCues[]` cho chế độ stub trên cả 6 chủ đề) đồng bộ theo timestamp lời cô (ảnh từ vựng chuẩn trong `assets/images/**`, nhãn tiếng Anh tuỳ chọn qua `ContentLabel`/thẻ gọn, màu chủ đề, viền vàng nhẹ khi `listen`); chạm thẻ chỉ nảy nhẹ + lấp lánh thuần thị giác (không âm thanh cạnh tranh, không đổi nhánh). Manifest khai `goodbyeAtMs` (mốc bắt đầu đoạn tạm biệt, từ đó vào pha `wrapUp`) cùng `propCues[]` / `stubPropCues[]`.
 - **FR-006**: Màn cuộc gọi dọc MUST có nút KẾT THÚC đỏ (vùng chạm ≥ 120dp — nút chính theo nguyên tắc I; hiển thị 72dp, QĐ người dùng 2026-11-21; chạm đơn) là nút điều hướng/thoát **duy nhất**. Video, thanh trên, đồng hồ, PiP camera và biểu tượng camera trạng thái MUST NOT nhận chạm. Thẻ Show-and-Tell (`CallPropStage`, ngoại lệ hẹp constitution 1.10.0) chỉ nhận chạm để nảy/lấp lánh thuần thị giác và không ảnh hưởng nút kết thúc. Nút phụ (nhà/Back điều hướng/phụ huynh) MUST NOT hiện trên màn gọi (nút kết thúc là lối thoát). Màn chuông ngang (FR-002) giữ ≤ 4 vùng chạm như thường lệ.
 - **FR-007**: Video MUST phát bằng trình phát có `nativeControls={false}`; bé không tua/dừng được. Thoát giữa cuộc gọi chỉ qua
   nút KẾT THÚC đỏ (FR-006) → màn "cuộc gọi đã kết thúc" ~1 s → xoay ngang → bản đồ chủ đề; Back phần cứng MUST
   tiếp tục bị chặn. Lần xem lại sau khi thoát giữa chừng bắt đầu từ đầu (không lưu vị trí xem).
-- **FR-008**: Bản đồ chủ đề MUST luôn có ô "gọi cô" (chỉ hình, không chữ) xếp chung danh sách phân trang liền sau ô review khi chủ đề có cuộc gọi hợp lệ (`FR-013`). Ô MUST mở khoá và chạm được mà không cần hoàn thành bài nào (kể cả `<topic>-review`), chỉ cần đủ điều kiện giờ chơi (`FR-014`, gồm phiên `idle`); chạm → luồng cuộc gọi đến (xem lại không giới hạn số lần, chịu giờ chơi). Khi không đủ giờ chơi, ô MUST hiển thị mờ kèm biểu tượng khoá nhỏ và chạm chỉ rung nhẹ (không phát cuộc gọi). Thời gian xem video MUST tính vào giờ chơi kể cả khi bé chưa vào game nào: phiên `idle` chuyển `active` khi video bắt đầu phát (lời mời bị bỏ qua không tính). *(Cập nhật 2026-11-29 theo yêu cầu người dùng.)*
+- **FR-008**: Bản đồ chủ đề MUST luôn có ô "gọi cô" (chỉ hình, không chữ) xếp chung danh sách phân trang liền sau ô review khi chủ đề có cuộc gọi hợp lệ (`FR-013`). Ô MUST chạm được mà không cần hoàn thành bài nào (kể cả `<topic>-review`) và MUST NOT khoá theo giờ chơi; chạm → luồng cuộc gọi đến (xem lại không giới hạn số lần). Thời gian xem video MUST tính vào giờ chơi kể cả khi bé chưa vào game nào: phiên `idle` chuyển `active` khi video bắt đầu phát (lời mời bị bỏ qua không tính). *(Cập nhật 2026-11-29 theo yêu cầu người dùng.)*
 
 **Camera & quyền**
 - **FR-009**: Camera trước PiP MẶC ĐỊNH BẬT (QĐ-5, 2026-11-20) nhưng CHỈ có hiệu lực khi phụ huynh đã đồng ý (màn đồng ý) VÀ đã cấp quyền
@@ -259,9 +258,10 @@ trước, chấm điểm tự nhiên và duyệt/không duyệt; đối chiếu 
 - **FR-013**: Cuộc gọi MUST chạy 100% offline: video đóng gói sẵn trong app, MUST NOT thêm quyền `INTERNET`, MUST NOT tải từ máy
   chủ (constitution IV). Khi video thiếu/hỏng/không giải mã được, app MUST không crash/không treo bé: bỏ qua cuộc gọi, ghi log cục
   bộ, về luồng bình thường; ô "gọi cô" của chủ đề đó MUST ẩn.
-- **FR-014**: Hẹn giờ phiên 30 phút (FR-022 spec 001) MUST được tôn trọng: (a) KHÔNG mời gọi nếu phiên đang `ending/locked` hoặc thời
-  gian còn lại < độ dài video + 60 s; (b) nếu hết giờ khi đang gọi, app MUST tua tới `goodbyeAtMs` (≤ 15 s), phát tạm biệt, màn "cuộc gọi đã kết thúc", xoay ngang rồi vào màn
-  Rest; (c) thời gian xem tính vào giờ chơi (chỉ khi foreground); (d) ra nền → video tạm dừng, camera tắt.
+- **FR-014**: Hẹn giờ phiên 30 phút (FR-022 spec 001) MUST được tôn trọng: (a) KHÔNG tự mời gọi sau bài review nếu phiên đang `ending/locked` hoặc thời
+  gian còn lại < độ dài video + 60 s (không áp dụng cho ô "gọi cô", FR-008); (b) cuộc gọi đang mở MUST NOT bị cắt vì hết giờ: không tua,
+  app hoãn khoá phiên suốt luồng gọi, rời luồng gọi mà phiên đã hết giờ thì khoá ngay (vào màn Rest); mở lại app khi phiên đã hết giờ
+  MUST khoá ngay; (c) thời gian xem tính vào giờ chơi (chỉ khi foreground); (d) ra nền → video tạm dừng, camera tắt. *(Cập nhật 2026-11-29.)*
 - **FR-015**: Âm thanh video MUST dùng kênh giọng độc quyền của `AudioManager` (constitution III): nhạc nền tắt trong cuộc gọi, tôn
   trọng `voiceVolume`; lời mời của linh vật (QĐ-8) phát TRƯỚC khi video bắt đầu, không chồng lên video. Tiếng "tút" kết thúc (tuỳ chọn, ≤ 0,5 s, kênh sfx) chỉ phát SAU khi giọng cô đã dứt (video hết/đã dừng), nên không chồng giọng (nguyên tắc III); tiếng chuông ở màn chuông dừng trước khi xoay.
 - **FR-016**: Màn của bé trong luồng cuộc gọi (cuộc gọi đến, đang gọi, kết thúc, ô "gọi cô") MUST không có chữ chỉ dẫn và MUST NOT
@@ -293,7 +293,7 @@ trước, chấm điểm tự nhiên và duyệt/không duyệt; đối chiếu 
   - **Màn chuông giữ NGANG** (như màn thưởng trước đó): nhận → mờ sang đen → xoay dọc → vào cuộc gọi (không xoay ngay từ màn chuông).
   - **Bố cục cửa sổ ngang / gần vuông** (US1 AC 2b): khung 9:16 `contain` giữa màn, nền mờ từ poster, giữ nguyên thanh trên, PiP, thẻ Show-and-Tell và nút kết thúc.
   - Bố cục "khung dọc trong màn ngang + cue ở vùng bên" của bản trước BỊ BỎ.
-- **FR-022** (mới, QĐ-9): Xoay màn hình. App MUST xoay sang DỌC khi bé nhận cuộc gọi: `expo-screen-orientation` `lockAsync(PORTRAIT_UP)` ngay sau khi màn hình đã mờ sang đen (≈ 200–300 ms), chờ đổi hướng thật (sự kiện hướng/kích thước cửa sổ, trần 1,5 s), áp immersive + giữ sáng, rồi mới mờ vào video; MUST xoay lại NGANG (`lockAsync(LANDSCAPE)`, áp lại immersive ngang) khi: video kết thúc, bấm kết thúc, hết giờ chơi (sau đoạn tạm biệt), app vào nền rồi quay lại sau > 30 s, lỗi video/asset. Mọi đường kết thúc MUST đi qua một điểm khôi phục duy nhất (try/finally) để không kẹt dọc. Xoay thất bại hoặc hệ điều hành bỏ qua khoá hướng (Android 16+, cạnh ngắn ≥ 600dp) → FR-021 bố cục cửa sổ ngang. Chuyển cảnh mờ-đen MUST che khoảng xoay để không giật/nhấp nháy.
+- **FR-022** (mới, QĐ-9): Xoay màn hình. App MUST xoay sang DỌC khi bé nhận cuộc gọi: `expo-screen-orientation` `lockAsync(PORTRAIT_UP)` ngay sau khi màn hình đã mờ sang đen (≈ 200–300 ms), chờ đổi hướng thật (sự kiện hướng/kích thước cửa sổ, trần 1,5 s), áp immersive + giữ sáng, rồi mới mờ vào video; MUST xoay lại NGANG (`lockAsync(LANDSCAPE)`, áp lại immersive ngang) khi: video kết thúc, bấm kết thúc, app vào nền rồi quay lại sau > 30 s, lỗi video/asset. Mọi đường kết thúc MUST đi qua một điểm khôi phục duy nhất (try/finally) để không kẹt dọc. Xoay thất bại hoặc hệ điều hành bỏ qua khoá hướng (Android 16+, cạnh ngắn ≥ 600dp) → FR-021 bố cục cửa sổ ngang. Chuyển cảnh mờ-đen MUST che khoảng xoay để không giật/nhấp nháy.
 - **FR-023** (mới, QĐ-9): Kết thúc cuộc gọi như gọi thật. Hết video (sau cô vẫy tay) hoặc bé bấm KẾT THÚC → màn "Cuộc gọi đã kết thúc" (dọc, không chữ: biểu tượng gác máy đỏ trên khung hình cuối làm mờ; 2 s khi hết video, ~1 s khi bé bấm; có tiếng "tút" ≤ 0,5 s (chỉ khi không có giọng; chốt 2026-11-21)) → mờ sang đen → xoay NGANG → bản đồ chủ đề (hoặc Rest nếu hết giờ). Lỗi video: bỏ qua màn kết thúc, xoay ngang ngay.
 
 ### Yêu cầu công cụ sản xuất (US5 — không thuộc app)
@@ -324,7 +324,7 @@ trước, chấm điểm tự nhiên và duyệt/không duyệt; đối chiếu 
   review, bye, listen) với câu thoại và `pauseAfterMs` (khoảng dừng cho bé nói/làm động tác); không còn cue chạm. Không bundle vào app.
 - **Clip (Đoạn)**: đoạn video ≤ 40 s sinh từ một segment (hoặc đoạn "listen" ~4 s dùng lại nhiều biến thể); có trạng thái
   `pending → generated → qcPassed|qcFailed → approved|rejected`.
-- **Cue & PropCue**: không còn cue chọn đáp án (`tapChoices` bị bỏ). `goodbyeAtMs` là mốc bắt đầu đoạn tạm biệt (đích tua khi hết giờ). **`PropCue`** (`propCues[]` / `stubPropCues[]`) ánh xạ các đoạn dạy từ/hỏi/ôn nhanh ở cả 6 chủ đề sang khoảng thời gian `[startMs, endMs]` đồng bộ audio thật của MP4 và ảnh `ImageRef` trong `assets/images/**` để `CallPropStage` hiển thị thẻ Show-and-Tell.
+- **Cue & PropCue**: không còn cue chọn đáp án (`tapChoices` bị bỏ). `goodbyeAtMs` là mốc bắt đầu đoạn tạm biệt (từ đó vào pha `wrapUp`; không còn là đích tua). **`PropCue`** (`propCues[]` / `stubPropCues[]`) ánh xạ các đoạn dạy từ/hỏi/ôn nhanh ở cả 6 chủ đề sang khoảng thời gian `[startMs, endMs]` đồng bộ audio thật của MP4 và ảnh `ImageRef` trong `assets/images/**` để `CallPropStage` hiển thị thẻ Show-and-Tell.
 - **TeacherCallManifest**: tệp dữ liệu tĩnh liệt kê mọi cuộc gọi (videoFile, durationMs, width/height/orientation/aspect/fit, poster, goodbyeAtMs, `propCues[]`, `stubPropCues[]`, version, aiGenerated, stub…);
   nguồn sự thật cho app và validator.
 - **CameraConsent**: lựa chọn của phụ huynh: đã đồng ý chưa (kèm phiên bản nội dung đồng ý, thời điểm), công tắc camera `cameraEnabled`
@@ -349,7 +349,7 @@ trước, chấm điểm tự nhiên và duyệt/không duyệt; đối chiếu 
   permissions` bản release chỉ thêm `CAMERA` (không `RECORD_AUDIO`, không `INTERNET`) và `uses-feature` camera có `required=false`.
 - **SC-006**: Dung lượng base APK/AAB bản `full` ≤ 450 MB (mục tiêu ~250–285 MB với video dọc 528×960; ước tính, đo lại khi có 6 video thật); bản chạy được ở chế độ máy bay (SC-007 spec 001 vẫn đạt);
   AAB thử tải lên Play nội bộ được chấp nhận (nếu phát hành lên Play — xem Assumptions).
-- **SC-007** (**Cập nhật 2026-11-26**): 100% lượt gọi trên 3 AVD (stub) và A22 thật chuyển sang dọc rồi video phát trong ≤ 1,5 s kể từ lúc bé chạm nút nhận (hoặc phát ở bố cục cửa sổ ngang, không treo); 100% cách kết thúc (hết video, bấm kết thúc, hết giờ, nền > 30 s, lỗi video) đều trả về NGANG (0 trường hợp kẹt dọc); chạm vào video/PiP/thanh trên có 0 phản ứng và chạm thẻ Show-and-Tell chỉ nảy/lấp lánh thuần thị giác (không ting/sao/âm thanh cạnh tranh); 0 giọng/âm chồng lên giọng cô; 100% màn của bé trong luồng cuộc gọi đạt R4/R5 (0 chữ chỉ dẫn, 0 ký tự tiếng Việt; trừ thanh trên trang trí "Teacher Anna" + đồng hồ và nhãn tiếng Anh gọn trên thẻ Show-and-Tell — ngoại lệ FR-016).
+- **SC-007** (**Cập nhật 2026-11-26**): 100% lượt gọi trên 3 AVD (stub) và A22 thật chuyển sang dọc rồi video phát trong ≤ 1,5 s kể từ lúc bé chạm nút nhận (hoặc phát ở bố cục cửa sổ ngang, không treo); 100% cách kết thúc (hết video, bấm kết thúc, nền > 30 s, lỗi video) đều trả về NGANG (0 trường hợp kẹt dọc); chạm vào video/PiP/thanh trên có 0 phản ứng và chạm thẻ Show-and-Tell chỉ nảy/lấp lánh thuần thị giác (không ting/sao/âm thanh cạnh tranh); 0 giọng/âm chồng lên giọng cô; 100% màn của bé trong luồng cuộc gọi đạt R4/R5 (0 chữ chỉ dẫn, 0 ký tự tiếng Việt; trừ thanh trên trang trí "Teacher Anna" + đồng hồ và nhãn tiếng Anh gọn trên thẻ Show-and-Tell — ngoại lệ FR-016).
 - **SC-009** (mới, xoay màn hình, thử cùng đợt SC-004): ≥ 3/4 bé (có phụ huynh bên cạnh) xem cuộc gọi dọc mà không bối rối vì xoay màn (không cần người lớn chỉnh máy, tự cầm dọc hoặc phụ huynh xoay giúp trong ≤ 5 s). **ĐÃ CHỐT 2026-11-20**: chỉ xoay GIAO DIỆN trong app (`lockAsync`), KHÔNG dùng gia tốc kế/`expo-sensors`, KHÔNG yêu cầu cầm máy dọc; bé cầm ngang khiến video hiện nghiêng là rủi ro chấp nhận được (màn chuông có hình điện thoại xoay) — không còn nhánh "đo gia tốc kế/chờ cầm dọc".
 - **SC-008** (đo xao nhãng do camera mặc định bật, QĐ-5): khi thử A/B có/không PiP với ≥ 4 bé (cùng đợt SC-004), có phụ huynh bên cạnh, ghi mức xao nhãng
   (bé nhìn/nghịch hình mình thay vì theo dõi cô, bỏ qua cô). Ngưỡng dự kiến (hiệu chỉnh khi thử): nếu ≥ 2/4 bé xao nhãng rõ rệt **hoặc** tỉ lệ xem ≥ 80% video

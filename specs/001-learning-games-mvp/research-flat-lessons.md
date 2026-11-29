@@ -11,7 +11,7 @@
   | Giọng đọc tên + giới thiệu chủ đề | `TopicMap` (mount) | định hướng cho bé khi vào chủ đề |
   | Cúp chủ đề | `Lobby.Trophy`, `isTopicCompleted` | phần thưởng hoàn thành chủ đề (FR-034) |
   | Chấm tiến độ trên thẻ | `TopicProgressDots` | tiến độ theo chủ đề |
-  | Ô gọi cô | `CallTile` (cuối TopicMap, mở sẵn, khoá khi hết giờ (từ 2026-11-29)) | phần thưởng video |
+  | Ô gọi cô | `CallTile` (cuối TopicMap, mở sẵn, không khoá theo giờ (từ 2026-11-29)) | phần thưởng video |
   | Nhớ trang + tự lật trang | `pageMemory`, `useAutoAdvance` | quay lại đúng trang, lật khi trang xong |
   | Back/Home | `backTarget` (Game→Topic→Lobby) | luồng điều hướng 3 tầng |
   | Gợi ý bài kế | `nextSuggested(orderedLessonIds)` | đã là danh sách phẳng, theo thứ tự chủ đề |
@@ -37,7 +37,7 @@
 
 1. **Giọng đọc tên/giới thiệu chủ đề**: không còn màn Topic để mount. Phương án: phát khi trang đầu tiên của một cụm chủ đề hiện ra (hoặc khi bé chạm bài đầu của chủ đề), hoặc bỏ phần giới thiệu, chỉ giữ giọng tên bài. Khuyến nghị: chỉ phát tên chủ đề (nameVoiceEn) khi bé lật vào trang chứa bài đầu của chủ đề mới, tối đa 1 lần/phiên/chủ đề.
 2. **Cúp chủ đề (FR-034)**: đặt cúp lên **thẻ review** của chủ đề (bài cuối cụm) — sáng khi `isTopicCompleted`. Bỏ `TopicProgressDots`; tiến độ nằm ở hàng sao dưới mỗi bài (đã có).
-3. **Ô gọi cô**: trở thành thẻ chen ngay sau bài review của chủ đề (đúng chỗ cũ, tính vào danh sách phẳng → 41 thẻ, ~14 trang). Giữ điều kiện `callTileEnabled`.
+3. **Ô gọi cô**: trở thành thẻ chen ngay sau bài review của chủ đề (đúng chỗ cũ, tính vào danh sách phẳng → 41 thẻ, ~14 trang). (Điều kiện khoá ô đã bỏ từ 2026-11-29.)
 4. **Sao/tự lật trang**: `isPageDone`/`useAutoAdvance` đã tính theo trang — chỉ cần chạy trên danh sách phẳng; trang có thẻ thuộc hai chủ đề vẫn hợp lệ.
 5. **Thứ tự & mở khoá**: bài mở tự do (không khoá tuần tự) như hiện nay; `nextSuggested` đã dùng thứ tự phẳng.
 6. **Thẻ chủ đề cũ (icon chủ đề, màn Topic, `Trophy` trên thẻ chủ đề)**: bỏ; icon chủ đề dùng làm "thẻ ngăn" tuỳ chọn? Khuyến nghị **không** thêm thẻ ngăn (tăng số thẻ, bé 4 tuổi dễ nhầm với bài).

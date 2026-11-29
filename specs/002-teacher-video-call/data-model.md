@@ -31,7 +31,7 @@ Không có `teacherCall` trong `Lesson`: cuộc gọi không phải bài/game, k
 | fit | `'cover'` | literal `'cover'` (QĐ-9 đã chốt; thay các giá trị blur/letterbox cũ): video phủ toàn màn dọc, `contentFit="cover"` căn giữa, cắt biên khi màn khác 9:16, KHÔNG méo |
 | durationMs | integer | khớp ffprobe ±100 ms; 150 000–240 000 (2,5–4 phút; cảnh báo mềm ngoài mục tiêu 180 000–210 000, QĐ-6) |
 | poster | `PosterRef` | `teacher-call/posters/<topicId>` → `assets/video/teacher-call/posters/<topicId>.webp` (tương đối `assets/video/`, KHÔNG nằm trong `assets/images/**`, vì không phải RGBA trong suốt); **dọc 9:16** (≥ 360×640) |
-| goodbyeAtMs | integer | mốc bắt đầu đoạn tạm biệt (cô vẫy tay chào); `durationMs − goodbyeAtMs ≤ 15 000`; đích tua khi hết giờ chơi (FR-014) |
+| goodbyeAtMs | integer | mốc bắt đầu đoạn tạm biệt (cô vẫy tay chào); `durationMs − goodbyeAtMs ≤ 15 000`; từ mốc này vào pha `wrapUp` |
 | stubFile | `VideoRef` | `teacher-call/stub/<topicId>` → clip ~10 s dùng ở chế độ `stub` |
 | stubDurationMs | integer | ≈ 10 000; stub cùng `width/height/orientation` với bản full (dọc 9:16); đủ để QA xoay màn hình/nút kết thúc/màn kết thúc |
 | stubGoodbyeAtMs | integer | trong stub (mặc định 8 000); `stubDurationMs − stubGoodbyeAtMs ≤ 15 000` |
@@ -105,17 +105,17 @@ interface TeacherCallState {
 }
 ```
 Quy tắc:
-- `completed`: ghi khi video chạy tới hết (qua `goodbyeAtMs` và kết thúc), kể cả khi tua tới `goodbyeAtMs` do hết giờ (vẫn tính "xem trọn" vì cô đã chào tạm biệt).
+- `completed`: ghi khi video chạy tới hết (qua `goodbyeAtMs` và kết thúc), kể cả khi trần 15 s của `wrapUp` kết thúc thay cho sự kiện hết video.
 - `skipped` (không chạm 10 s), `aborted` (bé/phụ huynh chạm nút KẾT THÚC / nền > 30 s), `failed` (lỗi player/asset): KHÔNG tăng `completedCount`; không ảnh hưởng tiến độ học; ô "gọi cô" vẫn còn.
 - Không có "đã mời trong phiên này" persist: việc "không lặp lại trong cùng phiên" giữ trong bộ nhớ (reset khi mở lại app/phiên mới).
 - Đổi `manifest.version` không xoá bản ghi (không bắt xem lại).
 - "Xoá tiến độ" của khu phụ huynh xoá `teacherCallState` (về `{ calls: {} }`), giữ `teacherCallPrefs`.
-- Ô "gọi cô" luôn nằm ở cuối danh sách bản đồ chủ đề (sau ô review) khi manifest và asset hợp lệ cho `topicId` ở chế độ build hiện tại (FR-008, FR-013). Ô mở khoá/cho chạm gọi khi đủ điều kiện giờ chơi (`eligibility`, gồm phiên `idle`), không phụ thuộc tiến độ bài học; khi không đủ giờ chơi, ô hiển thị mờ kèm biểu tượng khoá nhỏ và chạm chỉ rung nhẹ (không gọi). Không phụ thuộc `TeacherCallState` (kể cả khi chưa từng xem). *(Cập nhật 2026-11-29.)*
+- Ô "gọi cô" luôn nằm ở cuối danh sách bản đồ chủ đề (sau ô review) khi manifest và asset hợp lệ cho `topicId` ở chế độ build hiện tại (FR-008, FR-013). Ô luôn chạm gọi được: không phụ thuộc tiến độ bài học, giờ chơi hay `TeacherCallState`. *(Cập nhật 2026-11-29.)*
 
 ### Trạng thái cuộc gọi (in-memory, `useCallMachine`; cập nhật 2026-11-20 theo QĐ-9)
 ```
-idle ──(mời sau review | chạm ô gọi cô; ∧ eligibility)──▶ incoming (NGANG) ──(chạm nút xanh)──▶ rotatingIn ──(đã xoay dọc | quá 1,5 s | lỗi → vẫn phát, bố cục theo hình dạng cửa sổ)──▶ playing
-playing ──(qua goodbyeAtMs / Session.ending)──▶ wrapUp ──(video hết)──▶ endScreen(2 s) ──▶ rotatingOut ──▶ ended(completed)
+idle ──(mời sau review ∧ eligibility | chạm ô gọi cô)──▶ incoming (NGANG) ──(chạm nút xanh)──▶ rotatingIn ──(đã xoay dọc | quá 1,5 s | lỗi → vẫn phát, bố cục theo hình dạng cửa sổ)──▶ playing
+playing ──(qua goodbyeAtMs)──▶ wrapUp ──(video hết)──▶ endScreen(2 s) ──▶ rotatingOut ──▶ ended(completed)
   incoming ──(10 s không chạm)──▶ ended(skipped)                         // chưa xoay
   playing|wrapUp ──(chạm nút KẾT THÚC)──▶ endScreen(1 s) ──▶ rotatingOut ──▶ ended(aborted)
   playing|wrapUp ──(nền > 30 s rồi quay lại)──▶ rotatingOut ──▶ ended(aborted)   // không có endScreen

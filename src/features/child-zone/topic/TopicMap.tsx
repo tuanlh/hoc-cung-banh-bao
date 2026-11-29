@@ -6,7 +6,7 @@ import { InlineArrow } from '../../../core/guidance';
 import { progress, useProgress } from '../../../core/progress';
 import { BigTouchable, NavCorner, PagedChoices, SceneBackground, SparkleIcon, StarIcon, PAGE_SIZE, choiceSizeFor, pageItems, theme, usePaging, useScreenMetrics } from '../../../core/ui-kit';
 
-import { CallTile, hasCallTile, useCallTileEnabled } from './CallTile';
+import { CallTile, hasCallTile } from './CallTile';
 import { armAutoAdvance, clearAutoAdvance, recallTopicPage, rememberTopicPage } from './pageMemory';
 import { useAutoAdvance } from './useAutoAdvance';
 
@@ -139,13 +139,12 @@ export function TopicMap({
   const topic = content.topics().find((t) => t.id === topicId)!;
   const lessons = useProgress((s) => s.lessons);
   const metrics = useScreenMetrics();
-  const callEnabled = useCallTileEnabled(topicId);
   const d = topicCardSize(metrics);
   // Ô review cùng cỡ ô thường (REVIEW_SCALE = 1), vẫn vừa chiều cao (chừa chỗ hàng sao); ReviewFace giữ nhận diện riêng.
   const reviewSize = Math.max(d, Math.min(Math.round(d * REVIEW_SCALE), metrics.contentHeight - 64));
   // Ô review xếp chung liền mạch sau các bài thường (không đệm, không trang riêng).
   const hasCall = !!onCall && hasCallTile(topicId);
-  // Thẻ gọi cô là phần tử cuối (ngay sau review), luôn có khi chủ đề có cuộc gọi; không đủ giờ chơi thì hiện mờ + khoá.
+  // Thẻ gọi cô là phần tử cuối (ngay sau review), luôn có và luôn chạm được khi chủ đề có cuộc gọi.
   const items = useMemo<MapEntry[]>(() => {
     const base: MapEntry[] = buildMapItems(topic.lessons.map((id) => content.lesson(id)));
     return hasCall ? [...base, { kind: 'call', id: `call-${topicId}` }] : base;
@@ -246,7 +245,7 @@ export function TopicMap({
           if (lesson.kind === 'call') {
             return (
               <View style={styles.cell} testID="call-card">
-                <CallTile topicId={topicId} size={reviewSize} disabled={locked} enabled={callEnabled} onCall={(id) => callOnce(id)} />
+                <CallTile topicId={topicId} size={reviewSize} disabled={locked} onCall={(id) => callOnce(id)} />
               </View>
             );
           }

@@ -1,4 +1,4 @@
-# Hết giờ chơi giữa cuộc gọi (SessionTimer ending -> GOODBYE, tự kết thúc <= 15s). Cần bản e2e/dev (sessionLimitMin chỉ ở E2E).
+# Hết giờ chơi: ô gọi cô/cuộc gọi không bị cắt, video chạy hết rồi mới vào màn nghỉ. Cần bản e2e/dev (sessionLimitMin chỉ ở E2E).
 # CHƯA kiểm chứng trên máy: nếu applyLaunch đặt lại SessionTimer khi mở teacher-call thì đổi sang time=100&limit=on (xem README T254).
 appId: com.banhbao.hoccung
 env:
@@ -36,3 +36,8 @@ env:
 - runFlow:
     file: ../_lib/shot.yaml
     env: { scenarioId: "${scenarioId}", step: ended }
+# Rời luồng gọi (màn kết thúc tự đóng) thì phiên đã hết giờ -> màn nghỉ.
+- extendedWaitUntil:
+    visible:
+      id: "rest-screen"
+    timeout: 15000
